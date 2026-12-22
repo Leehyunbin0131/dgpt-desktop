@@ -22,21 +22,32 @@
 </p>
 
 <p align="center">
-  <a href="docs/images/dgpt-studio-workspace.png">
-    <img src="docs/images/dgpt-studio-workspace.png" width="100%" alt="D:GPT Studio에서 강의 검색 코드의 변경 내역과 내장 터미널의 테스트 결과를 나란히 연 화면">
-  </a>
+  <img src="docs/images/dgpt-agent.gif" width="100%" alt="강의 검색 코드를 보며 DATA로 검색하면 어떤 강의가 나오는지 묻고 D:GPT의 답변을 확인하는 모습">
   <br>
-  <sub>Linux 데스크톱 앱에서 예제 프로젝트의 강의 검색 기능을 검토하는 화면입니다. 이미지를 클릭하면 원본 크기로 볼 수 있습니다.</sub>
+  <sub>Linux 데스크톱 앱의 라이트 모드에서 녹화했습니다. 일부 장면은 빠르게 재생됩니다. · <a href="docs/images/dgpt-studio-workspace.png">정지 화면 보기</a></sub>
 </p>
 
 D:GPT Studio는 [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)를 데스크톱에서 쓰기 위한 비공식 오픈 소스 앱입니다. 터미널에서 시작한 대화를 불러와 이어가고, 에이전트가 수정한 파일을 답변 옆에서 확인할 수 있습니다.
 
 ## 주요 기능
 
-- **프로젝트별 작업 관리** — 버그 수정과 새 기능 개발을 별도 대화로 나누고, 작업을 전환해도 이전 맥락을 유지합니다.
-- **실시간 답변** — D:GPT의 답변을 생성되는 대로 읽고 필요하면 실행 중인 작업을 중단합니다.
-- **변경 사항 검토** — 파일별로 추가하거나 삭제한 코드를 비교합니다.
-- **내장 터미널** — 같은 작업 폴더에서 테스트를 실행하고 결과를 확인합니다.
+### 답변과 변경 코드 나란히 보기
+
+Diff 탭을 대화 옆으로 끌어 놓으면 D:GPT의 답변을 읽으면서 수정된 코드를 확인할 수 있습니다. 아래에서는 `DATA`와 `data`의 검색 결과가 같은지 비교하는 테스트를 검토합니다.
+
+![대화 옆에 Diff 탭을 열고 강의 검색 테스트의 변경 내용을 확인하는 모습](docs/images/dgpt-workspace.gif)
+
+### 프로젝트를 오가며 작업하기
+
+사이드바에서 강의 검색 프로젝트와 알고리즘 복습 노트를 오갑니다. 프로젝트로 돌아오면 이전 대화가 그대로 열립니다.
+
+![강의 검색 코드에 관한 대화와 알고리즘별 시간 복잡도 정리 표를 번갈아 보는 모습](docs/images/dgpt-projects.gif)
+
+### 내장 터미널에서 결과 확인하기
+
+대화 옆에 터미널을 열고 `git diff --stat`으로 변경된 파일을 확인한 뒤 `npm test`로 테스트를 다시 실행합니다.
+
+![내장 터미널에서 변경 내역을 확인하고 강의 검색 테스트를 실행하는 모습](docs/images/dgpt-terminal.gif)
 
 ## 시작하기
 
