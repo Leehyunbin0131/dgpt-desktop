@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+> **This repository is D:GPT Studio**, a separate product built on Paseo's source with `dgpt` as its only agent. Read [docs/dgpt-studio.md](docs/dgpt-studio.md) first: it has the product rules, how to take new Paseo releases, and the current plan, and it wins where it conflicts with the Paseo guidance below. Never open issues or pull requests against `getpaseo/paseo` from here.
+
 Paseo is a mobile app for monitoring and controlling your local AI coding agents from anywhere. Your dev environment, in your pocket. Connects directly to your actual development environment — your code stays on your machine.
 
 **Supported agents:** Claude Code, Codex, GitHub Copilot, OpenCode, Pi, Antigravity, and Muse Code.
