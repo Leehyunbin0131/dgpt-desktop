@@ -78,6 +78,17 @@ Paseo는 Apache License 2.0입니다. 배포할 때 다음을 지킵니다.
 
 `dgpt`의 설정 폴더와 세션 폴더는 환경 변수 `DGPT_CODING_AGENT_DIR`, `DGPT_CODING_AGENT_SESSION_DIR`로 바꿉니다. `PI_`로 시작하는 이름은 듣지 않습니다.
 
+## 빌드
+
+수정하지 않은 v0.22.3 소스가 이 저장소에서 빌드되고, 만든 앱에서 `dgpt` 답변까지 받는 것을 확인했습니다(2026-12-22, Linux x64, 설치 포함 6분 35초).
+
+```bash
+npm ci
+npm run build:desktop -- --publish never --linux dir --x64
+```
+
+결과는 `packages/desktop/release/linux-unpacked`에 생깁니다. NixOS에서는 두 명령과 앱 실행 모두 FHS 환경 안에서 해야 합니다.
+
 ## 할 일
 
 1. **브랜딩**: 이름, 아이콘, 앱 ID, 업데이트 주소를 바꿉니다. 시작점은 `packages/desktop/electron-builder.yml`과 `packages/desktop/package.json`입니다. `paseo.sh`와 `getpaseo/paseo`를 가리키는 링크도 정리합니다.
