@@ -53,8 +53,8 @@ Diff 탭을 대화 옆으로 끌어 놓고 D:GPT의 답변과 수정된 코드�
 
 아직 설치 파일은 배포하지 않습니다. Linux x64에서는 소스에서 직접 빌드할 수 있습니다.
 
-1. Node.js 22.16.0 이상과 [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)를 설치하고 CLI에 API 키를 설정합니다.
-2. 저장소를 내려받고 데스크톱 앱을 빌드합니다.
+1. Node.js 22.16.0 이상을 설치합니다.
+2. 저장소를 내려받고 데스크톱 앱을 빌드합니다. 패키징 단계에서 [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)(`v2.0.0`)를 자동으로 검증해 함께 동봉합니다.
 
    ```bash
    git clone https://github.com/Leehyunbin0131/dgpt-studio.git
@@ -63,19 +63,20 @@ Diff 탭을 대화 옆으로 끌어 놓고 D:GPT의 답변과 수정된 코드�
    npm run build:desktop -- --publish never --linux dir --x64
    ```
 
-3. [연결 설정 예시](docs/dgpt-studio.md#확인된-사실-2026-12-22)를 참고해 `~/.dgpt-studio/config.json`에 `dgpt`를 등록합니다.
-4. `packages/desktop/release/linux-unpacked/`에서 `dgpt-studio`를 실행합니다.
+3. `packages/desktop/release/linux-unpacked/`에서 `dgpt-studio`를 실행합니다.
+4. 첫 실행 안내 화면에서 D:GPT API 키(`sk-dgpt-...`)를 입력하면 검증 후 바로 사용할 수 있습니다. 키는 설정의 D:GPT 화면에서 언제든 바꿀 수 있습니다.
 
 > [!WARNING]
-> 테스트한 `dgpt` 1.11.0은 별도 승인 없이 셸 명령을 실행합니다. 신뢰하는 프로젝트에서 사용하세요.
+> `dgpt`는 별도 승인 없이 셸 명령을 실행합니다. 신뢰하는 프로젝트에서 사용하세요.
 
 ## 개발 현황
 
-Linux x64에서 원본 앱과 `dgpt`를 연결해 세션 가져오기, 코드 수정, 터미널 실행을 확인했습니다. Windows와 macOS는 아직 검증하지 않았습니다.
+D:GPT 기본 연결, 첫 실행 API 키 입력, `dgpt` CLI `v2.0.0` 자동 동봉까지 구현을 마쳤습니다. Windows와 macOS 실기 동작과 설치 파일 배포는 아직 검증하지 않았습니다.
 
 - [x] D:GPT Studio 이름과 아이콘 적용
-- [ ] D:GPT 기본 연결 및 첫 실행 시 API 키 입력
-- [ ] 설치 파일에 D:GPT CLI 포함
+- [x] D:GPT 기본 연결 및 첫 실행 시 API 키 입력
+- [x] 설치 파일에 D:GPT CLI 포함
+- [ ] CI 구성 및 플랫폼별 설치 파일 배포
 
 [빌드 환경과 남은 작업](docs/dgpt-studio.md#빌드)을 확인하세요. 다른 언어의 README와 일부 개발 문서는 원본 프로젝트 기준입니다.
 
