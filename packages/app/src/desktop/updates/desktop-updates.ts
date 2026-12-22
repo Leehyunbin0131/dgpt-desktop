@@ -1,4 +1,5 @@
 import { isNightlyVersion } from "@getpaseo/protocol/release-track";
+import { REPOSITORY_URL } from "@getpaseo/protocol/brand";
 import { isElectronRuntime } from "@/desktop/host";
 import { listenToDesktopEvent, type DesktopEventUnlisten } from "@/desktop/electron/events";
 import { invokeDesktopCommand } from "@/desktop/electron/invoke";
@@ -69,7 +70,7 @@ export interface LocalDaemonVersionResult {
   error: string | null;
 }
 
-const RELEASES_BASE_URL = "https://github.com/getpaseo/paseo/releases";
+const RELEASES_BASE_URL = `${REPOSITORY_URL}/releases`;
 const RELEASE_DOWNLOAD_BASE_URL = `${RELEASES_BASE_URL}/download`;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -263,7 +264,7 @@ export function buildMacAppleSiliconDownloadUrl(version: string | null | undefin
     return null;
   }
 
-  return `${RELEASE_DOWNLOAD_BASE_URL}/v${normalizedVersion}/Paseo-${normalizedVersion}-arm64.dmg`;
+  return `${RELEASE_DOWNLOAD_BASE_URL}/v${normalizedVersion}/DGPT-Studio-${normalizedVersion}-arm64.dmg`;
 }
 
 export function buildNightlyChangesUrl(appVersion: string | null | undefined): string {

@@ -37,7 +37,7 @@ export interface PairingOffer {
 }
 
 const PAIRING_DAEMON_RPC_TIMEOUT_MS = 1500;
-const RELAY_DOCS_URL = "https://paseo.sh/docs/security";
+const RELAY_SETUP_HINT = "Set daemon.relay.endpoint to your relay server";
 
 function createProcessOutput(): PairCommandOutput {
   return {
@@ -111,7 +111,7 @@ async function resolveDaemonPairingOffer(
   try {
     const serverInfo = client.getLastServerInfoMessage();
     if (serverInfo?.features?.daemonStatusRpc !== true) {
-      throw new Error("Update the Paseo daemon before pairing from this command.");
+      throw new Error("Update the D:GPT Studio daemon before pairing from this command.");
     }
 
     let offer = await client.getDaemonPairingOffer({
@@ -119,7 +119,7 @@ async function resolveDaemonPairingOffer(
     });
     if (!offer.relayEnabled && enableRelay) {
       if (serverInfo.features.relayConfig !== true) {
-        throw new Error("Update the Paseo daemon before enabling relay from this command.");
+        throw new Error(`This daemon has no relay. ${RELAY_SETUP_HINT} and restart it.`);
       }
       await client.patchDaemonConfig({ relay: { enabled: true } });
       try {
@@ -142,8 +142,9 @@ async function resolveDaemonPairingOffer(
 }
 
 export async function confirmRelayPairing(): Promise<boolean> {
-  log.message("Your connection is end-to-end encrypted. Paseo cannot read your code or messages.");
-  log.message(`Learn how it works: ${RELAY_DOCS_URL}`);
+  log.message(
+    "Your connection is end-to-end encrypted. The relay server cannot read your code or messages.",
+  );
   const answer = await confirm({
     message: "Enable relay to pair a device?",
     initialValue: false,
@@ -156,7 +157,6 @@ export function printDirectConnectionGuidance(): void {
   console.log(
     "To connect another device directly, use the daemon's TCP address over your LAN, Tailscale, or another VPN.",
   );
-  console.log(`Learn more: ${RELAY_DOCS_URL}#direct-connections`);
 }
 
 export async function runPairCommand(options: PairOptions): Promise<void> {
@@ -171,7 +171,7 @@ export async function runPairCommand(options: PairOptions): Promise<void> {
 
   if (offline)
     output.writeStderr(
-      `Offline pairing offer. Start with: paseo daemon start --home ${JSON.stringify(target.kind === "instance" ? target.home : "")}\n`,
+      `Offline pairing offer. Start with: dgpt-studio daemon start --home ${JSON.stringify(target.kind === "instance" ? target.home : "")}\n`,
     );
 
   outputPairingResult(pairing, options, output);
@@ -188,12 +188,14 @@ function outputPairingResult(
         `${JSON.stringify({
           code: "RELAY_DISABLED",
           message: "Relay pairing is disabled for this daemon.",
-          action: "Run paseo daemon pair --relay --json to enable it explicitly.",
+          action: `${RELAY_SETUP_HINT}, then run dgpt-studio daemon pair --relay --json.`,
         })}\n`,
       );
     } else {
       output.writeStderr(`${chalk.red("Relay pairing is disabled for this daemon.")}\n`);
-      output.writeStderr(`${chalk.yellow("Run paseo daemon pair --relay to enable it.")}\n`);
+      output.writeStderr(
+        `${chalk.yellow(`${RELAY_SETUP_HINT}, then run dgpt-studio daemon pair --relay.`)}\n`,
+      );
     }
     output.setExitCode(1);
     return;

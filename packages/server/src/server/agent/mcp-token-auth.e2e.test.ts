@@ -230,7 +230,7 @@ describe("Agent MCP per-agent capability token authentication", () => {
         arguments: { agentId: agentA.id, labels: { "paseo.parent": agentB.id } },
       });
       expect(reservedLabel.isError).toBe(true);
-      expect(JSON.stringify(reservedLabel.content)).toMatch(/reserved Paseo labels/i);
+      expect(JSON.stringify(reservedLabel.content)).toMatch(/reserved D:GPT Studio labels/i);
 
       // Agent A (in "plan" mode) cannot escalate its own mode to "bypassPermissions" (ceiling enforced).
       const escalateSelf = await mcpA.callTool({

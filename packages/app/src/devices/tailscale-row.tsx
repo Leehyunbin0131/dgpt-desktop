@@ -3,6 +3,7 @@ import { Text, View } from "react-native";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import RotateCw from "lucide-react-native/icons/rotate-cw";
 import { useTranslation } from "react-i18next";
+import { docsUrl } from "@getpaseo/protocol/brand";
 import { StyleSheet } from "react-native-unistyles";
 import {
   SettingsAction,
@@ -22,7 +23,7 @@ import { copyToClipboard } from "@/utils/copy-to-clipboard";
 import { describeTailscale } from "./tailscale-hint";
 import { resolveTailscaleControlState } from "./tailscale-state";
 
-const UPDATES_DOCS_URL = "https://paseo.sh/docs/updates";
+const UPDATES_DOCS_URL = docsUrl("updates");
 const TAILSCALE_DOWNLOAD_URL = "https://tailscale.com/download";
 // A product name, the same in every language.
 const LABEL = "Tailscale";

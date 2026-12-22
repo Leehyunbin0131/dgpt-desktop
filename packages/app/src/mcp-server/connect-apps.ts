@@ -1,4 +1,5 @@
 import type { McpServerStatus } from "@getpaseo/protocol/messages";
+import { PRODUCT_SLUG } from "@getpaseo/protocol/brand";
 import { localMcpUrl, mcpUrlKind } from "./presentation";
 
 export type ConnectAppId =
@@ -45,15 +46,15 @@ export interface ConnectApp {
   /** A product name, the same in every language. Null for "Other", which is translated. */
   name: string | null;
   reach: "internet" | "local";
-  /** An HTTPS page that opens the app, with Paseo filled in when the app supports it. */
+  /** An HTTPS page that opens the app, with this server filled in when the app supports it. */
   open?(url: string): string;
   snippet?: ConnectSnippet;
   /** The app's own documentation for adding an MCP server. */
   docsUrl?: string;
 }
 
-const SERVER_NAME = "paseo";
-const DISPLAY_NAME = "Paseo";
+const SERVER_NAME = PRODUCT_SLUG;
+const DISPLAY_NAME = "D:GPT Studio";
 const CODEX_TOKEN_VARIABLE = "PASEO_MCP_TOKEN";
 const TOKEN_PLACEHOLDER = "<token>";
 

@@ -38,7 +38,9 @@ function registryHeaders(url: string, options: RegistryOptions): Record<string, 
 }
 
 function defaultRegistryUrl(options: RegistryOptions): string {
-  return (options.defaultUrl ?? DEFAULT_PLUGIN_REGISTRY_URL).replace(/\/+$/, "");
+  const url = options.defaultUrl ?? DEFAULT_PLUGIN_REGISTRY_URL;
+  if (!url) throw new Error("No plugin registry is configured on this host");
+  return url.replace(/\/+$/, "");
 }
 
 /** Reads a display document from the default registry; never used to choose what installs. */

@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { docsUrl } from "@getpaseo/protocol/brand";
 import {
   useCallback,
   useEffect,
@@ -334,7 +335,7 @@ function SchedulesEmptyState({
       <View style={styles.emptyTextStack}>
         <Text style={styles.emptyTitle}>{t("schedules.empty")}</Text>
         <Text style={styles.emptyDescription}>{t("schedules.emptyHint")}</Text>
-        <ExternalLink href="https://paseo.sh/docs/schedules" label={t("schedules.docs")} />
+        <ExternalLink href={docsUrl("schedules")} label={t("schedules.docs")} />
       </View>
       <Button variant="outline" leftIcon={Plus} onPress={onCreate} testID="schedules-empty-new">
         {t("schedules.new")}

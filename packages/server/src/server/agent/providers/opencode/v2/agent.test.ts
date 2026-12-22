@@ -1402,7 +1402,7 @@ describe("OpenCode v2 session lifecycle", () => {
     expect(requests).toEqual([{ wrap, env }]);
   });
 
-  test("rejects MCP servers without the Paseo bridge before creating an OpenCode session", async () => {
+  test("rejects MCP servers without the D:GPT Studio bridge before creating an OpenCode session", async () => {
     const harness = new V2Harness();
     const client = new OpenCodeV2AgentClient({
       logger: createTestLogger(),
@@ -1414,7 +1414,7 @@ describe("OpenCode v2 session lifecycle", () => {
         cwd: "/tmp/project",
         mcpServers: { custom: { type: "stdio", command: "custom", args: [] } },
       }),
-    ).rejects.toThrow("OpenCode MCP servers require the Paseo tool bridge");
+    ).rejects.toThrow("OpenCode MCP servers require the D:GPT Studio tool bridge");
     expect(harness.creates).toEqual([]);
   });
 

@@ -166,7 +166,7 @@ describe("window-manager", () => {
       editFlags: { canCut: false },
     } as never;
 
-    it("routes web, custom-scheme, and internal paseo:// links through onOpenLink in main window", () => {
+    it("routes web, custom-scheme, and internal dgpt-studio:// links through onOpenLink in main window", () => {
       const opened: string[] = [];
       const onOpenLink = (url: string) => opened.push(url);
 
@@ -188,16 +188,16 @@ describe("window-manager", () => {
 
       const internalItems = buildStandardContextMenuItems(
         fakeContents,
-        { ...(baseParams as object), linkURL: "paseo://h/s1/agent/a1" } as never,
+        { ...(baseParams as object), linkURL: "dgpt-studio://h/s1/agent/a1" } as never,
         { onOpenLink },
       );
-      expect(internalItems[0]?.label).toBe("Open Link in Paseo");
+      expect(internalItems[0]?.label).toBe("Open Link in D:GPT Studio");
       (internalItems[0]?.click as (() => void) | undefined)?.();
 
       expect(opened).toEqual([
         "https://example.com/",
         "vscode://file/a.ts",
-        "paseo://h/s1/agent/a1",
+        "dgpt-studio://h/s1/agent/a1",
       ]);
     });
 
@@ -208,7 +208,7 @@ describe("window-manager", () => {
         "javascript:alert(1)",
         "file:///etc/passwd",
         "ms-msdt:/id",
-        "paseo://pair#offer=abc",
+        "dgpt-studio://pair#offer=abc",
       ]) {
         const items = buildStandardContextMenuItems(
           fakeContents,
@@ -227,7 +227,7 @@ describe("window-manager", () => {
 
       const webviewInternal = buildStandardContextMenuItems(
         fakeContents,
-        { ...(baseParams as object), linkURL: "paseo://h/s1/agent/a1" } as never,
+        { ...(baseParams as object), linkURL: "dgpt-studio://h/s1/agent/a1" } as never,
         { onOpenLink, httpOnlyLinks: true },
       );
       expect(hasOpenLinkAction(webviewInternal)).toBe(false);

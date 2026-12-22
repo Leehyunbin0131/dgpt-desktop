@@ -3,13 +3,14 @@ import { createRequire } from "node:module";
 import { resolveCliShimPath } from "./path.js";
 import os from "node:os";
 import { app } from "electron";
+import { PRODUCT_SLUG } from "@getpaseo/protocol/brand";
 
 export function getLocalBinDir(): string {
   return path.join(os.homedir(), ".local", "bin");
 }
 
 export function getCliTargetPath(): string {
-  const filename = process.platform === "win32" ? "paseo.cmd" : "paseo";
+  const filename = process.platform === "win32" ? `${PRODUCT_SLUG}.cmd` : PRODUCT_SLUG;
   return path.join(getLocalBinDir(), filename);
 }
 

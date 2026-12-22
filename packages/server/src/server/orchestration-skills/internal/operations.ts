@@ -45,14 +45,9 @@ export interface SkillTargets {
 }
 
 // Names the bundle used to ship. They are never selectable, but every scan still
-// covers them so an older install's copies get cleaned up.
-export const LEGACY_SKILL_NAMES = [
-  "paseo-chat",
-  "paseo-epic",
-  "paseo-loop",
-  "paseo-orchestrate",
-  "paseo-orchestrator",
-] as const;
+// covers them so an older install's copies get cleaned up. Paseo's own retired names
+// are left out: those folders belong to an installed Paseo.
+export const LEGACY_SKILL_NAMES: readonly string[] = [];
 
 type SkillFiles = Map<string, string>;
 type TargetSkills = Map<string, SkillFiles>;

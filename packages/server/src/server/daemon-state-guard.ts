@@ -7,7 +7,7 @@ import {
 import { resolvePaseoWorktreesBaseRoot } from "../utils/worktree.js";
 import { expandUserPath, resolvePathFromBase } from "./path-utils.js";
 
-export const DAEMON_STATE_ACCESS_MESSAGE = "Access to Paseo daemon state is not allowed";
+export const DAEMON_STATE_ACCESS_MESSAGE = "Access to D:GPT Studio daemon state is not allowed";
 
 /**
  * Directories under `$PASEO_HOME` that hold user content clients read back:

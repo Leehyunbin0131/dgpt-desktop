@@ -168,7 +168,7 @@ test("waits for a delayed managed manifest beyond writeFileAtomic's 500ms-exceed
   expect(await readFile(path.join(bridgeDir, "server.js"), "utf8")).toContain("id: 'paseo'");
 }, 30_000);
 
-test("rejects an existing unmanaged directory with a non-Paseo package.json", async () => {
+test("rejects an existing unmanaged directory with a non-D:GPT Studio package.json", async () => {
   const root = await createTempDir("paseo-opencode-unmanaged-pkg-");
   const { source } = await createBridgeFixtures(root);
   const bridgeDir = path.join(root, "plugins", "paseo-managed-bridge");
@@ -176,7 +176,7 @@ test("rejects an existing unmanaged directory with a non-Paseo package.json", as
   await writeFile(path.join(bridgeDir, "package.json"), JSON.stringify({ name: "third-party" }));
 
   await expect(provisionLocalBridge({ configDirectory: root, artifact: source })).rejects.toThrow(
-    `Cannot install OpenCode bridge: ${bridgeDir} is not managed by Paseo`,
+    `Cannot install OpenCode bridge: ${bridgeDir} is not managed by D:GPT Studio`,
   );
 }, 30_000);
 
@@ -197,7 +197,7 @@ test("rejects an empty unmanaged directory once the manifest retry budget expire
         },
       },
     ),
-  ).rejects.toThrow(`Cannot install OpenCode bridge: ${bridgeDir} is not managed by Paseo`);
+  ).rejects.toThrow(`Cannot install OpenCode bridge: ${bridgeDir} is not managed by D:GPT Studio`);
 
   expect(elapsed).toBeGreaterThanOrEqual(2500);
 }, 30_000);
@@ -343,7 +343,7 @@ test("gives readManagedManifest at least a 2500ms retry budget before failing", 
         },
       },
     ),
-  ).rejects.toThrow(`Cannot install OpenCode bridge: ${bridgeDir} is not managed by Paseo`);
+  ).rejects.toThrow(`Cannot install OpenCode bridge: ${bridgeDir} is not managed by D:GPT Studio`);
 
   expect(elapsed).toBeGreaterThanOrEqual(2500);
 }, 30_000);

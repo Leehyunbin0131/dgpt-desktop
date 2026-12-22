@@ -11,7 +11,7 @@ vi.setConfig({ testTimeout: 30_000 });
 const repository = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 // A Windows checkout writes CRLF line endings.
 const skill = readFileSync(
-  path.join(repository, "skills/paseo-plugin/SKILL.md"),
+  path.join(repository, "skills/dgpt-studio-plugin/SKILL.md"),
   "utf8",
 ).replaceAll("\r\n", "\n");
 const pluginRoot = path.join(repository, "plugin-examples/skill-example");
@@ -72,7 +72,7 @@ function typeErrors(files: Record<string, string>): string[] {
     .map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"));
 }
 
-describe("paseo-plugin skill examples", () => {
+describe("dgpt-studio-plugin skill examples", () => {
   const examples = skillExamples();
 
   it("has examples", () => {
@@ -183,14 +183,14 @@ it("accepts theme.fontSize and ProjectIcon from the client SDK", () => {
       const iconProps: ProjectIconProps = {
         project,
         size: 18,
-        displayName: "Paseo",
+        displayName: "D:GPT Studio",
         testID: "project-summary-icon",
       };
 
       return (
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
           <ProjectIcon {...iconProps} />
-          <Text style={{ color: theme.colors.foreground, fontSize: base }}>Paseo</Text>
+          <Text style={{ color: theme.colors.foreground, fontSize: base }}>D:GPT Studio</Text>
           <Text style={{ color: theme.colors.foregroundMuted, fontSize: code }}>{project.id}</Text>
         </View>
       );

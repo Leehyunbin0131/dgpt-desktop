@@ -1198,7 +1198,7 @@ export default function contribute(server: PluginServerContext) {
       const repository = await mkdtemp(path.join(tmpdir(), "paseo-plugin-repository-"));
       roots.push(repository);
       await runGitCommand(["init", "-b", "main"], { cwd: repository });
-      await runGitCommand(["config", "user.name", "Paseo Tests"], { cwd: repository });
+      await runGitCommand(["config", "user.name", "D:GPT Studio Tests"], { cwd: repository });
       await runGitCommand(["config", "user.email", "paseo@example.test"], { cwd: repository });
       await writeFile(
         path.join(repository, "paseo-plugin.json"),
@@ -1268,7 +1268,7 @@ export default function contribute(server: PluginServerContext) {
     const repository = await mkdtemp(path.join(tmpdir(), "paseo-plugin-repository-"));
     roots.push(repository);
     await runGitCommand(["init", "-b", "main"], { cwd: repository });
-    await runGitCommand(["config", "user.name", "Paseo Tests"], { cwd: repository });
+    await runGitCommand(["config", "user.name", "D:GPT Studio Tests"], { cwd: repository });
     await runGitCommand(["config", "user.email", "paseo@example.test"], { cwd: repository });
     await writeFile(
       path.join(repository, "paseo-plugin.json"),
@@ -1354,7 +1354,7 @@ export default function contribute(server: PluginServerContext) {
     const repository = await mkdtemp(path.join(tmpdir(), "paseo-plugin-repository-"));
     roots.push(repository);
     await runGitCommand(["init", "-b", "main"], { cwd: repository });
-    await runGitCommand(["config", "user.name", "Paseo Tests"], { cwd: repository });
+    await runGitCommand(["config", "user.name", "D:GPT Studio Tests"], { cwd: repository });
     await runGitCommand(["config", "user.email", "paseo@example.test"], { cwd: repository });
     await writeFile(
       path.join(repository, "paseo-plugin.json"),
@@ -1784,7 +1784,7 @@ export default function contribute(plugin: unknown) {
       "Plugin entry points are missing",
     );
     await expect(service.installDirectory({ path: legacy })).rejects.toThrow(
-      "This plugin was made for an older version of Paseo and cannot run on Paseo v0.8. Ask its author to update it. Plugin authors can follow the migration guide: https://paseo.sh/docs/plugins/migration",
+      "This plugin was made for an older version of D:GPT Studio and cannot run on D:GPT Studio v0.8. Ask its author to update it.",
     );
     await expect(service.installDirectory({ path: startupFailure })).rejects.toThrow(
       "startup exploded",
@@ -1794,7 +1794,7 @@ export default function contribute(plugin: unknown) {
         id: "legacy-plugin",
         status: "failed",
         error:
-          "This plugin was made for an older version of Paseo and cannot run on Paseo v0.8. Ask its author to update it. Plugin authors can follow the migration guide: https://paseo.sh/docs/plugins/migration",
+          "This plugin was made for an older version of D:GPT Studio and cannot run on D:GPT Studio v0.8. Ask its author to update it.",
       }),
       expect.objectContaining({
         id: "missing-entry",
@@ -1862,7 +1862,7 @@ describe("PluginService registry source resolution", () => {
     await runGitCommand(
       [
         "-c",
-        "user.name=Paseo Tests",
+        "user.name=D:GPT Studio Tests",
         "-c",
         "user.email=paseo@example.test",
         "commit",
@@ -2535,7 +2535,7 @@ describe("PluginService required plugin concurrency", () => {
     roots.push(home);
     await mkdir(repository, { recursive: true });
     await runGitCommand(["init", "-b", "main"], { cwd: repository });
-    await runGitCommand(["config", "user.name", "Paseo Tests"], { cwd: repository });
+    await runGitCommand(["config", "user.name", "D:GPT Studio Tests"], { cwd: repository });
     await runGitCommand(["config", "user.email", "paseo@example.test"], { cwd: repository });
     await writeFile(path.join(repository, "paseo-plugin.json"), JSON.stringify({ id: "guard" }));
     await writeFile(path.join(repository, "index.server.ts"), "export default () => () => {};\n");

@@ -358,7 +358,9 @@ export type PublishedPlugin = z.infer<typeof PublishedPluginSchema>;
 export type PublishedPluginDetail = z.infer<typeof PublishedPluginDetailSchema>;
 export type PluginRegistryIndex = z.infer<typeof PluginRegistryIndexSchema>;
 
-export const DEFAULT_PLUGIN_REGISTRY_URL = "https://plugins.paseo.sh";
+// Paseo's registry lists plugins for Paseo. D:GPT Studio has none of its own, so a bare `owner/name`
+// needs a configured registry.
+export const DEFAULT_PLUGIN_REGISTRY_URL: string | null = null;
 
 export type PluginMeterTone = "success" | "warning" | "danger";
 
@@ -738,7 +740,7 @@ export function parsePluginRegistryReference(
   defaultUrl = DEFAULT_PLUGIN_REGISTRY_URL,
 ): PluginRegistryIdentity | null {
   const segments = source.split("/");
-  if (segments.length === 2 && PluginRegistryIdSchema.safeParse(source).success)
+  if (defaultUrl && segments.length === 2 && PluginRegistryIdSchema.safeParse(source).success)
     return { url: defaultUrl.replace(/\/+$/, ""), id: source };
   const [host, ...rest] = segments;
   if (segments.length !== 3 || !host || !/[.:]/.test(host) || /[@?#\\]/.test(host)) return null;

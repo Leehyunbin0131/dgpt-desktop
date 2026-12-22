@@ -4853,14 +4853,14 @@ test("normalizes workspace_setup_progress into a workspace-scoped daemon event",
         status: "running",
         detail: {
           type: "worktree_setup",
-          worktreePath: "/tmp/project/.paseo/worktrees/feature-a",
+          worktreePath: "/tmp/project/.dgpt-studio/worktrees/feature-a",
           branchName: "feature-a",
           log: "phase-one\n",
           commands: [
             {
               index: 1,
               command: "npm install",
-              cwd: "/tmp/project/.paseo/worktrees/feature-a",
+              cwd: "/tmp/project/.dgpt-studio/worktrees/feature-a",
               log: "phase-one\n",
               status: "running",
               exitCode: null,
@@ -4880,14 +4880,14 @@ test("normalizes workspace_setup_progress into a workspace-scoped daemon event",
       status: "running",
       detail: {
         type: "worktree_setup",
-        worktreePath: "/tmp/project/.paseo/worktrees/feature-a",
+        worktreePath: "/tmp/project/.dgpt-studio/worktrees/feature-a",
         branchName: "feature-a",
         log: "phase-one\n",
         commands: [
           {
             index: 1,
             command: "npm install",
-            cwd: "/tmp/project/.paseo/worktrees/feature-a",
+            cwd: "/tmp/project/.dgpt-studio/worktrees/feature-a",
             log: "phase-one\n",
             status: "running",
             exitCode: null,
@@ -4919,7 +4919,7 @@ test("sends create_agent_request with workspace and caller identity", async () =
   const createPromise = client.createAgent({
     idempotencyKey: "one-creation",
     provider: "codex",
-    cwd: "/tmp/project/.paseo/worktrees/feature-a",
+    cwd: "/tmp/project/.dgpt-studio/worktrees/feature-a",
     workspaceId: "ws-feature-a",
     callerAgentId: "parent-agent",
     title: "Compat agent",
@@ -10281,7 +10281,7 @@ test.each([false, true])(
     if (!supported) {
       await expect(
         client.sendAgentMessage("recipient", "review", { sourceAgentId: "server::sender" }),
-      ).rejects.toThrow("Update the Paseo host");
+      ).rejects.toThrow("Update the D:GPT Studio host");
       expect(transport.sent).toHaveLength(0);
     }
     const send = client.sendAgentMessage("recipient", "review", {
@@ -10388,7 +10388,7 @@ describe("agent sender active-turn behaviors", () => {
         sourceAgentId: "sender",
         activeTurnBehavior: "steer",
       }),
-    ).rejects.toThrow("Update the Paseo host to steer a running turn from an agent");
+    ).rejects.toThrow("Update the D:GPT Studio host to steer a running turn from an agent");
     expect(transport.sent).toHaveLength(sentBefore);
   });
 
@@ -10416,7 +10416,7 @@ describe("agent sender active-turn behaviors", () => {
     await expect(
       client.sendAgentMessage("recipient", "review", { activeTurnBehavior: "queue" }),
     ).rejects.toThrow(
-      "Update the Paseo host to queue a message behind a running turn without an agent sender.",
+      "Update the D:GPT Studio host to queue a message behind a running turn without an agent sender.",
     );
     expect(transport.sent).toHaveLength(0);
   });

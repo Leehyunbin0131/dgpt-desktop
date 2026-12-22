@@ -47,7 +47,7 @@ describe("daemonLaunchEnvironment", () => {
     }
   });
 
-  test.each(["Paseo.desktop", "paseo-desktop.desktop"])(
+  test.each(["dgpt-studio.desktop"])(
     "keeps the desktop identity %s out of a Linux managed daemon",
     (identity) => {
       const inputEnv = {

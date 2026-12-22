@@ -12,6 +12,7 @@ import { withGlobalOptions } from "../utils/command-options.js";
 import type { CommandOptions } from "../output/index.js";
 import { launchLocalDaemon, parseTimeoutMs } from "./daemon/local-daemon.js";
 import { connectToDaemon } from "../utils/client.js";
+import { DEFAULT_DAEMON_PORT, REPOSITORY_URL } from "@getpaseo/protocol/brand";
 import { formatPairingInstructions } from "../output/pairing.js";
 import {
   confirmRelayPairing,
@@ -115,18 +116,16 @@ function printNextSteps(pairingUrl: string | null, paseoHome: string, richUi: bo
   const daemonLogPath = path.join(paseoHome, "daemon.log");
   const nextStepsLines = [
     pairingUrl
-      ? "1. Open Paseo and scan the QR code above, or paste the pairing link."
-      : "1. Open Paseo and connect to your daemon.",
-    "2. Web app: https://app.paseo.sh",
-    "3. Desktop app: https://github.com/getpaseo/paseo/releases/latest",
-    "4. Docs: https://paseo.sh/docs",
-    `5. Example: paseo run --home ${JSON.stringify(paseoHome)} --output-schema schema.json "extract fields"`,
+      ? "1. Open D:GPT Studio and scan the QR code above, or paste the pairing link."
+      : "1. Open D:GPT Studio and connect to your daemon.",
+    `2. Desktop app: ${REPOSITORY_URL}/releases/latest`,
+    `3. Example: dgpt-studio run --home ${JSON.stringify(paseoHome)} --output-schema schema.json "extract fields"`,
   ];
   const quickReferenceLines = [
-    "1. paseo --help",
-    `2. paseo ls --home ${JSON.stringify(paseoHome)}`,
-    `3. paseo run --home ${JSON.stringify(paseoHome)} "your prompt"`,
-    `4. paseo status --home ${JSON.stringify(paseoHome)}`,
+    "1. dgpt-studio --help",
+    `2. dgpt-studio ls --home ${JSON.stringify(paseoHome)}`,
+    `3. dgpt-studio run --home ${JSON.stringify(paseoHome)} "your prompt"`,
+    `4. dgpt-studio status --home ${JSON.stringify(paseoHome)}`,
     `5. Daemon logs: ${daemonLogPath}`,
   ];
 
@@ -152,7 +151,7 @@ export function onboardCommand(): Command {
   return addLocalDaemonOptions(new Command("onboard"))
     .description("Run first-time setup, start daemon, and print pairing instructions")
     .option("--listen <listen>", "Listen target (host:port, port, or unix socket path)")
-    .option("--port <port>", "Port to listen on (default: 6767)")
+    .option("--port <port>", `Port to listen on (default: ${DEFAULT_DAEMON_PORT})`)
     .option("--relay", "Enable relay connection without prompting")
     .option("--no-relay", "Disable relay connection")
     .option("--no-mcp", "Disable the Agent MCP HTTP endpoint")
@@ -230,10 +229,16 @@ function persistSetupChoices(paseoHome: string, options: OnboardOptions): void {
   savePersistedConfig(paseoHome, persisted);
 }
 
+/** A relay can only be turned on when the config names one: the product ships without its own. */
+async function shouldEnableRelay(paseoHome: string, richUi: boolean): Promise<boolean> {
+  const hasRelay = Boolean(loadPersistedConfig(paseoHome).daemon?.relay?.endpoint);
+  return richUi && hasRelay ? confirmRelayPairing() : false;
+}
+
 export async function runOnboard(options: OnboardOptions): Promise<void> {
   const richUi = process.stdin.isTTY && process.stdout.isTTY;
   if (richUi) {
-    intro("Welcome to Paseo");
+    intro("Welcome to D:GPT Studio");
   }
 
   if (options.listen && options.port) {
@@ -248,7 +253,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   const alreadyRunning = await readDaemonInstance(paseoHome);
   persistSetupChoices(paseoHome, options);
   if (richUi) {
-    renderNote(paseoHome, "Paseo home");
+    renderNote(paseoHome, "D:GPT Studio home");
   }
 
   const voiceEnabled = await resolveAndPersistVoice(paseoHome, options);
@@ -275,7 +280,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   if (options.relay === false) {
     log.message("Relay pairing skipped because --no-relay was provided.");
     printNextSteps(null, paseoHome, richUi);
-    if (richUi) outro("Paseo daemon is running.");
+    if (richUi) outro("D:GPT Studio daemon is running.");
     return;
   }
 
@@ -285,11 +290,11 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   });
 
   if (!pairing.relayEnabled) {
-    const shouldEnable = richUi ? await confirmRelayPairing() : false;
+    const shouldEnable = await shouldEnableRelay(paseoHome, richUi);
     if (!shouldEnable) {
       printDirectConnectionGuidance();
       printNextSteps(null, paseoHome, richUi);
-      if (richUi) outro("Paseo daemon is running.");
+      if (richUi) outro("D:GPT Studio daemon is running.");
       return;
     }
     pairing = await resolveLocalPairingOffer({ paseoHome, enableRelay: true });
@@ -300,7 +305,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
     log.warn("Relay pairing URL is unavailable for this daemon configuration.");
     printNextSteps(null, paseoHome, richUi);
     if (richUi) {
-      outro("Paseo daemon is running.");
+      outro("D:GPT Studio daemon is running.");
     }
     return;
   }
@@ -314,6 +319,6 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   );
   printNextSteps(pairing.url, paseoHome, richUi);
   if (richUi) {
-    outro("Paseo is ready!");
+    outro("D:GPT Studio is ready!");
   }
 }

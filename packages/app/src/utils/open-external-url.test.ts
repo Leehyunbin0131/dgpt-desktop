@@ -9,16 +9,16 @@ describe("unified link opening", () => {
     "ms-msdt:/id%20PCWDiagnostic",
     "intent://scan",
     "content://com.android.contacts/1",
-    "paseo://pair#offer=secret",
-    "paseo://app/chat",
-    "paseo://unknown",
+    "dgpt-studio://pair#offer=secret",
+    "dgpt-studio://app/chat",
+    "dgpt-studio://unknown",
     "/relative",
     "invalid",
   ])("safely ignores blocked or invalid URL %s for fire-and-forget callers", async (url) => {
     await expect(openExternalUrl(url)).resolves.toBeUndefined();
   });
 
-  it("routes web, custom app, and internal paseo:// links consistently on Desktop", async () => {
+  it("routes web, custom app, and internal dgpt-studio:// links consistently on Desktop", async () => {
     const desktopOpened: string[] = [];
     const internalOpened: PaseoInternalLinkTarget[] = [];
     const browserOpened: string[] = [];
@@ -36,8 +36,8 @@ describe("unified link opening", () => {
 
     await open("https://paseo.sh/docs");
     await open("vscode://vscode-remote/ssh-remote+box/repo");
-    await open("paseo://h/srv-1/agent/agent-2");
-    await open("paseo://pair#offer=secret");
+    await open("dgpt-studio://h/srv-1/agent/agent-2");
+    await open("dgpt-studio://pair#offer=secret");
     await open("javascript:alert(1)");
 
     expect(desktopOpened).toEqual([
@@ -48,7 +48,7 @@ describe("unified link opening", () => {
     expect(browserOpened).toEqual([]);
   });
 
-  it("delegates web and custom app links to window.open on browser Web and navigates paseo:// in-app", async () => {
+  it("delegates web and custom app links to window.open on browser Web and navigates dgpt-studio:// in-app", async () => {
     const browserOpened: string[] = [];
     const internalOpened: PaseoInternalLinkTarget[] = [];
 
@@ -63,15 +63,15 @@ describe("unified link opening", () => {
 
     await open("https://paseo.sh/docs");
     await open("vscode://file/tmp/a.ts");
-    await open("paseo://settings/general");
-    await open("paseo://app/chat");
+    await open("dgpt-studio://settings/general");
+    await open("dgpt-studio://app/chat");
     await open("ms-msdt:/id");
 
     expect(browserOpened).toEqual(["https://paseo.sh/docs", "vscode://file/tmp/a.ts"]);
     expect(internalOpened).toEqual([{ kind: "route", route: "/settings/general" }]);
   });
 
-  it("runs mobile consent authorization for custom schemes, opens http(s) directly, and routes paseo:// in-app on Mobile", async () => {
+  it("runs mobile consent authorization for custom schemes, opens http(s) directly, and routes dgpt-studio:// in-app on Mobile", async () => {
     const nativeOpened: string[] = [];
     const internalOpened: PaseoInternalLinkTarget[] = [];
     const authorizationRequests: string[] = [];
@@ -92,8 +92,8 @@ describe("unified link opening", () => {
     });
 
     await open("https://paseo.sh/docs");
-    await open("paseo://h/srv-1/workspace/ws-1");
-    await open("paseo://pair#offer=secret");
+    await open("dgpt-studio://h/srv-1/workspace/ws-1");
+    await open("dgpt-studio://pair#offer=secret");
     await open("intent://scan");
     await open("mailto:person@example.com");
     await open("obsidian://open?vault=notes");

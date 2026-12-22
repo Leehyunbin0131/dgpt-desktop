@@ -97,7 +97,7 @@ export function SettingsRow({
   labelAccessory,
   hint,
   hintStatus,
-  links,
+  links: allLinks,
   error,
   errorTestID,
   controlLayout = "intrinsic",
@@ -105,7 +105,8 @@ export function SettingsRow({
   testID,
 }: AppSettingsRowProps) {
   const layout = useSettingsRowLayout();
-  const hasLinks = links !== undefined && links.length > 0;
+  const links = allLinks?.filter((link) => link.href !== null) ?? [];
+  const hasLinks = links.length > 0;
   const hasSubtext = Boolean(hint || hintStatus || hasLinks || error);
   const rowStyle = useMemo(() => [layout.row, styles.adaptiveRow], [layout]);
   const leadStyle = useMemo(

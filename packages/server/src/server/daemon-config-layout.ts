@@ -1,7 +1,8 @@
 import path from "node:path";
+import { DEFAULT_DAEMON_PORT } from "@getpaseo/protocol/brand";
 
 /** Default local daemon port and listen address when config.json omits `daemon.listen`. */
-export const DEFAULT_DAEMON_PORT = 6767;
+export { DEFAULT_DAEMON_PORT };
 export const DEFAULT_DAEMON_LISTEN = `127.0.0.1:${DEFAULT_DAEMON_PORT}`;
 
 export const DAEMON_CONFIG_FILENAME = "config.json";

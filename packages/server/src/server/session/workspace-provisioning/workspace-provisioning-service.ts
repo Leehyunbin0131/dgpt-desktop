@@ -289,7 +289,7 @@ export function createWorkspaceProvisioningService(deps: {
   async function findOrCreateProjectForDirectory(cwd: string): Promise<PersistedProjectRecord> {
     const rootPath = resolve(cwd);
     if (resolveManagedWorkspaceScope(rootPath, deps.paseoHome)) {
-      throw new Error("Cannot add a Paseo-managed workspace directory as a project");
+      throw new Error("Cannot add a D:GPT Studio-managed workspace directory as a project");
     }
     const checkout = await workspaceGitService.getCheckout(rootPath);
     const timestamp = new Date().toISOString();

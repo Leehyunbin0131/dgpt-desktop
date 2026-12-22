@@ -1,4 +1,6 @@
-export const DEFAULT_SSH_DAEMON_PORT = 6767;
+import { DEFAULT_DAEMON_PORT } from "./brand.js";
+
+export const DEFAULT_SSH_DAEMON_PORT = DEFAULT_DAEMON_PORT;
 
 export interface SshTransportTarget {
   host: string;

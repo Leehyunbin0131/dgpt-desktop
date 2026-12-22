@@ -425,7 +425,7 @@ function configureOpenCodeProviderStub(
   const opencodeModes: AgentMode[] = [
     { id: "build", label: "Build", description: "Can edit" },
     { id: "plan", label: "Plan", description: "Read-only" },
-    { id: "paseo-custom", label: "Paseo Custom", description: "Custom OpenCode agent" },
+    { id: "paseo-custom", label: "D:GPT Studio Custom", description: "Custom OpenCode agent" },
   ];
   const entries: ProviderSnapshotEntry[] = [
     buildSnapshotEntry({
@@ -452,7 +452,7 @@ function configureOpenCodeProviderStub(
   ];
   const customOpenCodeModes: AgentMode[] = [
     ...opencodeModes,
-    { id: "paseo-custom", label: "Paseo Custom" },
+    { id: "paseo-custom", label: "D:GPT Studio Custom" },
   ];
   if (options.customOpenCodeProvider) {
     entries.push(
@@ -985,7 +985,7 @@ async function createAgentMcpServer(
   return server;
 }
 
-describe("bundled Paseo skill", () => {
+describe("bundled D:GPT Studio skill", () => {
   it("documents only advertised create_workspace input names", async () => {
     const server = await createAgentMcpServer({
       agentManager: new BoundaryAgentManagerFake() as AgentManager,
@@ -998,7 +998,7 @@ describe("bundled Paseo skill", () => {
 
     try {
       const skill = await readFile(
-        new URL("../../../../../skills/paseo/SKILL.md", import.meta.url),
+        new URL("../../../../../skills/dgpt-studio/SKILL.md", import.meta.url),
         "utf8",
       );
       const paragraph = skill.split("\n").find((line) => line.startsWith("**`create_workspace`**"));
@@ -1039,7 +1039,7 @@ describe("bundled Paseo skill", () => {
 
     try {
       const skill = await readFile(
-        new URL("../../../../../skills/paseo/SKILL.md", import.meta.url),
+        new URL("../../../../../skills/dgpt-studio/SKILL.md", import.meta.url),
         "utf8",
       );
       const section = skill.split("Materialize the selected profile into the call:")[1]!;
@@ -1110,7 +1110,7 @@ describe("bundled Paseo skill", () => {
   });
 });
 
-describe("Paseo tool timeline presentation", () => {
+describe("D:GPT Studio tool timeline presentation", () => {
   it("catalogs a timeline label for every advertised tool", async () => {
     const server = await createAgentMcpServer({
       agentManager: new BoundaryAgentManagerFake() as AgentManager,
@@ -1422,7 +1422,7 @@ describe("browser MCP tools", () => {
     expect(response.content).toEqual([
       {
         type: "text",
-        text: "No Paseo browser tabs are open. Call browser_new_tab to create one.",
+        text: "No D:GPT Studio browser tabs are open. Call browser_new_tab to create one.",
       },
     ]);
     expect(response.structuredContent).toEqual({
@@ -1457,7 +1457,7 @@ describe("browser MCP tools", () => {
     expect(response.content).toEqual([
       {
         type: "text",
-        text: "This browser tool needs a workspace. Start the agent from a Paseo workspace before calling browser_new_tab or browser_list_tabs.",
+        text: "This browser tool needs a workspace. Start the agent from a D:GPT Studio workspace before calling browser_new_tab or browser_list_tabs.",
       },
     ]);
     expect(response.structuredContent).toEqual({
@@ -1465,7 +1465,7 @@ describe("browser MCP tools", () => {
       error: {
         code: "browser_denied",
         message:
-          "This browser tool needs a workspace. Start the agent from a Paseo workspace before calling browser_new_tab or browser_list_tabs.",
+          "This browser tool needs a workspace. Start the agent from a D:GPT Studio workspace before calling browser_new_tab or browser_list_tabs.",
         retryable: false,
       },
       context: { agentId: "agent-1", cwd: REPO_CWD },
@@ -3925,7 +3925,7 @@ describe("create_agent MCP tool", () => {
           source: "handoff",
         },
       }),
-    ).rejects.toThrow(/reserved Paseo labels/);
+    ).rejects.toThrow(/reserved D:GPT Studio labels/);
 
     await tool.handler({
       ...detachedCurrentWorkspace(),

@@ -289,11 +289,11 @@
           "additionalProperties": false
         },
         "mcpServer": {
-          "description": "MCP Server: Paseo's tools over HTTP at /mcp for clients outside Paseo.",
+          "description": "MCP Server: D:GPT Studio's tools over HTTP at /mcp for clients outside D:GPT Studio.",
           "type": "object",
           "properties": {
             "enabled": {
-              "description": "Serve Paseo tools to outside MCP clients at /mcp. Defaults to false.",
+              "description": "Serve D:GPT Studio tools to outside MCP clients at /mcp. Defaults to false.",
               "type": "boolean"
             },
             "tunnelProviderId": {
@@ -325,7 +325,7 @@
               "type": "object",
               "properties": {
                 "bearerTokens": {
-                  "description": "Accept Bearer tokens created in Paseo. Defaults to true. When this and oauth are both false, /mcp accepts requests without a token and grants them defaultPermissions.",
+                  "description": "Accept Bearer tokens created in D:GPT Studio. Defaults to true. When this and oauth are both false, /mcp accepts requests without a token and grants them defaultPermissions.",
                   "type": "boolean"
                 },
                 "oauth": {

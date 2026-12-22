@@ -24,10 +24,10 @@ afterEach(() => {
 });
 
 describe("daemon-files config readers", () => {
-  it("defaults configured listen to 127.0.0.1:6767 only when config.json is missing", async () => {
+  it("defaults configured listen to 127.0.0.1:4787 only when config.json is missing", async () => {
     const home = createTempHome();
     await expect(readDaemonConfigSummary(home)).resolves.toEqual({
-      configuredListen: "127.0.0.1:6767",
+      configuredListen: "127.0.0.1:4787",
       logPath: path.join(home, "daemon.log"),
     });
     await expect(daemonLogPath(home)).resolves.toBe(path.join(home, "daemon.log"));
@@ -115,7 +115,7 @@ describe("readDaemonInstance under a supervisor that does not publish ownerEndpo
         startedAt: new Date().toISOString(),
         hostname: "test",
         uid: 0,
-        listen: "127.0.0.1:6767",
+        listen: "127.0.0.1:4787",
         serverId: "srv_a",
         ...(bootId ? { bootId } : {}),
         ...fields,

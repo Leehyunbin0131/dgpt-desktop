@@ -586,7 +586,10 @@ test("deduplicates a recovered digest when a crash happened after enqueue and be
   const home = await createTestHome();
   const messageStore = createMemoryAgentMessageQueueStore();
   const { activity: _activity, ...snapshot } = initial;
-  const digestText = [`Paseo change request update for ${url}`, "Checks passed on aaa."].join("\n");
+  const digestText = [
+    `D:GPT Studio change request update for ${url}`,
+    "Checks passed on aaa.",
+  ].join("\n");
   await messageStore.enqueue({
     recipientId: "first",
     id: "change-request-digest:digest-1:first",

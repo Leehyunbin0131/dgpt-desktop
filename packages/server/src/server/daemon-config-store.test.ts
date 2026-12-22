@@ -783,7 +783,7 @@ describe("DaemonConfigStore", () => {
     );
 
     await expect(store.patch({ relay: { enabled: true } })).rejects.toThrow(
-      "Relay is controlled by a daemon launch override",
+      "Relay cannot be changed here",
     );
   });
 
@@ -1555,7 +1555,7 @@ describe("DaemonConfigStore", () => {
       providers: {
         "paseo-e2e-acp": {
           extends: "acp",
-          label: "Paseo E2E ACP",
+          label: "D:GPT Studio E2E ACP",
           description: "E2E ACP provider fixture",
           command: ["npx", "-y", "--version"],
           env: {},
@@ -1566,7 +1566,7 @@ describe("DaemonConfigStore", () => {
     const persisted = loadPersistedConfig(paseoHome);
     expect(persisted.agents?.providers?.["paseo-e2e-acp"]).toEqual({
       extends: "acp",
-      label: "Paseo E2E ACP",
+      label: "D:GPT Studio E2E ACP",
       description: "E2E ACP provider fixture",
       command: ["npx", "-y", "--version"],
       env: {},

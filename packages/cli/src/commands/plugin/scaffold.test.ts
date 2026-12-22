@@ -46,7 +46,7 @@ describe("plugin scaffold", () => {
     expect(overview.replace(/<!--[\s\S]*?-->/g, "").trim()).toBe("");
     expect(overview).toContain("required to list");
     expect(overview).toContain("README");
-    expect(overview).toContain("choosing a plugin in Paseo");
+    expect(overview).toContain("choosing a plugin in D:GPT Studio");
     expect(overview).toContain("Length follows complexity");
     expect(overview).toContain("1. Describe what your plugin is and does");
     expect(overview).toContain("2. Explain how it works only when it is not obvious");
@@ -169,7 +169,7 @@ export async function hashFile(filePath: string) {
       );
       await expect(
         readFile(path.join(directory, "client/greeting.tsx"), "utf8"),
-      ).resolves.toContain(`openExternal("https://paseo.sh")`);
+      ).resolves.toContain(`openExternal("https://github.com/Leehyunbin0131/dgpt-studio")`);
       await expect(readFile(path.join(directory, "server/greeting.ts"), "utf8")).resolves.toContain(
         '"Hello, " + name + "!"',
       );
@@ -184,7 +184,7 @@ export async function hashFile(filePath: string) {
     },
   );
 
-  it("typechecks client and server Paseo API access", async () => {
+  it("typechecks client and server D:GPT Studio API access", async () => {
     const parent = await mkdtemp(path.join(process.cwd(), ".plugin-scaffold-"));
     directories.push(parent);
     const directory = path.join(parent, "paseo-api-plugin");
@@ -235,7 +235,7 @@ export function Surface({ navigation }: PluginSurfaceProps) {
   navigation?.openAgent({ serverId: "server-2", agentId: "agent-2" });
   navigation?.openWorkspace({ serverId: "server-2", workspaceId: "workspace-2" });
   void createWorkspace;
-  return <><Icon name="Settings" size={18} color="#123456" /><Text onPress={() => toast.show("Ready")}>Paseo API</Text><Modal title="Example" icon={<Icon name="Settings" />} open={false} onOpenChange={() => {}}><Modal.Content><Text>Modal</Text></Modal.Content></Modal></>;
+  return <><Icon name="Settings" size={18} color="#123456" /><Text onPress={() => toast.show("Ready")}>D:GPT Studio API</Text><Modal title="Example" icon={<Icon name="Settings" />} open={false} onOpenChange={() => {}}><Modal.Content><Text>Modal</Text></Modal.Content></Modal></>;
 }
 
 export function AgentPanel({ workspaceId, agentId }: PluginAgentPanelProps) {
@@ -454,7 +454,7 @@ export async function hashFile(filePath: string) {
     },
   );
 
-  it("parses --server-only on paseo plugin init", async () => {
+  it("parses --server-only on dgpt-studio plugin init", async () => {
     const parent = await mkdtemp(path.join(tmpdir(), "paseo-plugin-scaffold-"));
     directories.push(parent);
     const directory = path.join(parent, "cli-server-plugin");

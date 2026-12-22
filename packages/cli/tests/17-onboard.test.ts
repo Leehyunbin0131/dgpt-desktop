@@ -27,6 +27,18 @@ try {
   ]);
   assert.strictEqual(configured.exitCode, 0, configured.stderr);
 
+  // Nothing listens there: a relay only has to be named to be turned on in Test 2.
+  const relayNamed = await runLocalPaseo([
+    "daemon",
+    "config",
+    "set",
+    "daemon.relay.endpoint",
+    "127.0.0.1:1",
+    "--home",
+    paseoHome,
+  ]);
+  assert.strictEqual(relayNamed.exitCode, 0, relayNamed.stderr);
+
   console.log("Test 1: `paseo` runs blocking onboarding without implicit relay pairing");
   const onboard = await $`PASEO_HOME=${paseoHome} PASEO_PAIRING_QR=0 npx paseo`.nothrow();
 
@@ -45,13 +57,19 @@ try {
     onboard.stdout.includes("CLI quick reference"),
     "onboard output should include CLI quick reference",
   );
-  assert(onboard.stdout.includes("paseo --help"), "onboard output should include --help shortcut");
-  assert(onboard.stdout.includes("paseo ls"), "onboard output should include ls shortcut");
   assert(
-    onboard.stdout.includes(`paseo run --home ${JSON.stringify(paseoHome)} "your prompt"`),
+    onboard.stdout.includes("dgpt-studio --help"),
+    "onboard output should include --help shortcut",
+  );
+  assert(onboard.stdout.includes("dgpt-studio ls"), "onboard output should include ls shortcut");
+  assert(
+    onboard.stdout.includes(`dgpt-studio run --home ${JSON.stringify(paseoHome)} "your prompt"`),
     "onboard output should include a run shortcut for the selected home",
   );
-  assert(onboard.stdout.includes("paseo status"), "onboard output should include status shortcut");
+  assert(
+    onboard.stdout.includes("dgpt-studio status"),
+    "onboard output should include status shortcut",
+  );
   assert(
     onboard.stdout.includes(join(paseoHome, "daemon.log")),
     "onboard output should include daemon log path",

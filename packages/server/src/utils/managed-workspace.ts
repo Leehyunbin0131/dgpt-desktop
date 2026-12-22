@@ -176,7 +176,7 @@ export async function recreateManagedWorkspaceRoot(
 ): Promise<void> {
   const root = await resolveOwnedManagedWorkspaceRoot(cwd, paseoHome);
   if (!root) {
-    throw new Error(`Not a Paseo managed workspace directory: ${cwd}`);
+    throw new Error(`Not a D:GPT Studio managed workspace directory: ${cwd}`);
   }
   await mkdir(root, { recursive: true });
 }

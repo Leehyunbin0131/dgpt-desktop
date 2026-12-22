@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { docsUrl } from "@getpaseo/protocol/brand";
 import { ScrollView, Text, View } from "react-native";
 import Animated, {
   cancelAnimation,
@@ -34,7 +35,7 @@ interface StartupSplashScreenProps {
   };
 }
 
-const DOCS_URL = "https://paseo.sh/docs";
+const DOCS_URL = docsUrl("index");
 
 // On native this screen sits under the launch splash and takes over when it fades, so its logo
 // matches the launch logo: 135dp wide, which the glyph reaches at this SVG size.
@@ -43,7 +44,7 @@ const SHIMMER_PEAK_WIDTH = 120;
 const SHIMMER_DURATION_MS = 1800;
 
 function openDocs(): void {
-  void openExternalUrl(DOCS_URL);
+  if (DOCS_URL) void openExternalUrl(DOCS_URL);
 }
 
 const WEB_SPLASH_SHIMMER_KEYFRAME_ID = "paseo-splash-shimmer-keyframes";
@@ -438,9 +439,11 @@ export function StartupSplashScreen({ bootstrapState }: StartupSplashScreenProps
             <Button variant="outline" leftIcon={warningIcon} onPress={openBugReport}>
               Open GitHub issue
             </Button>
-            <Button variant="outline" leftIcon={bookIcon} onPress={openDocs}>
-              Docs
-            </Button>
+            {DOCS_URL ? (
+              <Button variant="outline" leftIcon={bookIcon} onPress={openDocs}>
+                Docs
+              </Button>
+            ) : null}
             <Button variant="default" leftIcon={retryIcon} onPress={bootstrapState.retry}>
               Retry
             </Button>

@@ -13,7 +13,7 @@ import { ManagedPluginSources } from "./managed-source.js";
 async function createRepository(): Promise<string> {
   const repository = await createTempDir("paseo-plugin-git-repository-");
   await runGitCommand(["init", "-b", "main"], { cwd: repository });
-  await runGitCommand(["config", "user.name", "Paseo Tests"], { cwd: repository });
+  await runGitCommand(["config", "user.name", "D:GPT Studio Tests"], { cwd: repository });
   await runGitCommand(["config", "user.email", "paseo@example.test"], { cwd: repository });
   await writeFile(
     path.join(repository, "paseo-plugin.json"),
@@ -525,7 +525,7 @@ describe("managed Git plugin sources", () => {
 describe("registry plugin sources", () => {
   it("explains how to choose a revision when --ref is used with a registry id", async () => {
     const home = await createTempDir("paseo-registry-ref-home-");
-    const sources = new ManagedPluginSources(home);
+    const sources = new ManagedPluginSources(home, { defaultUrl: "https://plugins.example.test" });
     await expect(
       sources.prepareInstall({ source: "fixture/example", ref: "main" }),
     ).rejects.toThrow(

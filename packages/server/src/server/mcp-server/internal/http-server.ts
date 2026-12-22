@@ -127,9 +127,9 @@ function resolveAccess(req: IncomingMessage, deps: McpServerHttpDependencies): R
 }
 
 function deniedDescription(auth: McpServerAuth): string {
-  if (!auth.oauth) return "Provide a valid MCP Server token from Paseo Settings.";
-  if (!auth.bearerTokens) return "Sign in to Paseo first.";
-  return "Sign in to Paseo, or provide a valid MCP Server token from Paseo Settings.";
+  if (!auth.oauth) return "Provide a valid MCP Server token from D:GPT Studio Settings.";
+  if (!auth.bearerTokens) return "Sign in to D:GPT Studio first.";
+  return "Sign in to D:GPT Studio, or provide a valid MCP Server token from D:GPT Studio Settings.";
 }
 
 /**
@@ -266,7 +266,7 @@ export function createMcpServerRoutes(
       sendJson(res, 421, {
         error: "misdirected_request",
         error_description:
-          "This address is not one Paseo knows. Add it as a custom URL in Paseo's MCP Server settings.",
+          "This address is not one D:GPT Studio knows. Add it as a custom URL in D:GPT Studio's MCP Server settings.",
       });
       return;
     }
@@ -363,7 +363,7 @@ export function createMcpServerRoutes(
       // Anyone who reaches the server can fill the waiting slots. An approval code still works.
       renderCodePage(res, request, {
         status: 200,
-        notice: "Too many sign-ins are waiting in Paseo. Use an approval code instead.",
+        notice: "Too many sign-ins are waiting in D:GPT Studio. Use an approval code instead.",
         error: null,
       });
     }

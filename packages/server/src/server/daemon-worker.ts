@@ -9,7 +9,7 @@ import type { DaemonLifecycleIntent } from "./bootstrap.js";
 import { getProcessDiagnostics } from "./process-diagnostics.js";
 import { publishWorkerOwnerEndpoint } from "./worker-owner-endpoint.js";
 
-process.title = "Paseo Daemon";
+process.title = "D:GPT Studio Daemon";
 
 type SupervisorLifecycleMessage =
   | {
@@ -100,7 +100,8 @@ function applyCliFlagOverrides(config: ReturnType<typeof loadConfig>): void {
     }
   };
   if (process.argv.includes("--relay")) {
-    config.relayEnabled = true;
+    // There is no default relay server, so the flag needs a configured endpoint.
+    config.relayEnabled = Boolean(config.relayEndpoint);
     config.relayEnabledMutable = false;
     cli.relayEnabled = true;
     override("daemon.relay.enabled");

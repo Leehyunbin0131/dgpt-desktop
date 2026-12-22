@@ -1315,7 +1315,7 @@ const x = 1;
     });
   });
 
-  it("still publishes a never-pushed Paseo worktree branch to origin in a fork setup", async () => {
+  it("still publishes a never-pushed D:GPT Studio worktree branch to origin in a fork setup", async () => {
     const { remoteDir } = setupRemoteTrackingMain(repoDir, tempDir);
     const forkDir = join(tempDir, "fork.git");
     execFileSync("git", ["init", "--bare", "-b", "main", forkDir]);
@@ -1585,7 +1585,7 @@ const x = 1;
 
     // Paseo writes this configuration for a PR checkout, so that its push reaches the
     // contributor's branch.
-    it("pushes a Paseo worktree to the push refspec Paseo configured for it", async () => {
+    it("pushes a D:GPT Studio worktree to the push refspec D:GPT Studio configured for it", async () => {
       setupRemoteTrackingMain(repoDir, tempDir, "upstream");
       const prRemoteDir = join(tempDir, "pr-remote.git");
       execFileSync("git", ["init", "--bare", "-b", "main", prRemoteDir]);
@@ -1779,7 +1779,7 @@ const x = 1;
     });
   });
 
-  it("re-publishes a Paseo worktree branch whose remote copy was deleted and pruned", async () => {
+  it("re-publishes a D:GPT Studio worktree branch whose remote copy was deleted and pruned", async () => {
     const { remoteDir } = setupRemoteTrackingMain(repoDir, tempDir);
     const worktree = await createLegacyWorktreeForTest({
       branchName: "merged-feature",
@@ -1825,7 +1825,7 @@ const x = 1;
     });
   });
 
-  it("does not report full history as unpushed for fresh no-track Paseo worktrees", async () => {
+  it("does not report full history as unpushed for fresh no-track D:GPT Studio worktrees", async () => {
     setupRemoteTrackingMain(repoDir, tempDir);
     commitFile(repoDir, "second.txt", "second\n", "second commit");
     execFileSync("git", ["push"], { cwd: repoDir });
@@ -2554,7 +2554,7 @@ const x = 1;
     expect(diff.diff).toContain("# untracked-large.txt: diff too large omitted");
   });
 
-  it("resolves the Git common directory once when reading Paseo worktree facts", async () => {
+  it("resolves the Git common directory once when reading D:GPT Studio worktree facts", async () => {
     const result = await createLegacyWorktreeForTest({
       branchName: "main",
       cwd: repoDir,
@@ -4599,7 +4599,7 @@ const x = 1;
     );
   });
 
-  it("uses stored baseRefName for Paseo worktrees (no heuristics)", async () => {
+  it("uses stored baseRefName for D:GPT Studio worktrees (no heuristics)", async () => {
     // Create a non-default base branch with a unique commit.
     execFileSync("git", ["checkout", "-b", "develop"], { cwd: repoDir });
     writeFileSync(join(repoDir, "file.txt"), "develop\n");
@@ -4648,7 +4648,7 @@ const x = 1;
     ).rejects.toThrow("Base ref mismatch: stored refs/heads/main, requested other");
   });
 
-  it("excludes dirty working tree changes from Paseo worktree base diffs", async () => {
+  it("excludes dirty working tree changes from D:GPT Studio worktree base diffs", async () => {
     const worktree = await createLegacyWorktreeForTest({
       branchName: "feature",
       cwd: repoDir,
@@ -4963,7 +4963,7 @@ const x = 1;
     expect(shortstat).toEqual({ additions: 1, deletions: 0 });
   });
 
-  it("falls back to plain git checkout status when Paseo worktree metadata is missing", async () => {
+  it("falls back to plain git checkout status when D:GPT Studio worktree metadata is missing", async () => {
     const worktree = await createLegacyWorktreeForTest({
       branchName: "feature",
       cwd: repoDir,
@@ -4990,7 +4990,7 @@ const x = 1;
         "worktree /home/user/repo",
         "branch refs/heads/main",
         "",
-        "worktree /home/user/.paseo/worktrees/feature",
+        "worktree /home/user/.dgpt-studio/worktrees/feature",
         "branch refs/heads/feature",
         "",
       ].join("\n");
@@ -4999,7 +4999,7 @@ const x = 1;
       expect(entries).toHaveLength(2);
       expect(entries[0]).toEqual({ path: "/home/user/repo", branchRef: "refs/heads/main" });
       expect(entries[1]).toEqual({
-        path: "/home/user/.paseo/worktrees/feature",
+        path: "/home/user/.dgpt-studio/worktrees/feature",
         branchRef: "refs/heads/feature",
       });
     });
@@ -5013,12 +5013,12 @@ const x = 1;
   });
 
   describe("isPaseoWorktreePath", () => {
-    it("matches Unix .paseo/worktrees/ paths", () => {
-      expect(isPaseoWorktreePath("/home/user/.paseo/worktrees/feature")).toBe(true);
+    it("matches Unix .dgpt-studio/worktrees/ paths", () => {
+      expect(isPaseoWorktreePath("/home/user/.dgpt-studio/worktrees/feature")).toBe(true);
     });
 
-    it("matches Windows .paseo\\worktrees\\ paths", () => {
-      expect(isPaseoWorktreePath("C:\\Users\\dev\\.paseo\\worktrees\\feature")).toBe(true);
+    it("matches Windows .dgpt-studio\\worktrees\\ paths", () => {
+      expect(isPaseoWorktreePath("C:\\Users\\dev\\.dgpt-studio\\worktrees\\feature")).toBe(true);
     });
 
     it("matches worktrees under a custom PASEO_HOME", () => {
@@ -5035,7 +5035,7 @@ const x = 1;
       ).toBe(true);
     });
 
-    it("rejects paths without .paseo/worktrees segment", () => {
+    it("rejects paths without .dgpt-studio/worktrees segment", () => {
       expect(isPaseoWorktreePath("/home/user/repo")).toBe(false);
       expect(isPaseoWorktreePath("C:\\Users\\dev\\repo")).toBe(false);
     });

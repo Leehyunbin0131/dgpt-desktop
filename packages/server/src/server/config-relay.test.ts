@@ -6,6 +6,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { loadConfig, resolveConfigFromPersisted } from "./config.js";
 
 const roots: string[] = [];
+const RELAY = "relay.example.com:443";
 
 async function createPaseoHome(config: unknown): Promise<string> {
   const root = await mkdtemp(path.join(os.tmpdir(), "paseo-config-relay-"));
@@ -22,14 +23,14 @@ describe("daemon relay config", () => {
   });
 
   test("preserves implicit relay-on for a legacy config without enabled", async () => {
-    const home = await createPaseoHome({ version: 1, daemon: { relay: {} } });
+    const home = await createPaseoHome({ version: 1, daemon: { relay: { endpoint: RELAY } } });
     expect(loadConfig(home, { env: {} }).relayEnabled).toBe(true);
   });
 
   test("keeps explicit persisted relay state and marks it mutable", async () => {
     const home = await createPaseoHome({
       version: 1,
-      daemon: { relay: { enabled: false } },
+      daemon: { relay: { endpoint: RELAY, enabled: false } },
     });
     const config = loadConfig(home, { env: {} });
     expect(config.relayEnabled).toBe(false);
@@ -39,12 +40,12 @@ describe("daemon relay config", () => {
   test("removing enabled from a modern config keeps relay disabled", async () => {
     const home = await createPaseoHome({
       version: 1,
-      daemon: { relay: { enabled: false } },
+      daemon: { relay: { endpoint: RELAY, enabled: false } },
     });
     const startup = loadConfig(home, { env: {} });
     const reloaded = resolveConfigFromPersisted(
       home,
-      { version: 1, daemon: { relay: {} } },
+      { version: 1, daemon: { relay: { endpoint: RELAY } } },
       {
         env: startup.configReload?.env,
         relayEnabledFallback: startup.configReload?.relayEnabledFallback,
@@ -55,11 +56,11 @@ describe("daemon relay config", () => {
   });
 
   test("legacy configs retain relay-on compatibility when enabled remains absent", async () => {
-    const home = await createPaseoHome({ version: 1, daemon: { relay: {} } });
+    const home = await createPaseoHome({ version: 1, daemon: { relay: { endpoint: RELAY } } });
     const startup = loadConfig(home, { env: {} });
     const reloaded = resolveConfigFromPersisted(
       home,
-      { version: 1, daemon: { relay: {} } },
+      { version: 1, daemon: { relay: { endpoint: RELAY } } },
       {
         env: startup.configReload?.env,
         relayEnabledFallback: startup.configReload?.relayEnabledFallback,
@@ -69,10 +70,19 @@ describe("daemon relay config", () => {
     expect(reloaded.relayEnabled).toBe(true);
   });
 
+  test("keeps relay off and unchangeable without a relay server", async () => {
+    const home = await createPaseoHome({ version: 1, daemon: { relay: { enabled: true } } });
+    for (const env of [{}, { PASEO_RELAY_ENABLED: "true" }]) {
+      const config = loadConfig(home, { env });
+      expect(config.relayEnabled).toBe(false);
+      expect(config.relayEnabledMutable).toBe(false);
+    }
+  });
+
   test("marks environment relay overrides immutable", async () => {
     const home = await createPaseoHome({
       version: 1,
-      daemon: { relay: { enabled: false } },
+      daemon: { relay: { endpoint: RELAY, enabled: false } },
     });
     const config = loadConfig(home, { env: { PASEO_RELAY_ENABLED: "true" } });
     expect(config.relayEnabled).toBe(true);
@@ -84,7 +94,7 @@ describe("daemon relay config", () => {
     async (value) => {
       const home = await createPaseoHome({
         version: 1,
-        daemon: { relay: { enabled: false } },
+        daemon: { relay: { endpoint: RELAY, enabled: false } },
       });
       const config = loadConfig(home, { env: { PASEO_RELAY_ENABLED: value } });
       expect(config.relayEnabled).toBe(false);
@@ -92,7 +102,7 @@ describe("daemon relay config", () => {
     },
   );
 
-  test("loads relay TLS from env, persisted config, and hosted relay fallback", async () => {
+  test("loads relay TLS from env, persisted config, and is off by default", async () => {
     const persistedHome = await createPaseoHome({
       version: 1,
       daemon: {
@@ -115,11 +125,11 @@ describe("daemon relay config", () => {
     });
     expect(loadConfig(envHome, { env: { PASEO_RELAY_USE_TLS: "true" } }).relayUseTls).toBe(true);
 
-    const hostedHome = await createPaseoHome({
+    const bareHome = await createPaseoHome({
       version: 1,
       daemon: { relay: {} },
     });
-    expect(loadConfig(hostedHome, { env: {} }).relayUseTls).toBe(true);
+    expect(loadConfig(bareHome, { env: {} }).relayUseTls).toBe(false);
   });
 
   test.each([
@@ -179,8 +189,7 @@ describe("daemon relay config", () => {
   });
 
   test("relayPublicUseTls falls back to relayUseTls when unset", async () => {
-    const home = await createPaseoHome({ version: 1, daemon: { relay: {} } });
-    // Default: both true (hosted relay)
+    const home = await createPaseoHome({ version: 1, daemon: { relay: { useTls: true } } });
     expect(loadConfig(home, { env: {} }).relayPublicUseTls).toBe(true);
   });
 

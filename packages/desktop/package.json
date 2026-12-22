@@ -2,16 +2,16 @@
   "name": "@getpaseo/desktop",
   "version": "0.22.3",
   "private": true,
-  "description": "Paseo desktop app (Electron wrapper)",
-  "homepage": "https://paseo.sh",
+  "description": "D:GPT Studio desktop app (Electron wrapper)",
+  "homepage": "https://github.com/Leehyunbin0131/dgpt-studio",
   "license": "Apache-2.0",
   "author": {
-    "name": "Mohamed Boudra",
-    "email": "hello@moboudra.com"
+    "name": "Leehyunbin0131",
+    "email": "Leehyunbin0131@users.noreply.github.com"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/getpaseo/paseo.git"
+    "url": "https://github.com/Leehyunbin0131/dgpt-studio.git"
   },
   "main": "dist/main.js",
   "scripts": {
@@ -49,5 +49,5 @@
     "vitest": "4.1.12",
     "wait-on": "8.0.5"
   },
-  "desktopName": "Paseo.desktop"
+  "desktopName": "dgpt-studio.desktop"
 }

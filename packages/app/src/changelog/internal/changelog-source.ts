@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
+import { REPOSITORY } from "@getpaseo/protocol/brand";
 import { parseChangelog, type ChangelogRelease } from "./parse-changelog";
 
-const CHANGELOG_URL = "https://raw.githubusercontent.com/getpaseo/paseo/main/CHANGELOG.md";
+// CHANGELOG.md is Paseo's, and its entries still arrive with every upstream merge.
+const CHANGELOG_URL = `https://raw.githubusercontent.com/${REPOSITORY.owner}/${REPOSITORY.repo}/main/docs/releases.md`;
 
 export type ChangelogState =
   | { status: "loading" }

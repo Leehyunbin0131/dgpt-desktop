@@ -1,11 +1,12 @@
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { docsUrl } from "@getpaseo/protocol/brand";
 import { useFocusEffect } from "expo-router/react-navigation";
 import { Switch } from "@/components/ui/switch";
 import { useCliInstall } from "@/desktop/hooks/use-install-status";
 import { SettingsCard, SettingsRow, SettingsSection } from "@/components/settings";
 
-const CLI_DOCS_URL = "https://paseo.sh/docs/cli";
+const CLI_DOCS_URL = docsUrl("cli");
 
 export function IntegrationsSection() {
   const { t } = useTranslation();

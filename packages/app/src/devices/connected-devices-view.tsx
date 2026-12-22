@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
+import { docsUrl } from "@getpaseo/protocol/brand";
 import { StyleSheet } from "react-native-unistyles";
 import type { TFunction } from "i18next";
 import type {
@@ -30,7 +31,7 @@ import {
 import { formatConnectedDuration, summarizePermissions } from "./scope-summary";
 import { DaemonPasswordSheet } from "./daemon-password-sheet";
 
-const UPDATES_DOCS_URL = "https://paseo.sh/docs/updates";
+const UPDATES_DOCS_URL = docsUrl("updates");
 const RELATIVE_TIME_REFRESH_MS = 60_000;
 
 type StatusDotTone = "online" | "warning" | "error" | "offline";

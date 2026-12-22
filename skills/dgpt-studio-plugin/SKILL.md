@@ -1,31 +1,31 @@
 ---
-name: paseo-plugin
-description: Build and manage trusted Paseo plugins. Use when the user asks to create, edit, install, reload, enable, disable, remove, publish, or troubleshoot a Paseo plugin, or to add a plugin contribution such as a screen, sidebar item, sidebar view, workspace row badge, workspace, agent, or file panel, Command Center item, slash command, header button, composer pill, composer control, attachment source, New workspace field, settings screen, theme, timeline item, lifecycle hook, system prompt instructions, agent tools, MCP servers, agent provider, usage source, worktree manager, plugin RPC or subscription, or Paseo SDK calls from plugin code.
+name: dgpt-studio-plugin
+description: Build and manage trusted D:GPT Studio plugins. Use when the user asks to create, edit, install, reload, enable, disable, remove, publish, or troubleshoot a D:GPT Studio plugin, or to add a plugin contribution such as a screen, sidebar item, sidebar view, workspace row badge, workspace, agent, or file panel, Command Center item, slash command, header button, composer pill, composer control, attachment source, New workspace field, settings screen, theme, timeline item, lifecycle hook, system prompt instructions, agent tools, MCP servers, agent provider, usage source, worktree manager, plugin RPC or subscription, or D:GPT Studio SDK calls from plugin code.
 ---
 
-# Paseo plugins
+# D:GPT Studio plugins
 
 Build or manage the plugin that the user asked for. Do the work yourself. Do not send the user to the docs in place of the work.
 
 Use the user's request and the current conversation as input, including any arguments supplied with the skill invocation.
 
-This skill gives the workflow, a map of every contribution, and the rules that break plugins most often. The public docs hold the complete contract of each contribution.
+This skill gives the workflow, a map of every contribution, and the rules that break plugins most often. D:GPT Studio uses the plugin API of upstream Paseo, whose public docs hold the complete contract of each contribution. Those docs use other command, folder, and port names. Here they are `dgpt-studio`, `~/.dgpt-studio`, and `4787`.
 
 ## Read the current contract
 
 Before you write a contribution, read its section in the docs:
 
-- In a Paseo checkout, read the files in `public-docs/plugins/` and `public-docs/reference/plugins.md`. They describe the API of that checkout, including unreleased changes.
+- In a D:GPT Studio checkout, read the files in `public-docs/plugins/` and `public-docs/reference/plugins.md`. They describe the API of that checkout, including unreleased changes.
 - Elsewhere, fetch [https://paseo.sh/llms.txt](https://paseo.sh/llms.txt), then fetch the plugin pages that it lists.
 - If the network is not available, continue from this skill.
 
-| Page                                                            | Read it for                                                                                                                          |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| [Quickstart](https://paseo.sh/docs/plugins.md)                  | A first plugin, installation, and reload                                                                                             |
-| [Plugin API](https://paseo.sh/docs/reference/plugins.md)        | Client contributions, hooks, agent tools, MCP servers, host UI, the Paseo SDK, RPCs, usage sources, worktree managers, CLI, and load |
-| [Provider plugins](https://paseo.sh/docs/plugins/providers.md)  | Coding agents added as providers, direct or through ACP                                                                              |
-| [Sidebar views](https://paseo.sh/docs/plugins/sidebar-views.md) | Sidebar views and the ref queries that feed them                                                                                     |
-| [Publishing](https://paseo.sh/docs/plugins/publishing.md)       | The listing page, npm, Git, and the plugin registry                                                                                  |
+| Page                                                            | Read it for                                                                                                                                 |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Quickstart](https://paseo.sh/docs/plugins.md)                  | A first plugin, installation, and reload                                                                                                    |
+| [Plugin API](https://paseo.sh/docs/reference/plugins.md)        | Client contributions, hooks, agent tools, MCP servers, host UI, the D:GPT Studio SDK, RPCs, usage sources, worktree managers, CLI, and load |
+| [Provider plugins](https://paseo.sh/docs/plugins/providers.md)  | Coding agents added as providers, direct or through ACP                                                                                     |
+| [Sidebar views](https://paseo.sh/docs/plugins/sidebar-views.md) | Sidebar views and the ref queries that feed them                                                                                            |
+| [Publishing](https://paseo.sh/docs/plugins/publishing.md)       | The listing page, npm, Git, and the plugin registry                                                                                         |
 
 If the docs and this skill disagree, follow the docs.
 
@@ -33,7 +33,7 @@ If the docs and this skill disagree, follow the docs.
 
 A plugin usually combines several contributions. For example, a slash command calls an RPC, the RPC handler appends a timeline row, and a renderer draws the row.
 
-Build only on the registrations below. If no registration fits what the user wants, tell the user. Do not import Paseo internals or `@getpaseo/plugin/client/host`.
+Build only on the registrations below. If no registration fits what the user wants, tell the user. Do not import D:GPT Studio internals or `@getpaseo/plugin/client/host`.
 
 ### Client contributions
 
@@ -71,14 +71,14 @@ An action with no `run` does nothing until a mounted component handles it. Call 
 
 Register these on `server` in `index.server.ts`.
 
-| Registration                | Use it for                                                                                    | Docs section                                                                       | Example                                       |
-| --------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------- |
-| `handle(contract, handler)` | Plugin RPCs from `defineRpc` and event streams from `defineSubscription`                      | Reference > Add plugin-specific backend behavior and Stream events from the daemon | `diff-watch`                                  |
-| `addHook(name, handler)`    | Changing or observing workspace, worktree, and agent operations                               | Hooks                                                                              | `lifecycle-actions`, `lifecycle-logger`       |
-| `registerSettings`          | A persisted settings document from `defineSettings` that server code reads                    | Reference > Settings screens                                                       | `settings`                                    |
-| `registerProvider`          | A coding agent as a Paseo provider. Use `runAcpProvider` from `/server/acp` for an ACP agent. | Provider plugins                                                                   | `provider-direct`, `provider-acp-transformer` |
-| `registerUsageSource`       | Quota reports for the logins of a provider, with helpers from `/server/usage`                 | Reference > Usage sources                                                          |                                               |
-| `registerWorktreeManager`   | An outside tool, such as Worktrunk, that creates, removes, and restores Git worktrees         | Reference > Worktree managers                                                      | `worktrunk`                                   |
+| Registration                | Use it for                                                                                           | Docs section                                                                       | Example                                       |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------- |
+| `handle(contract, handler)` | Plugin RPCs from `defineRpc` and event streams from `defineSubscription`                             | Reference > Add plugin-specific backend behavior and Stream events from the daemon | `diff-watch`                                  |
+| `addHook(name, handler)`    | Changing or observing workspace, worktree, and agent operations                                      | Hooks                                                                              | `lifecycle-actions`, `lifecycle-logger`       |
+| `registerSettings`          | A persisted settings document from `defineSettings` that server code reads                           | Reference > Settings screens                                                       | `settings`                                    |
+| `registerProvider`          | A coding agent as a D:GPT Studio provider. Use `runAcpProvider` from `/server/acp` for an ACP agent. | Provider plugins                                                                   | `provider-direct`, `provider-acp-transformer` |
+| `registerUsageSource`       | Quota reports for the logins of a provider, with helpers from `/server/usage`                        | Reference > Usage sources                                                          |                                               |
+| `registerWorktreeManager`   | An outside tool, such as Worktrunk, that creates, removes, and restores Git worktrees                | Reference > Worktree managers                                                      | `worktrunk`                                   |
 
 `server.notifications.send({ title, body, key, open, data })` notifies the user. The result's `status` is `sent`, `suppressed` (`reason: "focused"`, the user is already looking at the agent in `open`), `deduplicated`, or `rate_limited`. Handle `suppressed` where you return or switch on the result, including any Zod output schema that carries it. See Reference > Notifications and the `notifications` example.
 
@@ -91,7 +91,7 @@ Do not write `server.on` or `server.before`. They are deprecated aliases. When y
 Use an absolute path on the daemon machine. `init` writes files but does not install packages.
 
 ```bash
-paseo plugin init /absolute/path/to/my-plugin
+dgpt-studio plugin init /absolute/path/to/my-plugin
 # Or add --server-only for a daemon-only plugin without client UI or React dependencies.
 cd /absolute/path/to/my-plugin
 npm install
@@ -113,16 +113,16 @@ my-plugin/
   shared/greeting.ts
 ```
 
-The manifest supplies the default installation ID and the supported Paseo versions:
+The manifest supplies the default installation ID and the supported D:GPT Studio versions:
 
 ```json
-{ "id": "my-plugin", "requirements": { "paseo": ">=<minimum Paseo version>" } }
+{ "id": "my-plugin", "requirements": { "paseo": ">=<minimum D:GPT Studio version>" } }
 ```
 
 Keep `requirements.paseo` correct each time you create or edit a plugin:
 
 - `init` writes `>=` followed by the version of the installed CLI. Keep that value. Do not replace it with a version from memory, an example, or this skill.
-- Raise the minimum when you use an API from a newer release. The reference names the release for each newer API. Run `paseo --version` to check the installed version before you edit the range, and use the release that the reference names, not a guess.
+- Raise the minimum when you use an API from a newer release. The reference names the release for each newer API. Run `dgpt-studio --version` to check the installed version before you edit the range, and use the release that the reference names, not a guess.
 - Add an upper bound when a later release breaks the plugin.
 - A missing `requirements.paseo` means `<0.8.0`. Update the plugin to separate client/server [runtime entries](https://paseo.sh/docs/reference/plugins.md#runtime-entries) before adding `>=0.8.0`.
 
@@ -130,19 +130,19 @@ The daemon and each app check the range separately. Make sure that the daemon an
 
 Each runtime has its own entry. A plugin needs at least one entry.
 
-| Path                             | Runtime                             |
-| -------------------------------- | ----------------------------------- |
-| `index.client.tsx` and `client/` | The Paseo app, once for each client |
-| `index.server.ts` and `server/`  | A daemon subprocess                 |
-| `shared/`                        | Both runtimes                       |
+| Path                             | Runtime                                    |
+| -------------------------------- | ------------------------------------------ |
+| `index.client.tsx` and `client/` | The D:GPT Studio app, once for each client |
+| `index.server.ts` and `server/`  | A daemon subprocess                        |
+| `shared/`                        | Both runtimes                              |
 
-Paseo compiles each entry into its own bundle and rejects imports across the boundary:
+D:GPT Studio compiles each entry into its own bundle and rejects imports across the boundary:
 
 - Client code cannot import `server/` or a `node:` module.
 - Server code cannot import `client/`, React, or React Native.
 - `shared/` holds Zod contracts and plain values only.
 - Put every other code module in `client/`, `server/`, or `shared/`. A code module in the plugin root is a compile error.
-- Import shared helpers such as `defineRpc` from `@getpaseo/plugin`, client contexts and hooks from `/client`, Paseo UI from `/client/ui`, and server contexts from `/server`.
+- Import shared helpers such as `defineRpc` from `@getpaseo/plugin`, client contexts and hooks from `/client`, D:GPT Studio UI from `/client/ui`, and server contexts from `/server`.
 
 These rules apply to type imports and to transitive imports too.
 
@@ -168,7 +168,7 @@ export default function contribute(server: PluginServerContext) {
 }
 ```
 
-Cleanup can be async. Use it to release the timers, watchers, sockets, and subscriptions that your code created. When a plugin stops, Paseo runs the entry cleanup, removes the remaining registrations, and stops the subprocess.
+Cleanup can be async. Use it to release the timers, watchers, sockets, and subscriptions that your code created. When a plugin stops, D:GPT Studio runs the entry cleanup, removes the remaining registrations, and stops the subprocess.
 
 ## Write client UI that works on every platform
 
@@ -190,9 +190,9 @@ rg -n "document\.|window\.|localStorage|navigator\.|<(div|span|p|a|button|input|
 Read and change data through the API that owns it:
 
 - Read cached workspace and agent state with `useWorkspace(id, selector)` and `useAgent(id, selector)`. Select only the fields you render. Do not add an RPC to find the active workspace or agent.
-- Use `usePaseo()` for normal Paseo operations on projects, workspaces, agents, terminals, providers, and daemon configuration. It is the plugin's one client for the selected host. Do not create another client, and release the subscriptions that you open.
+- Use `usePaseo()` for normal D:GPT Studio operations on projects, workspaces, agents, terminals, providers, and daemon configuration. It is the plugin's one client for the selected host. Do not create another client, and release the subscriptions that you open.
 - To wake or message an agent without interrupting an active turn, call `paseo.agents.ref(agentId).send(message, { activeTurnBehavior: "queue" })`. Without `activeTurnBehavior`, non-agent callers such as plugins default to `"interrupt"`. Older hosts without non-agent queue support reject `{ activeTurnBehavior: "queue" }` even when the agent is idle.
-- Use a plugin RPC only for work that Paseo does not do: vendor APIs, credentials, local files, and shell commands.
+- Use a plugin RPC only for work that D:GPT Studio does not do: vendor APIs, credentials, local files, and shell commands.
 - To show an agent's conversation inside plugin UI, render `<AgentChat agentId={id} />` from `/client/ui`. Do not redraw the timeline from fetched timeline items. Pass `composer={{ controls: "none" }}` for a plain message box or `composer={false}` for no composer. Check `typeof AgentChat === "function"` and fall back to `navigation.openAgent` in older apps. See Reference > Agent chat.
 - Use TanStack Query for request state, caching, and mutations.
 
@@ -344,7 +344,7 @@ export default function contribute(client: PluginClientContext) {
 }
 ```
 
-Call `openPopover(Content)` from an item to open a popover instead of a screen. Popovers give your component a raw bounded canvas with no host scroll wrapper or outer padding (`minWidth: 280`, `maxWidth: 420`, `maxHeight: 440` on wide layouts; a bottom sheet capped at 80% height with host bottom safe-area clearance on compact layouts). Supply your own padding, and wrap scrollable bodies in `<ScrollView>` or `<FlatList>` from `@getpaseo/plugin/client/ui` (for example `<View style={{ flex: 1, minHeight: 0 }}><Header /><ScrollView style={{ flex: 1 }}>...</ScrollView><Footer /></View>`) so one layout works identically in desktop popovers and mobile bottom sheets. Screens (`PluginScreenProps`) also receive `openScreen({ screenId, params })` to navigate to another screen of the same plugin (check `typeof openScreen === "function"` or set `requirements.app` from Reference if older apps may run the plugin). Paseo owns the route, the header, the host picker, and the error boundary of a screen.
+Call `openPopover(Content)` from an item to open a popover instead of a screen. Popovers give your component a raw bounded canvas with no host scroll wrapper or outer padding (`minWidth: 280`, `maxWidth: 420`, `maxHeight: 440` on wide layouts; a bottom sheet capped at 80% height with host bottom safe-area clearance on compact layouts). Supply your own padding, and wrap scrollable bodies in `<ScrollView>` or `<FlatList>` from `@getpaseo/plugin/client/ui` (for example `<View style={{ flex: 1, minHeight: 0 }}><Header /><ScrollView style={{ flex: 1 }}>...</ScrollView><Footer /></View>`) so one layout works identically in desktop popovers and mobile bottom sheets. Screens (`PluginScreenProps`) also receive `openScreen({ screenId, params })` to navigate to another screen of the same plugin (check `typeof openScreen === "function"` or set `requirements.app` from Reference if older apps may run the plugin). D:GPT Studio owns the route, the header, the host picker, and the error boundary of a screen.
 
 ### Add a composer control
 
@@ -390,7 +390,7 @@ export default function contribute(client: PluginClientContext) {
 }
 ```
 
-Paseo places each control inline when the composer has room, and in the overflow sheet when it does not. On a phone, controls are always in the sheet. Keep effects in an item safe to run twice, because the sheet mounts a second instance. To reach a composer from outside it, call `useComposers({ agentId })`, `useComposers({ focused: true })`, or `client.composers(selector)`.
+D:GPT Studio places each control inline when the composer has room, and in the overflow sheet when it does not. On a phone, controls are always in the sheet. Keep effects in an item safe to run twice, because the sheet mounts a second instance. To reach a composer from outside it, call `useComposers({ agentId })`, `useComposers({ focused: true })`, or `client.composers(selector)`.
 
 ### Add a composer pill
 
@@ -425,7 +425,7 @@ export default function contribute(client: PluginClientContext) {
 
 ### Add a chat footer item
 
-`addChatFooterItem` mounts a component at the bottom of each interactive scrolling chat on the plugin's host, before Paseo's turn status row and permission cards. It hands your component a raw bounded canvas at the chat column width with no imposed horizontal padding or card chrome. Return `null` when there is nothing to show.
+`addChatFooterItem` mounts a component at the bottom of each interactive scrolling chat on the plugin's host, before D:GPT Studio's turn status row and permission cards. It hands your component a raw bounded canvas at the chat column width with no imposed horizontal padding or card chrome. Return `null` when there is nothing to show.
 
 ```tsx
 // index.client.tsx
@@ -510,7 +510,7 @@ export default function contribute(client: PluginClientContext) {
 
 ## Add daemon-side behavior
 
-Define one Zod contract in `shared/`, handle it in `index.server.ts`, and call it from client code with `useRpc()`. `paseo plugin init` generates this RPC with the same files and export names:
+Define one Zod contract in `shared/`, handle it in `index.server.ts`, and call it from client code with `useRpc()`. `dgpt-studio plugin init` generates this RPC with the same files and export names:
 
 ```ts
 // shared/greeting.ts
@@ -572,7 +572,7 @@ export function GreetingScreen({ theme, layout }: PluginScreenProps) {
 
 The generated `index.client.tsx` registers `GreetingScreen` as a screen and adds a Greeting sidebar item that opens it. Keep it to try the RPC from the app.
 
-- Paseo validates the input and the output on both sides. A top-level `Uint8Array`, declared as `z.instanceof(Uint8Array)`, crosses as binary. A nested one fails validation.
+- D:GPT Studio validates the input and the output on both sides. A top-level `Uint8Array`, declared as `z.instanceof(Uint8Array)`, crosses as binary. A nested one fails validation.
 - For a stream of events, use `defineSubscription`, `server.handle`, and `useSubscription`. Return a cleanup function (synchronously or from an `async` handler) to release watchers or listeners when `signal` aborts; an `async` handler returning `undefined` closes the subscription on resolve, so async setup must return its cleanup function to stay open.
 - Keep credentials, file access, shell commands, and vendor calls in the server handler.
 - `console.log` and `console.error` in server code go to the plugin logs. Do not log credentials.
@@ -632,52 +632,52 @@ export default function contribute(server: PluginServerContext) {
 - In `agent.open.before`, do not await a write to the agent that is opening, such as `setMetadata`. The write waits for the open, so the hook times out. Start the write without `await`.
 - Put configuration that must be saved with the agent in `agent.create.before`. Changes from `agent.open.before` apply to one launch only.
 - `tools` and `mcpServers` start empty for each plugin. Define tools with `defineAgentTool`; `execute` receives `{ agent, paseo, notifications, signal }`.
-- `request.capabilities` on `agent.open.before` is read-only (`{ tools, disabledTools, appendSystemPrompt, mcpServers }`) and reflects whether Paseo will deliver attached tools, which tool names are blocked by policy, and whether the provider applies `appendSystemPrompt` or accepts `mcpServers`. Omitting `capabilities` on return preserves it.
+- `request.capabilities` on `agent.open.before` is read-only (`{ tools, disabledTools, appendSystemPrompt, mcpServers }`) and reflects whether D:GPT Studio will deliver attached tools, which tool names are blocked by policy, and whether the provider applies `appendSystemPrompt` or accepts `mcpServers`. Omitting `capabilities` on return preserves it.
 - When a plugin with an `agent.open.before` hook starts, stops, or reloads, each open agent reopens before its next prompt. A running turn is not interrupted.
 
 ## Hosts and trust
 
-Plugins are installed for each daemon. They are trusted code with no sandbox. Server code can use the files, processes, credentials, and network of the daemon machine. Client code runs inside the Paseo app. Do not install a plugin that the user has not authorized, or source code that you have not read.
+Plugins are installed for each daemon. They are trusted code with no sandbox. Server code can use the files, processes, credentials, and network of the daemon machine. Client code runs inside the D:GPT Studio app. Do not install a plugin that the user has not authorized, or source code that you have not read.
 
-When several connected hosts have the same plugin, Paseo shows its screens and sidebar items once and adds a host picker. The selected host owns the bundle, SDK calls, RPCs, and query cache. Paseo does not fall back to another host when the selected host is offline.
+When several connected hosts have the same plugin, D:GPT Studio shows its screens and sidebar items once and adds a host picker. The selected host owns the bundle, SDK calls, RPCs, and query cache. D:GPT Studio does not fall back to another host when the selected host is offline.
 
 ### Check the global switch before you install
 
-1. Find the target daemon. For the local daemon, `paseo daemon status --json` reports its `home`. The configuration file is `<home>/config.json`.
+1. Find the target daemon. For the local daemon, `dgpt-studio daemon status --json` reports its `home`. The configuration file is `<home>/config.json`.
 2. Read the root `pluginsEnabled` field. A missing field means `false`. Do not infer the switch from the status of one plugin, because each plugin can also be disabled.
 3. If `pluginsEnabled` is `true`, continue.
 4. If it is `false` or missing, stop. Ask the user for permission before you change anything, and include this warning:
 
-   > Plugins are trusted, unsandboxed code. Backend plugin code can access your daemon machine, including files, processes, credentials, and network services. Client plugin code runs inside the Paseo app. May I enable plugins on this daemon?
+   > Plugins are trusted, unsandboxed code. Backend plugin code can access your daemon machine, including files, processes, credentials, and network services. Client plugin code runs inside the D:GPT Studio app. May I enable plugins on this daemon?
 
 5. If the user does not agree, stop.
 6. Set the root `pluginsEnabled` field to `true`, and keep the rest of `config.json`.
-7. Run `paseo reload --json` against that daemon.
+7. Run `dgpt-studio reload --json` against that daemon.
 8. Make sure that `appliedPaths` contains `pluginsEnabled`. If `appliedPaths` is empty, read the file again and make sure that the plugin catalog is enabled.
-9. After installation, run `paseo plugin ls` and make sure that the plugin reaches `running`.
+9. After installation, run `dgpt-studio plugin ls` and make sure that the plugin reaches `running`.
 
-To turn the switch off, set `pluginsEnabled` to `false`, run `paseo reload --json`, and make sure that the plugins report `disabled`.
+To turn the switch off, set `pluginsEnabled` to `false`, run `dgpt-studio reload --json`, and make sure that the plugins report `disabled`.
 
-If the daemon is remote, do not edit a local file. Edit the file on the daemon machine, or ask the user to use Settings > Plugins > Enable plugins. `paseo reload --host <url>` reloads the remote file but does not edit it.
+If the daemon is remote, do not edit a local file. Edit the file on the daemon machine, or ask the user to use Settings > Plugins > Enable plugins. `dgpt-studio reload --host <url>` reloads the remote file but does not edit it.
 
 ## Develop in a local folder
 
-Develop a plugin in a folder that you own and install that folder by path. Paseo runs the plugin from that folder, and `paseo plugin reload <id>` loads your edits.
+Develop a plugin in a folder that you own and install that folder by path. D:GPT Studio runs the plugin from that folder, and `dgpt-studio plugin reload <id>` loads your edits.
 
-Do not edit, build, or commit inside the installation of a Git, npm, or registry plugin. That folder is managed storage in the `plugins/` directory of the daemon home. `paseo plugin update` replaces it, and `paseo plugin remove` deletes it, with every edit and commit inside it.
+Do not edit, build, or commit inside the installation of a Git, npm, or registry plugin. That folder is managed storage in the `plugins/` directory of the daemon home. `dgpt-studio plugin update` replaces it, and `dgpt-studio plugin remove` deletes it, with every edit and commit inside it.
 
-Before you edit an installed plugin, run `paseo plugin ls <id>` and read the SOURCE column. A `git:`, `npm:`, or registry source such as `<registry host>/owner/slug` is a managed installation. The DIRECTORY column shows its managed folder.
+Before you edit an installed plugin, run `dgpt-studio plugin ls <id>` and read the SOURCE column. A `git:`, `npm:`, or registry source such as `<registry host>/owner/slug` is a managed installation. The DIRECTORY column shows its managed folder.
 
 To develop a plugin that is installed from Git, npm, or the registry:
 
 1. Clone the source repository of the plugin into a folder outside the daemon home. For an npm plugin, find the repository in its `package.json`.
 2. If SOURCE ends with `:<path>`, use that subfolder of the clone as the plugin folder.
 3. If the managed folder has edits or commits, move them into the plugin folder.
-4. In the plugin folder, install the dependencies and run the `build` commands from `paseo-plugin.json`. Paseo runs `build` only for managed installations.
-5. Ask the user before you remove the managed installation. `paseo plugin remove <id>` also deletes the saved settings of the plugin.
-6. Run `paseo plugin remove <id>`.
-7. Run `paseo plugin install /absolute/path/to/plugin-folder --id <id>` to keep the runtime ID.
-8. Edit the plugin folder. After each change, run its `build` commands if the change needs them, then run `paseo plugin reload <id>`.
+4. In the plugin folder, install the dependencies and run the `build` commands from `paseo-plugin.json`. D:GPT Studio runs `build` only for managed installations.
+5. Ask the user before you remove the managed installation. `dgpt-studio plugin remove <id>` also deletes the saved settings of the plugin.
+6. Run `dgpt-studio plugin remove <id>`.
+7. Run `dgpt-studio plugin install /absolute/path/to/plugin-folder --id <id>` to keep the runtime ID.
+8. Edit the plugin folder. After each change, run its `build` commands if the change needs them, then run `dgpt-studio plugin reload <id>`.
 
 ## Install, reload, and debug
 
@@ -685,41 +685,41 @@ Typecheck the plugin before each install or reload:
 
 ```bash
 npm run typecheck
-paseo plugin install /absolute/path/to/plugin
-paseo plugin install /absolute/path/to/plugin --id another-runtime-id
-paseo plugin install acme/review
-paseo plugin install npm:@acme/paseo-review@1.2.0
-paseo plugin install github:owner/repository --ref main
-paseo plugin ls
-paseo plugin reload my-plugin
-paseo plugin logs my-plugin
-paseo plugin update my-plugin
-paseo plugin disable my-plugin
-paseo plugin enable my-plugin
-paseo plugin remove my-plugin
+dgpt-studio plugin install /absolute/path/to/plugin
+dgpt-studio plugin install /absolute/path/to/plugin --id another-runtime-id
+dgpt-studio plugin install acme/review
+dgpt-studio plugin install npm:@acme/paseo-review@1.2.0
+dgpt-studio plugin install github:owner/repository --ref main
+dgpt-studio plugin ls
+dgpt-studio plugin reload my-plugin
+dgpt-studio plugin logs my-plugin
+dgpt-studio plugin update my-plugin
+dgpt-studio plugin disable my-plugin
+dgpt-studio plugin enable my-plugin
+dgpt-studio plugin remove my-plugin
 ```
 
 - `install` and `add` are aliases. A bare `owner/slug` installs from the plugin registry.
 - Put `--host <url>` before a command to manage a daemon other than the CLI default.
-- Source edits need `paseo plugin reload <id>`. A change to the global switch needs `paseo reload`.
+- Source edits need `dgpt-studio plugin reload <id>`. A change to the global switch needs `dgpt-studio reload`.
 - Do not restart the daemon to load changes. A restart can stop the agent that does the work.
-- A failed reload stays failed. Read the load error in `paseo plugin ls` and the output in `paseo plugin logs <id>`, fix the source, typecheck, and reload again.
-- `paseo plugin logs <id>` shows the recent stdout and stderr of the subprocess, including initialization, handler, cleanup, and crash output. Settings > Plugins > Logs shows the same output.
+- A failed reload stays failed. Read the load error in `dgpt-studio plugin ls` and the output in `dgpt-studio plugin logs <id>`, fix the source, typecheck, and reload again.
+- `dgpt-studio plugin logs <id>` shows the recent stdout and stderr of the subprocess, including initialization, handler, cleanup, and crash output. Settings > Plugins > Logs shows the same output.
 - `remove` keeps a local folder and deletes a managed installation.
-- Most plugins do not need `build`. Declare it in `paseo-plugin.json` only when the plugin must install a dependency or generate files after acquisition. Paseo skips npm lifecycle scripts, so an npm plugin that generates files declares `build` too. Reference: CLI reference describes the format, and Publishing > Plugins with a build step describes the npm rules.
+- Most plugins do not need `build`. Declare it in `paseo-plugin.json` only when the plugin must install a dependency or generate files after acquisition. D:GPT Studio skips npm lifecycle scripts, so an npm plugin that generates files declares `build` too. Reference: CLI reference describes the format, and Publishing > Plugins with a build step describes the npm rules.
 
 ## Publish
 
-Follow [Publishing](https://paseo.sh/docs/plugins/publishing.md) to publish on npm or Git and to submit to the registry.
+Follow [Publishing](https://paseo.sh/docs/plugins/publishing.md) to publish on npm or Git. D:GPT Studio has no plugin registry of its own, so users install the plugin from its npm or Git source.
 
 To maintain the listing page yourself, put `OVERVIEW.md` beside `paseo-plugin.json` and include it in the npm package. Without it, the registry reviewer writes the page. Explain these points in order:
 
 1. What the plugin does.
 2. How it works, if that is not obvious.
-3. Setup: settings, accounts, tokens, external tools, and supported operating systems and Paseo versions.
+3. Setup: settings, accounts, tokens, external tools, and supported operating systems and D:GPT Studio versions.
 4. Capabilities, settings, the data it reads and where it sends that data, permissions, and limits.
 
-Use plain facts and sentence case. Do not include installation commands. The validator rejects `paseo plugin add`, `npm install`, and `npm i` anywhere in the overview. Also leave out badges, changelogs, and marketing.
+Use plain facts and sentence case. Do not include installation commands. The validator rejects `dgpt-studio plugin add`, `npm install`, and `npm i` anywhere in the overview. Also leave out badges, changelogs, and marketing.
 
 When preparing screenshots for `paseo-plugin.json`, capture default `media` in English (`Settings -> Language -> English`). Put localized screenshots in `translations.<locale>.media` using the same package-relative paths or HTTPS URLs, and include any local asset folders in `package.json` `files`. English visitors always see default `media`. Non-English visitors match the exact language tag, then the base tag, then default `media`. Card thumbnails fall back to default `media` when localized `media` is empty or video-only.
 
@@ -758,7 +758,7 @@ After each change:
 
 1. Run `npm run typecheck`.
 2. Install or reload the exact runtime ID.
-3. Run `paseo plugin ls` and make sure that the plugin is `running` with no error.
+3. Run `dgpt-studio plugin ls` and make sure that the plugin is `running` with no error.
 4. Find the contribution on the intended host. Open the Command Center with Cmd+K on macOS or Ctrl+K on Windows and Linux. Type `/` in the composer to see slash commands. For a sidebar view, select it in Settings > Sidebar.
 5. For timeline work, run an agent turn that produces the source item and watch it while it streams.
 6. For UI work, check a wide desktop window and a compact window, and switch to a dark theme.
@@ -771,9 +771,9 @@ If it fails, find the symptom:
 | A sidebar item is missing                                | The host, the `running` status, Settings > Sidebar, and whether the component throws. A `SidebarRow` with an unknown Lucide name throws.                         |
 | A sidebar view does not show                             | The user must select it in Settings > Sidebar. Installation does not select it.                                                                                  |
 | A client module is not available                         | Client bundles can import only `@getpaseo/plugin`, its `/client` and `/client/ui` entries, `react`, `react-native`, `@tanstack/react-query`, and `zod`.          |
-| An RPC rejects                                           | The input or output failed its Zod schema, or the handler threw. Read `paseo plugin logs <id>`.                                                                  |
-| A hook fails an operation                                | The handler threw, returned invalid data, or ran longer than 30 seconds. Read `paseo plugin logs <id>`.                                                          |
-| The UI shows old code                                    | The source changed without `paseo plugin reload <id>`.                                                                                                           |
+| An RPC rejects                                           | The input or output failed its Zod schema, or the handler threw. Read `dgpt-studio plugin logs <id>`.                                                            |
+| A hook fails an operation                                | The handler threw, returned invalid data, or ran longer than 30 seconds. Read `dgpt-studio plugin logs <id>`.                                                    |
+| The UI shows old code                                    | The source changed without `dgpt-studio plugin reload <id>`.                                                                                                     |
 | A timeline item shows "Plugin timeline item unavailable" | No renderer matches its `kind` and `version`, the renderer schema rejected `data`, or the plugin is not running on that host.                                    |
 | A transformer has no effect                              | `query.itemType` does not match the source item, the transform returned `undefined`, or it threw. The app console shows `[Plugins] Timeline transformer failed`. |
 | A slash command is not offered                           | Its name collides with a built-in or another plugin, its context is `agent` in a draft, or the composer has attachments.                                         |

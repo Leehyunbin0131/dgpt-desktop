@@ -1,13 +1,13 @@
 {
   "fill": {
-    "solid": "srgb:0.00000,0.00000,0.00000,1.00000"
+    "solid": "srgb:0.08235,0.09412,0.10588,1.00000"
   },
   "groups": [
     {
       "layers": [
         {
-          "image-name": "butterfly.svg",
-          "name": "butterfly"
+          "image-name": "mark.svg",
+          "name": "mark"
         }
       ],
       "shadow": {

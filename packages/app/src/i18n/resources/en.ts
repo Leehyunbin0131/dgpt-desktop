@@ -304,7 +304,8 @@ export const en = {
     errors: {
       removePluginCommandAttachments: "Remove attachments to run /{{command}}.",
       failedToSend: "Failed to send message",
-      sendConnectionLost: "Connection lost. Paseo could not confirm that your message was sent.",
+      sendConnectionLost:
+        "Connection lost. D:GPT Studio could not confirm that your message was sent.",
       failedToCreateAgent: "Failed to create agent",
       noHostSelected: "No host selected",
       initialPromptRequired: "Initial prompt is required",
@@ -475,7 +476,7 @@ export const en = {
       details: "Details",
     },
     dictation: {
-      insecureContext: "Open Paseo over HTTPS or localhost to use the microphone.",
+      insecureContext: "Open D:GPT Studio over HTTPS or localhost to use the microphone.",
       unsupported: "Dictation is unavailable in this browser.",
       noMicrophone: "Connect a microphone and try again.",
       permissionDenied: "Allow microphone access and try again.",
@@ -623,7 +624,7 @@ export const en = {
       copied: "Copied",
     },
     linkActions: {
-      openInPaseo: "Open in Paseo",
+      openInPaseo: "Open in D:GPT Studio",
       openInDefaultBrowser: "Open in default browser",
       openInExternalApp: "Open in external app",
       copyLink: "Copy link",
@@ -1122,7 +1123,7 @@ export const en = {
             "Update isn't available because this branch is already up to date with {{baseRef}}",
           mergePrNoGithub: "Merge PR isn't available right now because GitHub isn't connected",
           archiveNotWorktree:
-            "Archive isn't available here because this workspace was not created as a Paseo worktree",
+            "Archive isn't available here because this workspace was not created as a D:GPT Studio worktree",
           mergePrNoForge:
             "Merge {{noun}} isn't available right now because {{brand}} isn't connected",
           mergePrMissing: "Merge PR isn't available because there isn't a pull request yet",
@@ -1530,7 +1531,7 @@ export const en = {
       discord: "Discord",
       github: "Create GitHub issue",
       whatsNew: "What's new",
-      appName: "Paseo",
+      appName: "D:GPT Studio",
     },
     sections: {
       search: "Search",
@@ -1556,7 +1557,7 @@ export const en = {
       confirmations: {
         removeTitle: "Remove project?",
         removeMessage:
-          'Remove "{{projectName}}"?\n\nThis will remove the project from Paseo. Files on disk will not be changed.',
+          'Remove "{{projectName}}"?\n\nThis will remove the project from D:GPT Studio. Files on disk will not be changed.',
         removeMessageWithWorkspaces:
           'Remove "{{projectName}}"?\n\nThis will archive {{workspaces}} and close terminals. Files on disk will not be changed.',
         removeMessageWithAgents:
@@ -1564,9 +1565,9 @@ export const en = {
         removeMessageWithRunningAgents:
           'Remove "{{projectName}}"?\n\nThis will archive {{workspaces}} and stop {{runningAgents}} (archiving {{agents}} and closing terminals). Files on disk will not be changed.',
         removeMessageDisposingWorktrees:
-          'Remove "{{projectName}}"?\n\nThis will archive {{workspaces}}, close terminals, and remove Paseo worktrees. Your project folder will not be changed.',
+          'Remove "{{projectName}}"?\n\nThis will archive {{workspaces}}, close terminals, and remove D:GPT Studio worktrees. Your project folder will not be changed.',
         removeMessageDisposingWorktreesWithAgents:
-          'Remove "{{projectName}}"?\n\nThis will archive {{workspaces}} and {{agents}}, close terminals, and remove Paseo worktrees. Your project folder will not be changed.',
+          'Remove "{{projectName}}"?\n\nThis will archive {{workspaces}} and {{agents}}, close terminals, and remove D:GPT Studio worktrees. Your project folder will not be changed.',
         removeMessageWithWarnings: 'Remove "{{projectName}}"?\n\n{{warnings}}',
         workspaceCount_one: "{{count}} workspace",
         workspaceCount_other: "{{count}} workspaces",
@@ -1740,7 +1741,7 @@ export const en = {
       close: "Close window",
     },
     quitting: {
-      title: "Quitting Paseo...",
+      title: "Quitting D:GPT Studio...",
       detail: "Stopping the local daemon.",
     },
     daemon: {
@@ -1771,20 +1772,20 @@ export const en = {
       },
       management: {
         title: "Manage built-in daemon",
-        hint: "Let Paseo start and stop the built-in daemon",
+        hint: "Let D:GPT Studio start and stop the built-in daemon",
         pauseTitle: "Pause built-in daemon",
         pauseMessage:
           "This will stop the built-in daemon immediately. Running agents and terminals connected to the built-in daemon will be stopped.",
         pauseAndStop: "Pause and stop",
         registrationFailed:
-          "Built-in daemon started, but Paseo could not save the localhost connection. Toggle daemon management off and on again, or add localhost manually.",
+          "Built-in daemon started, but D:GPT Studio could not save the localhost connection. Toggle daemon management off and on again, or add localhost manually.",
         pausedStopFailed:
-          "Built-in daemon management was paused, but Paseo could not stop the daemon.",
+          "Built-in daemon management was paused, but D:GPT Studio could not stop the daemon.",
         updateFailed: "Unable to update built-in daemon management.",
       },
       keepRunning: {
         title: "Keep daemon running after quit",
-        hint: "Daemon keeps running when you quit Paseo",
+        hint: "Daemon keeps running when you quit D:GPT Studio",
       },
       logs: {
         title: "Log file",
@@ -1799,7 +1800,7 @@ export const en = {
       fullStatus: {
         title: "Full status",
         modalTitle: "Daemon status",
-        hint: "Runs `paseo daemon status` and shows the output",
+        hint: "Runs `dgpt-studio daemon status` and shows the output",
         view: "View status",
         copied: "Status copied to clipboard.",
         fetchFailed: "Failed to fetch daemon status: {{message}}",
@@ -1868,7 +1869,8 @@ export const en = {
     },
     rosetta: {
       title: "Download the Apple Silicon build",
-      runningIntel: "You're running the Intel build of Paseo under Rosetta on Apple Silicon.",
+      runningIntel:
+        "You're running the Intel build of D:GPT Studio under Rosetta on Apple Silicon.",
       highCpu: "This causes high CPU usage. Download the Apple Silicon build to fix it.",
       download: "Download",
     },
@@ -1910,7 +1912,7 @@ export const en = {
         microphone: "Microphone status has not been checked yet.",
       },
       testNotification: {
-        title: "Paseo notification test",
+        title: "D:GPT Studio notification test",
         body: "If you can see this, desktop notifications work.",
         notDelivered: "Notification was not delivered. Check System Settings > Notifications.",
         failed: "Failed to send notification.",
@@ -1919,15 +1921,15 @@ export const en = {
     integrations: {
       cli: {
         statusFailed: "Unable to check CLI install status.",
-        installFailed: "Unable to install the Paseo CLI.",
-        uninstallFailed: "Unable to uninstall the Paseo CLI.",
+        installFailed: "Unable to install the D:GPT Studio CLI.",
+        uninstallFailed: "Unable to uninstall the D:GPT Studio CLI.",
         keptForeign:
-          "Kept a paseo command that Paseo didn't install. Remove it yourself to uninstall it.",
+          "Kept a dgpt-studio command that D:GPT Studio didn't install. Remove it yourself to uninstall it.",
       },
     },
   },
   rootError: {
-    title: "Paseo ran into a problem.",
+    title: "D:GPT Studio ran into a problem.",
     body: "Try again to reload the app. If this keeps happening, include the details below when you report it.",
     details: "Details",
   },
@@ -2010,7 +2012,7 @@ export const en = {
   },
   onboarding: {
     setup: {
-      title: "Paseo",
+      title: "D:GPT Studio",
       stepCounter: "Step {{current}} of {{total}}",
       skip: "Skip setup",
       continue: "Continue",
@@ -2018,13 +2020,13 @@ export const en = {
       steps: {
         appearance: {
           label: "Appearance",
-          title: "Welcome to Paseo",
+          title: "Welcome to D:GPT Studio",
           description: "Let's start by picking a look",
         },
         providers: {
           label: "Providers",
           title: "Your providers",
-          description: "Paseo runs the agent CLIs already on this computer",
+          description: "D:GPT Studio runs the agent CLIs already on this computer",
         },
         projects: {
           label: "Projects",
@@ -2044,20 +2046,20 @@ export const en = {
         },
         orchestration: {
           label: "Orchestration",
-          title: "Let agents use Paseo",
+          title: "Let agents use D:GPT Studio",
           description: "Let your agents create workspaces and talk to other agents",
         },
         phone: {
           label: "Mobile",
           title: "Take your agents with you",
           description:
-            "The fully featured native mobile app allows you to control any Paseo computer from your phone",
+            "The fully featured native mobile app allows you to control any D:GPT Studio computer from your phone",
           appStore: "App Store",
           googlePlay: "Google Play",
         },
       },
     },
-    title: "Welcome to Paseo",
+    title: "Welcome to D:GPT Studio",
     subtitle: "Connect your computer to get started",
     actions: {
       settings: "Settings",
@@ -2304,10 +2306,10 @@ export const en = {
       description: "The saved password was rejected by this host.",
     },
     updateRequired: {
-      title: "Update Paseo to connect",
-      incompatibleDescription: "This host requires a newer version of Paseo.",
+      title: "Update D:GPT Studio to connect",
+      incompatibleDescription: "This host requires a newer version of D:GPT Studio.",
       unsupportedAuthDescription:
-        "This host requires a sign-in method this version of Paseo does not support.",
+        "This host requires a sign-in method this version of D:GPT Studio does not support.",
     },
     pairingRequired: {
       title: "Pairing required",
@@ -2358,7 +2360,7 @@ export const en = {
       keyChanged: {
         title: "Host identity changed",
         description:
-          "This link uses the same host ID as “{{label}}”, but a different encryption key. This happens if you reset Paseo on that machine, or if someone is trying to impersonate your host.",
+          "This link uses the same host ID as “{{label}}”, but a different encryption key. This happens if you reset D:GPT Studio on that machine, or if someone is trying to impersonate your host.",
         passwordNote:
           "Replacing the identity clears any saved password for this host. Only continue if you reset this host yourself.",
         savedKeyLabel: "Saved key",
@@ -2428,7 +2430,7 @@ export const en = {
     },
     remoteSsh: {
       title: "Remote SSH",
-      helper: "Connect to a Paseo daemon running on the remote host.",
+      helper: "Connect to a D:GPT Studio daemon running on the remote host.",
       fields: {
         target: "SSH host",
         password: "Daemon password",
@@ -2490,7 +2492,7 @@ export const en = {
       enableDescription:
         "Relay lets this device connect from anywhere. Pairing traffic is end-to-end encrypted.",
       relayDocs: "How relay works",
-      relayDocsAccessibility: "Read how Paseo relay works",
+      relayDocsAccessibility: "Read how D:GPT Studio relay works",
       enableRelay: "Enable relay",
       enablingRelay: "Enabling...",
       notNow: "Not now",
@@ -2498,9 +2500,9 @@ export const en = {
         "Without relay, connect directly over TCP, Tailscale, or another VPN. No QR code is created.",
       tailscaleDocs: "Set up Tailscale",
       tailscaleDocsAccessibility: "Read how to connect over Tailscale",
-      updateRequired: "Update the host to enable relay from Paseo Desktop.",
+      updateRequired: "Update the host to enable relay from D:GPT Studio.",
       unavailable: "Pairing offer unavailable.",
-      hint: "Scan this QR code with Paseo on your phone, or copy the link below.",
+      hint: "Scan this QR code with D:GPT Studio on your phone, or copy the link below.",
       securityWarning:
         "Treat this pairing link like a password. Anyone with it can access this daemon.",
       passwordProtected:
@@ -2538,7 +2540,7 @@ export const en = {
   serviceUrl: {
     title: "Open service URL",
     message: "Open {{url}}?",
-    inPaseo: "In Paseo",
+    inPaseo: "In D:GPT Studio",
     externalBrowser: "External browser",
     dontAskAgain: "Don't ask again",
   },
@@ -2596,7 +2598,7 @@ export const en = {
         alwaysUseFilename: "Always use for {{filename}}",
         option: "{{title}} — {{owner}}",
         builtin: {
-          owner: "Paseo",
+          owner: "D:GPT Studio",
           markdown: "Markdown",
           html: "HTML",
           image: "Image",
@@ -2693,8 +2695,8 @@ export const en = {
       other: "used {{count}} other tools",
     },
     paseoCalls: {
-      one: "called Paseo {{count}} time",
-      other: "called Paseo {{count}} times",
+      one: "called D:GPT Studio {{count}} time",
+      other: "called D:GPT Studio {{count}} times",
     },
     and: "and",
   },
@@ -2867,7 +2869,7 @@ export const en = {
       backToHosts: "Back to hosts",
       routesTitle: "How this device connects",
       routesInfo:
-        "Saved routes this device uses to reach this host. Paseo picks the fastest available route.",
+        "Saved routes this device uses to reach this host. D:GPT Studio picks the fastest available route.",
       addRoute: "Add route",
       activeRoute: "Active",
     },
@@ -2977,7 +2979,7 @@ export const en = {
       send: "Send",
       sending: "Sending...",
       sentTitle: "Test notification sent",
-      sentDescription: "Paseo handed the notification to the operating system.",
+      sentDescription: "D:GPT Studio handed the notification to the operating system.",
       sendFailedTitle: "Unable to send test notification",
     },
     hostSections: {
@@ -3009,7 +3011,7 @@ export const en = {
       clientExecution: {
         promptTitle: "Allow plugin in this app?",
         promptDescription:
-          "This plugin runs unsandboxed code in Paseo and can reach your connected hosts. Only allow plugins you trust.",
+          "This plugin runs unsandboxed code in D:GPT Studio and can reach your connected hosts. Only allow plugins you trust.",
         pluginLabel: "Plugin",
         hostLabel: "Host",
         queueProgress: "{{step}} of {{total}}",
@@ -3090,14 +3092,14 @@ export const en = {
     metadataGeneration: {
       title: "Metadata generation",
       description:
-        "Choose the model and instructions Paseo uses for workspace titles, branch names, commit messages, and pull request drafts",
+        "Choose the model and instructions D:GPT Studio uses for workspace titles, branch names, commit messages, and pull request drafts",
       selection: "Model selection",
       automatic: "Automatic",
       preferred: "Manual",
-      automaticHint: "Paseo picks a fast available model",
-      preferredHint: "Choose the model Paseo uses",
+      automaticHint: "D:GPT Studio picks a fast available model",
+      preferredHint: "Choose the model D:GPT Studio uses",
       model: "Model",
-      modelHint: "Only this model is used. If it fails, Paseo does not try another model",
+      modelHint: "Only this model is used. If it fails, D:GPT Studio does not try another model",
       instructions: "Instructions",
       instructionsHint: "Applied to all generated metadata on this host",
       instructionsPlaceholder:
@@ -3179,10 +3181,10 @@ export const en = {
       pluginExecutionBypass: {
         label: "Run plugins without asking",
         description:
-          "Any connected host can run plugin code inside Paseo and reach your other hosts",
+          "Any connected host can run plugin code inside D:GPT Studio and reach your other hosts",
         confirmTitle: "Run plugins without asking?",
         confirmMessage:
-          "Any connected host can run plugin code inside Paseo and reach your other connected hosts. Only turn this on if you trust every host you connect to.",
+          "Any connected host can run plugin code inside D:GPT Studio and reach your other connected hosts. Only turn this on if you trust every host you connect to.",
         confirmAction: "Turn on",
       },
       externalAppLinks: {
@@ -3257,7 +3259,7 @@ export const en = {
       serviceUrls: {
         options: {
           ask: "Ask",
-          inApp: "In Paseo",
+          inApp: "In D:GPT Studio",
           external: "External browser",
         },
       },
@@ -3338,7 +3340,7 @@ export const en = {
         viewChanges: "View changes",
         confirmTitle: "Switch to Nightly?",
         confirmMessage:
-          "A new Nightly is built from main on days it changes. Things may break. Choose Stable if you rely on Paseo for everyday work.",
+          "A new Nightly is built from main on days it changes. Things may break. Choose Stable if you rely on D:GPT Studio for everyday work.",
         confirmLabel: "Use Nightly",
       },
       autoUpdate: {
@@ -3358,13 +3360,13 @@ export const en = {
         label: "App updates",
         readyToInstall: "Ready to install: {{version}}",
         downloadTitle: "Download desktop update",
-        downloadMessage: "This downloads and installs the Paseo update on this computer",
+        downloadMessage: "This downloads and installs the D:GPT Studio update on this computer",
         downloadConfirm: "Download & install",
         download: "Download",
         downloadTo: "Download {{version}}",
         downloading: "Downloading...",
         installTitle: "Install desktop update",
-        installMessage: "This updates Paseo on this computer",
+        installMessage: "This updates D:GPT Studio on this computer",
         installConfirm: "Install update",
         update: "Update",
         updateTo: "Update to {{version}}",
@@ -3550,7 +3552,7 @@ export const en = {
       commandLine: {
         title: "Command line",
         description: "Control and script agents from your terminal",
-        accessibilityLabel: "Install the Paseo CLI",
+        accessibilityLabel: "Install the D:GPT Studio CLI",
       },
     },
     permissions: {
@@ -3653,7 +3655,7 @@ export const en = {
       },
       skills: {
         sectionTitle: "Skills",
-        title: "Paseo skills",
+        title: "D:GPT Studio skills",
         description: "Install bundled help, plugin, and orchestration skills",
         docs: "Skills",
         openDocs: "Open skills documentation",
@@ -3664,10 +3666,10 @@ export const en = {
         uninstallFailed: "Unable to uninstall orchestration skills.",
         saveSelectionFailed: "Unable to save the orchestration skills selection.",
         updateAvailable: "Update available",
-        updateTitle: "Update Paseo skills?",
-        uninstallTitle: "Uninstall Paseo skills?",
+        updateTitle: "Update D:GPT Studio skills?",
+        uninstallTitle: "Uninstall D:GPT Studio skills?",
         uninstallMessage:
-          "Removes all Paseo orchestration skills from ~/.agents, ~/.claude, ~/.codex, and ~/.gemini/config on this host.",
+          "Removes all D:GPT Studio orchestration skills from ~/.agents, ~/.claude, ~/.codex, and ~/.gemini/config on this host.",
         choose: "Choose skills",
         chooseAll: "All skills",
         chooseAllHint: "Keep every bundled skill installed, including ones added later.",
@@ -3712,7 +3714,7 @@ export const en = {
           },
           browser: {
             title: "Browser",
-            hint: "Control Paseo browser tabs, including logged-in state. Enable only for agents you trust.",
+            hint: "Control D:GPT Studio browser tabs, including logged-in state. Enable only for agents you trust.",
           },
         },
       },
@@ -3721,7 +3723,7 @@ export const en = {
         unavailable: "Connect to this host to manage orchestration",
         enableTools: {
           title: "Enable tools",
-          hint: "Let Paseo and plugins give tools to agents.",
+          hint: "Let D:GPT Studio and plugins give tools to agents.",
           accessibilityLabel: "Enable tools",
           updateFailed: "Unable to update tools.",
         },
@@ -3757,7 +3759,7 @@ export const en = {
         archiveAfterMerge: {
           label: "Archive merged PR workspaces",
           description:
-            "Automatically archive clean Paseo workspaces after their pull request is merged",
+            "Automatically archive clean D:GPT Studio workspaces after their pull request is merged",
         },
         unavailable: "Connect to this host to manage workspaces",
       },
@@ -3883,10 +3885,10 @@ export const en = {
             "This host is not connected. Wait for it to come online before restarting.",
           offlineTitle: "Host offline",
           offlineMessage:
-            "This host is offline. Paseo reconnects automatically-wait until it's back online before restarting.",
+            "This host is offline. D:GPT Studio reconnects automatically-wait until it's back online before restarting.",
           requestFailedTitle: "Error",
           requestFailedMessage:
-            "Failed to send the restart request. Paseo reconnects automatically-try again once the host shows as online.",
+            "Failed to send the restart request. D:GPT Studio reconnects automatically-try again once the host shows as online.",
           closeTerminals: "Restart and close terminals",
           closeTerminalsHint: "Restart and also close every terminal running on this host.",
           closeTerminalsConfirmMessage:
@@ -3895,7 +3897,7 @@ export const en = {
         },
         update: {
           desktopManagedHint:
-            "This daemon is managed by Paseo Desktop. Update Paseo Desktop on the host.",
+            "This daemon is managed by D:GPT Studio. Update D:GPT Studio on the host.",
           title: "Update daemon",
           hint: "Update the daemon to the latest version and restart it",
           confirm: "Update",
@@ -4101,7 +4103,7 @@ export const en = {
         newScript: "New script",
         editScript: "Edit {{name}}",
         runAsService: "Run as a service",
-        serviceHint: "Paseo supervises the process and assigns a port via $PASEO_PORT",
+        serviceHint: "D:GPT Studio supervises the process and assigns a port via $PASEO_PORT",
         actions: {
           add: "Add script",
           edit: "Edit",
@@ -4110,7 +4112,7 @@ export const en = {
       },
       metadata: {
         title: "Metadata generation",
-        info: "Project-specific instructions injected into the AI prompts Paseo uses to generate metadata - use them to enforce your team's conventions like branch naming, commit style, or PR format",
+        info: "Project-specific instructions injected into the AI prompts D:GPT Studio uses to generate metadata - use them to enforce your team's conventions like branch naming, commit style, or PR format",
         branchName: "Branch names",
         branchNamePlaceholder: "Prefix branches with feat/ or fix/, mb/ for personal branches",
         commitMessage: "Commit messages",
@@ -4133,7 +4135,7 @@ export const en = {
         cancel: "Cancel",
       },
       dangerZone: "Danger zone",
-      removeHint: "Removes this project from Paseo without deleting files on disk",
+      removeHint: "Removes this project from D:GPT Studio without deleting files on disk",
     },
   },
   externalProtocolPrompt: {

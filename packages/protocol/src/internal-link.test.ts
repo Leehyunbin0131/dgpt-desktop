@@ -7,52 +7,52 @@ import {
   type PaseoInternalLinkTarget,
 } from "./internal-link.js";
 
-describe("internal Paseo links", () => {
+describe("internal D:GPT Studio links", () => {
   it("round-trips agent, workspace, and static top-level targets", () => {
     const cases: Array<{ target: PaseoInternalLinkTarget; link: string; route: string }> = [
       {
         target: { kind: "agent", serverId: "server/main", agentId: "agent 123" },
-        link: "paseo://h/server%2Fmain/agent/agent%20123",
+        link: "dgpt-studio://h/server%2Fmain/agent/agent%20123",
         route: "/h/server%2Fmain/agent/agent%20123",
       },
       {
         target: { kind: "workspace", serverId: "srv-1", workspaceId: "ws-42" },
-        link: "paseo://h/srv-1/workspace/ws-42",
+        link: "dgpt-studio://h/srv-1/workspace/ws-42",
         route: "/h/srv-1/workspace/ws-42",
       },
       {
         target: { kind: "route", route: "/settings" },
-        link: "paseo://settings",
+        link: "dgpt-studio://settings",
         route: "/settings",
       },
       {
         target: { kind: "route", route: "/settings/general" },
-        link: "paseo://settings/general",
+        link: "dgpt-studio://settings/general",
         route: "/settings/general",
       },
       {
         target: { kind: "route", route: "/settings/notifications" },
-        link: "paseo://settings/notifications",
+        link: "dgpt-studio://settings/notifications",
         route: "/settings/notifications",
       },
       {
         target: { kind: "route", route: "/sessions" },
-        link: "paseo://sessions",
+        link: "dgpt-studio://sessions",
         route: "/sessions",
       },
       {
         target: { kind: "route", route: "/schedules" },
-        link: "paseo://schedules",
+        link: "dgpt-studio://schedules",
         route: "/schedules",
       },
       {
         target: { kind: "route", route: "/open-project" },
-        link: "paseo://open-project",
+        link: "dgpt-studio://open-project",
         route: "/open-project",
       },
       {
         target: { kind: "route", route: "/new" },
-        link: "paseo://new",
+        link: "dgpt-studio://new",
         route: "/new",
       },
     ];
@@ -66,15 +66,15 @@ describe("internal Paseo links", () => {
   });
 
   it("normalizes uppercase scheme, host, trailing slashes, and settings section casing", () => {
-    expect(parseInternalLink("PASEO://SETTINGS/GENERAL/")).toEqual({
+    expect(parseInternalLink("DGPT-STUDIO://SETTINGS/GENERAL/")).toEqual({
       kind: "route",
       route: "/settings/general",
     });
-    expect(parseInternalLink("PASEO://SESSIONS/")).toEqual({
+    expect(parseInternalLink("DGPT-STUDIO://SESSIONS/")).toEqual({
       kind: "route",
       route: "/sessions",
     });
-    expect(parseInternalLink("PASEO://H/srv-1/agent/a-1")).toEqual({
+    expect(parseInternalLink("DGPT-STUDIO://H/srv-1/agent/a-1")).toEqual({
       kind: "agent",
       serverId: "srv-1",
       agentId: "a-1",
@@ -83,27 +83,27 @@ describe("internal Paseo links", () => {
 
   it("rejects Electron bundle origin, pairing links, query/hash mutations, and unknown routes", () => {
     const rejected = [
-      "paseo://app/",
-      "paseo://app/h/srv/agent/a1",
-      "paseo://app/settings",
-      "paseo://pair#offer=abc",
-      "paseo://pair#connect=abc",
-      "paseo://pair",
-      "paseo://h/srv/agent/a1?message=hello",
-      "paseo://h/srv/agent/a1#frag",
-      "paseo://h/srv/agent/a1/extra",
-      "paseo://h/srv/workspace/ws1?open=terminal:t1",
-      "paseo://h/srv/unknown/id",
-      "paseo://h/srv",
-      "paseo://settings/unknown-section",
-      "paseo://settings/general/extra",
-      "paseo://new?dir=/tmp",
-      "paseo://sessions/extra",
-      "paseo://unknown",
-      "paseo://user@settings",
-      "paseo://settings:8080",
+      "dgpt-studio://app/",
+      "dgpt-studio://app/h/srv/agent/a1",
+      "dgpt-studio://app/settings",
+      "dgpt-studio://pair#offer=abc",
+      "dgpt-studio://pair#connect=abc",
+      "dgpt-studio://pair",
+      "dgpt-studio://h/srv/agent/a1?message=hello",
+      "dgpt-studio://h/srv/agent/a1#frag",
+      "dgpt-studio://h/srv/agent/a1/extra",
+      "dgpt-studio://h/srv/workspace/ws1?open=terminal:t1",
+      "dgpt-studio://h/srv/unknown/id",
+      "dgpt-studio://h/srv",
+      "dgpt-studio://settings/unknown-section",
+      "dgpt-studio://settings/general/extra",
+      "dgpt-studio://new?dir=/tmp",
+      "dgpt-studio://sessions/extra",
+      "dgpt-studio://unknown",
+      "dgpt-studio://user@settings",
+      "dgpt-studio://settings:8080",
       "https://h/srv/agent/a1",
-      "paseo://h/%E0%A4%A/agent/a1",
+      "dgpt-studio://h/%E0%A4%A/agent/a1",
       "not-a-url",
     ];
 

@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 const require = createRequire(import.meta.url);
-const APP_SCRIPT_URL = "paseo://app/app.js";
+const APP_SCRIPT_URL = "dgpt-studio://app/app.js";
 const SHARED_DEADLINE_MS = 60_000;
 const PIPE_DRAIN_AFTER_EXIT_MS = 250;
 
@@ -433,4 +433,4 @@ app.whenReady().then(async () => {
 }
 
 await runAppSchemeCodeCacheE2E();
-console.log("Verified paseo://app V8 bytecode caching and bundle invalidation");
+console.log("Verified dgpt-studio://app V8 bytecode caching and bundle invalidation");

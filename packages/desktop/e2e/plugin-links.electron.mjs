@@ -8,10 +8,10 @@ const VSCODE_SDK_OPEN_URL = "vscode://vscode-remote/ssh-remote+qa-box/home/user/
 const CURSOR_CANCELLED_URL = "cursor://file/tmp/cancelled.ts";
 const BLOCKED_FILE_URL = "file:///etc/passwd";
 const BLOCKED_MSDT_URL = "ms-msdt:/id%20PCWDiagnostic";
-const BLOCKED_PASEO_PAIR_URL = "paseo://pair#offer=evil-token";
-const INTERNAL_SETTINGS_URL = "paseo://settings/general";
-const INTERNAL_OPEN_PROJECT_URL = "paseo://open-project";
-const INTERNAL_SCHEDULES_URL = "paseo://schedules";
+const BLOCKED_PASEO_PAIR_URL = "dgpt-studio://pair#offer=evil-token";
+const INTERNAL_SETTINGS_URL = "dgpt-studio://settings/general";
+const INTERNAL_OPEN_PROJECT_URL = "dgpt-studio://open-project";
+const INTERNAL_SCHEDULES_URL = "dgpt-studio://schedules";
 
 export function seedPluginLinks(paseoHome, workspaceId, url, remoteWorkspaceId) {
   const directory = path.join(paseoHome, "link-plugin");
@@ -51,7 +51,7 @@ function Links({ navigation }) {
     <Pressable accessibilityRole="button" onPress={() => { window.open(${JSON.stringify(BLOCKED_MSDT_URL)}, "_blank"); }}><Text>Open blocked ms-msdt via window.open</Text></Pressable>
     <Pressable accessibilityRole="button" onPress={() => setShowSandboxEscape(true)}><Text>Trigger sandboxed iframe external link</Text></Pressable>
     {showSandboxEscape ? <iframe title="sandbox-escape" sandbox="allow-scripts" src="data:text/html,${encodeURIComponent('<script>window.location.href="vscode://sandbox/escape";</script>')}" style={{ width: 1, height: 1, border: 0 }} /> : null}
-    {showSandboxEscape ? <iframe title="sandbox-paseo-escape" sandbox="allow-scripts" src="data:text/html,${encodeURIComponent('<script>window.location.href="paseo://settings/general";</script>')}" style={{ width: 1, height: 1, border: 0 }} /> : null}
+    {showSandboxEscape ? <iframe title="sandbox-paseo-escape" sandbox="allow-scripts" src="data:text/html,${encodeURIComponent('<script>window.location.href="dgpt-studio://settings/general";</script>')}" style={{ width: 1, height: 1, border: 0 }} /> : null}
     <Pressable accessibilityRole="button" onPress={() => navigation.openBrowser({ url: ${JSON.stringify(url)}, workspaceId: ${JSON.stringify(remoteWorkspaceId)}, serverId: "plugin-links-remote" })}><Text>Open remote workspace browser</Text></Pressable>
     <Text role="status">{navigation.openBrowser ? "Browser available" : "Browser unavailable"}</Text>
     <Pressable accessibilityRole="button" onPress={() => navigation.openBrowser({ url: ${JSON.stringify(url)}, workspaceId: ${JSON.stringify(workspaceId)} })}><Text>Open workspace browser</Text></Pressable>

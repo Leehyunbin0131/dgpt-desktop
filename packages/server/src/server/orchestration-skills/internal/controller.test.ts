@@ -17,7 +17,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import type { SkillSelection, SkillTargets } from "./operations";
+import { LEGACY_SKILL_NAMES, type SkillSelection, type SkillTargets } from "./operations";
 import type { SkillSelectionStore } from "./selection-store";
 import { createSkillsController, type SkillsController } from "./controller";
 import { beginSkillsTransaction } from "./transaction";
@@ -35,6 +35,9 @@ interface Harness {
   controller: SkillsController;
   selectionStore: SkillSelectionStore;
 }
+
+// The product has retired no skill yet. These names keep the removal of retired skills under test.
+(LEGACY_SKILL_NAMES as string[]).push("paseo-chat", "paseo-loop");
 
 const BUNDLED_SKILLS = ["paseo", "paseo-advisor", "paseo-loop"];
 
@@ -1413,7 +1416,7 @@ describe("skills controller", () => {
       path.join(transactionDir, "transaction.json"),
       `${JSON.stringify(
         {
-          owner: "paseo-skills-transaction",
+          owner: "dgpt-studio-skills-transaction",
           version: 1,
           phase: "converging",
           previousSelection: previous,

@@ -248,7 +248,8 @@ export function InstalledTab({
   /** Directory listings by ID, for icons and authors. Empty until the directory loads. */
   listings: ReadonlyMap<string, PluginListing>;
   query: string;
-  onBrowse(): void;
+  /** Null when the host has no plugin directory. */
+  onBrowse: (() => void) | null;
 }) {
   const { t, i18n } = useTranslation();
   const actions = usePluginActions(serverId);
@@ -328,7 +329,7 @@ export function InstalledTab({
                   ? t("settings.plugins.gallery.empty.noMatches")
                   : t("settings.plugins.states.empty")}
               </Text>
-              {normalizedQuery ? null : (
+              {normalizedQuery || !onBrowse ? null : (
                 <Button variant="outline" onPress={onBrowse}>
                   {t("settings.plugins.gallery.actions.browse")}
                 </Button>

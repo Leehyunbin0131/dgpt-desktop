@@ -433,7 +433,7 @@ export class PluginRuntime {
   }
 
   private requireSessionHost(): PluginPaseoSessionHost {
-    if (!this.sessionHost) throw new Error("Plugin Paseo session host is not attached");
+    if (!this.sessionHost) throw new Error("Plugin D:GPT Studio session host is not attached");
     return this.sessionHost;
   }
 

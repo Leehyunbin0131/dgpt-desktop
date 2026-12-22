@@ -6333,7 +6333,7 @@ describe("HostRuntimeStore", () => {
 
     expect(requests).toEqual([]);
     expect(store.getHosts().map((host) => host.serverId)).toEqual([
-      "srv_localhost:6767",
+      "srv_localhost:4787",
       "srv_10.0.0.5:6767",
     ]);
     store.syncHosts([]);
@@ -7253,7 +7253,7 @@ describe("HostRuntimeStore initial connection hint bootstrap", () => {
         }),
         "utf8",
       ).toString("base64url");
-      return `paseo://pair#offer=${encoded}`;
+      return `dgpt-studio://pair#offer=${encoded}`;
     };
 
     const initialImport = store.importConnectionLink(offerUrl("old-daemon-key"), "openProject");

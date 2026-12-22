@@ -11,6 +11,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaInsetsContext } from "react-native-safe-area-context";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
+import { LOGO_LEFT_INSET } from "@/components/icons/paseo-logo";
 import { LeftSidebar } from "@/components/left-sidebar";
 import { AddHostProvider } from "@/hosts/add-host";
 import { SidebarCalloutProvider } from "@/contexts/sidebar-callout-context";
@@ -618,8 +619,8 @@ describe("Phone sidebar top line", () => {
     expect(pointerHostsRect.right).toBeCloseTo(pointerCloseRect.left, 0.5);
     expect(pointerTitleRect.left).toBeCloseTo(16, 1);
 
-    // Optical left ink edge (minX 13.29 minus half-stroke 12.49/2, scaled to 22/144) lands on x=16pt.
-    const expectedInkLeftX = pointerLogoSlotRect.left + ((13.29 - 12.49 / 2) * 22) / 144;
+    // The logo's visible left edge, scaled to the 22pt lockup, lands on x=16pt.
+    const expectedInkLeftX = pointerLogoSlotRect.left + LOGO_LEFT_INSET * 22;
     expect(expectedInkLeftX).toBeCloseTo(16, 1);
 
     // Lockup and inline capsule share the same horizontal midline with zero floating shadow.

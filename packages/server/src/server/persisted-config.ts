@@ -24,6 +24,7 @@ import {
 import { AgentProfileSchema, AgentSkillSelectionSchema } from "@getpaseo/protocol/agent-profile";
 import { DirectoryPluginSourceSchema, PluginIdSchema } from "@getpaseo/protocol/plugin-config";
 import { TerminalProfileSchema } from "@getpaseo/protocol/terminal-profile";
+import { PAIRING_LINK_BASE_URL } from "@getpaseo/protocol/brand";
 import { DaemonPermissionSchema } from "@getpaseo/protocol/daemon-permissions";
 import { PaseoServicePortAllocationSchema } from "@getpaseo/protocol/paseo-config-schema";
 
@@ -269,7 +270,7 @@ export const DaemonMcpServerAuthConfigSchema = z
       .boolean()
       .optional()
       .describe(
-        "Accept Bearer tokens created in Paseo. Defaults to true. When this and oauth are both false, /mcp accepts requests without a token and grants them defaultPermissions.",
+        "Accept Bearer tokens created in D:GPT Studio. Defaults to true. When this and oauth are both false, /mcp accepts requests without a token and grants them defaultPermissions.",
       ),
     oauth: z
       .boolean()
@@ -291,7 +292,7 @@ export const DaemonMcpServerConfigSchema = z
     enabled: z
       .boolean()
       .optional()
-      .describe("Serve Paseo tools to outside MCP clients at /mcp. Defaults to false."),
+      .describe("Serve D:GPT Studio tools to outside MCP clients at /mcp. Defaults to false."),
     tunnelProviderId: z
       .string()
       .min(1)
@@ -424,7 +425,7 @@ export const PersistedConfigSchema = z
           ),
         auth: DaemonAuthSchema.optional(),
         mcpServer: DaemonMcpServerConfigSchema.optional().describe(
-          "MCP Server: Paseo's tools over HTTP at /mcp for clients outside Paseo.",
+          "MCP Server: D:GPT Studio's tools over HTTP at /mcp for clients outside D:GPT Studio.",
         ),
       })
       .strict()
@@ -487,14 +488,14 @@ const DEFAULT_PERSISTED_CONFIG = PersistedConfigSchema.parse({
   daemon: {
     listen: DEFAULT_DAEMON_LISTEN,
     cors: {
-      allowedOrigins: ["https://app.paseo.sh"],
+      allowedOrigins: [],
     },
     relay: {
       enabled: false,
     },
   },
   app: {
-    baseUrl: "https://app.paseo.sh",
+    baseUrl: PAIRING_LINK_BASE_URL,
   },
 }) as PersistedConfig;
 

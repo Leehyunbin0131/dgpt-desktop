@@ -21,6 +21,7 @@ import type {
 } from "./agent/provider-launch-config.js";
 import { ProviderOverrideSchema } from "./agent/provider-launch-config.js";
 import { AgentProviderSchema } from "@getpaseo/protocol/provider-manifest";
+import { PAIRING_LINK_BASE_URL } from "@getpaseo/protocol/brand";
 import { hashDaemonPassword } from "./auth.js";
 import { resolveSpeechConfig } from "./speech/speech-config-resolver.js";
 import { readSpeechSettings } from "./speech/speech-settings.js";
@@ -38,8 +39,7 @@ export {
 } from "./persisted-config.js";
 export { getMainListenAddress } from "./listeners.js";
 
-const DEFAULT_RELAY_ENDPOINT = "relay.paseo.sh:443";
-const DEFAULT_APP_BASE_URL = "https://app.paseo.sh";
+const DEFAULT_APP_BASE_URL = PAIRING_LINK_BASE_URL;
 const DEFAULT_TRUSTED_PROXIES = ["loopback"];
 
 interface ResolveBundledWebUiDistDirInput {
@@ -331,10 +331,7 @@ function resolveRelayEndpoints(input: ResolveRelayInput): {
   endpoint: string;
   publicEndpoint: string;
 } {
-  const endpoint =
-    input.env.PASEO_RELAY_ENDPOINT ??
-    input.persisted.daemon?.relay?.endpoint ??
-    DEFAULT_RELAY_ENDPOINT;
+  const endpoint = input.env.PASEO_RELAY_ENDPOINT ?? input.persisted.daemon?.relay?.endpoint ?? "";
   const publicEndpoint =
     input.env.PASEO_RELAY_PUBLIC_ENDPOINT ??
     input.persisted.daemon?.relay?.publicEndpoint ??
@@ -352,13 +349,15 @@ function resolveRelayConfig(input: ResolveRelayInput): ResolvedRelay {
     input.persisted.daemon?.relay?.enabled ??
     input.enabledFallback;
   const { endpoint, publicEndpoint } = resolveRelayEndpoints(input);
+  // D:GPT Studio runs no relay of its own, so relay stays off until an endpoint is configured.
+  const configured = endpoint !== "";
   const useTls =
     input.cliRelayUseTls ??
     resolveTlsFromEnv({
       name: "PASEO_RELAY_USE_TLS",
       envValue: input.env.PASEO_RELAY_USE_TLS,
       persistedValue: input.persisted.daemon?.relay?.useTls,
-      fallback: endpoint === DEFAULT_RELAY_ENDPOINT,
+      fallback: false,
     });
   const publicUseTls = resolveTlsFromEnv({
     name: "PASEO_RELAY_PUBLIC_USE_TLS",
@@ -367,8 +366,9 @@ function resolveRelayConfig(input: ResolveRelayInput): ResolvedRelay {
     fallback: useTls,
   });
   return {
-    enabled,
-    enabledMutable: input.cliRelayEnabled === undefined && environmentEnabled === undefined,
+    enabled: configured && enabled,
+    enabledMutable:
+      configured && input.cliRelayEnabled === undefined && environmentEnabled === undefined,
     requireProtectedSecurity: input.persisted.daemon?.relay?.requireProtectedSecurity ?? true,
     endpoint,
     publicEndpoint,

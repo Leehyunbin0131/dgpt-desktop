@@ -241,11 +241,11 @@ describe("resident browser webviews", () => {
     expect(webview.parentElement.style.height).toBe("600px");
   });
 
-  it("uses a browser user agent without Electron or Paseo tokens", () => {
+  it("uses a browser user agent without Electron or product tokens", () => {
     const userAgent = vi
       .spyOn(navigator, "userAgent", "get")
       .mockReturnValue(
-        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Paseo/0.20.3 Electron/44.2.0",
+        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) D:GPTStudio/0.22.3 Chrome/140.0.0.0 Electron/44.2.0 Safari/537.36",
       );
     const webview = document.createElement("webview");
 

@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { HAS_MOBILE_APP } from "@getpaseo/protocol/brand";
 import { useIsCompactFormFactor } from "@/constants/layout";
 import { isNative } from "@/constants/platform";
 import { useDirectoryDemand } from "@/hooks/use-directory-demand";
@@ -31,7 +32,7 @@ function OnboardingGate() {
   useEffect(() => {
     model.applySetupHost(
       serverId ? { serverId, isConnected, hasHydratedWorkspaces, hasProjects } : null,
-      { includePhoneStep: !isCompact },
+      { includePhoneStep: HAS_MOBILE_APP && !isCompact },
     );
   }, [model, serverId, isConnected, hasHydratedWorkspaces, hasProjects, isCompact]);
 

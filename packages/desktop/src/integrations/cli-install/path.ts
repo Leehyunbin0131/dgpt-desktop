@@ -1,4 +1,5 @@
 import path from "node:path";
+import { PRODUCT_SLUG } from "@getpaseo/protocol/brand";
 
 export function resolveCliInstallSourcePath(input: {
   platform: NodeJS.Platform;
@@ -38,7 +39,7 @@ export function resolveCliShimPath(input: {
 }): string {
   if (!input.isPackaged) return input.resolveWorkspaceCli();
 
-  const filename = input.platform === "win32" ? "paseo.cmd" : "paseo";
+  const filename = input.platform === "win32" ? `${PRODUCT_SLUG}.cmd` : PRODUCT_SLUG;
   if (input.platform === "darwin") {
     const bundle = input.executablePath.replace(/\/Contents\/MacOS\/.+$/, "");
     return path.join(bundle, "Contents", "Resources", "bin", filename);

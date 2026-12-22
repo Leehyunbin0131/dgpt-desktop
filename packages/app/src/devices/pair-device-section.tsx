@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { docsUrl } from "@getpaseo/protocol/brand";
 import { Text, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import * as QRCode from "qrcode";
@@ -24,9 +25,9 @@ import type { Theme } from "@/styles/theme";
 import { FormTextInput } from "@/components/ui/form-field";
 import type { EditingTextInputHandle } from "@/components/ui/text-input";
 
-const RELAY_DOCS_URL = "https://paseo.sh/docs/security";
-export const CONNECTIVITY_DOCS_URL = "https://paseo.sh/docs/connectivity";
-const TAILSCALE_DOCS_URL = `${CONNECTIVITY_DOCS_URL}#tailscale`;
+const RELAY_DOCS_URL = docsUrl("security");
+export const CONNECTIVITY_DOCS_URL = docsUrl("connectivity");
+const TAILSCALE_DOCS_URL = docsUrl("connectivity#tailscale");
 const FLEX_ONE_STYLE = { flex: 1 } as const;
 const ThemedLoadingSpinner = withUnistyles(LoadingSpinner);
 const ThemedShieldCheck = withUnistyles(ShieldCheck);

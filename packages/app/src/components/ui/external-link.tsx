@@ -7,7 +7,8 @@ import type { Theme } from "@/styles/theme";
 import { openExternalUrl } from "@/utils/open-external-url";
 
 export interface ExternalLinkProps {
-  href: string;
+  /** Null while the page does not exist. The link is then not shown. */
+  href: string | null;
   label?: string;
   children?: ReactNode;
   onError?: (error: unknown) => void;
@@ -31,8 +32,10 @@ export function ExternalLink({
   accessibilityLabel,
 }: ExternalLinkProps) {
   const handlePress = useCallback(() => {
-    void openExternalUrl(href).catch(onError ?? console.error);
+    if (href) void openExternalUrl(href).catch(onError ?? console.error);
   }, [href, onError]);
+
+  if (!href) return null;
 
   const trigger = (
     <Pressable

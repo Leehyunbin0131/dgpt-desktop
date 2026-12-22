@@ -31,7 +31,7 @@ export async function connectWorkspaceScriptClient(target: DaemonTarget): Promis
     throw {
       code: "DAEMON_NOT_RUNNING",
       message: `Cannot connect to daemon at ${daemonHost}: ${message}`,
-      details: "Start the daemon with: paseo daemon start",
+      details: "Start the daemon with: dgpt-studio daemon start",
     } satisfies CommandError;
   }
 }
@@ -69,8 +69,8 @@ export async function resolveWorkspaceScriptWorkspaceId(
   if (match) return match;
   throw {
     code: "WORKSPACE_NOT_FOUND",
-    message: `No Paseo workspace found for ${cwd}`,
-    details: "Open the directory in Paseo first, or pass --workspace <workspace-id>.",
+    message: `No D:GPT Studio workspace found for ${cwd}`,
+    details: "Open the directory in D:GPT Studio first, or pass --workspace <workspace-id>.",
   } satisfies CommandError;
 }
 

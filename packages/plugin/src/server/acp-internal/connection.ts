@@ -111,7 +111,7 @@ function readPluginPackageVersion(): string {
 
 const DEFAULT_CLIENT_INFO: ProviderClientInfo = {
   name: "paseo",
-  title: "Paseo",
+  title: "D:GPT Studio",
   version: readPluginPackageVersion(),
 };
 
@@ -237,7 +237,7 @@ export async function createAcpProviderConnection(
       input = parseProviderInput(input);
       validateAdmission(input, { capabilities, sessions });
       if (input.type === "request.cancel") {
-        cancellable.get(input.requestId)?.abort(new Error("Paseo canceled the request"));
+        cancellable.get(input.requestId)?.abort(new Error("D:GPT Studio canceled the request"));
         return;
       }
       const admitted = input;
@@ -3195,10 +3195,10 @@ function ownConnectorStream(source: Stream): {
     async close(options?: { force?: boolean; timeoutMs?: number }) {
       if (!closing) {
         const closeWrite = options?.force
-          ? writer.abort(new Error("Paseo aborted the ACP connector"))
+          ? writer.abort(new Error("D:GPT Studio aborted the ACP connector"))
           : writer.close();
         closing = Promise.allSettled([
-          reader.cancel(new Error("Paseo closed the ACP connector")),
+          reader.cancel(new Error("D:GPT Studio closed the ACP connector")),
           closeWrite,
         ]).then((results) => {
           if (options?.timeoutMs === undefined) return undefined;

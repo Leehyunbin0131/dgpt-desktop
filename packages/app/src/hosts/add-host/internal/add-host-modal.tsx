@@ -1,4 +1,5 @@
 import { useCheckboxSpaceKey } from "@/components/ui/checkbox";
+import { DEFAULT_DAEMON_PORT } from "@getpaseo/protocol/brand";
 import { PressHighlight } from "@/components/ui/press-highlight";
 import type { EditingTextInputHandle } from "@/components/ui/text-input";
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
@@ -714,7 +715,7 @@ function DirectFormFields({
               onSelectionChange={handlePortSelectionChange}
               onFocus={fieldEvents.onFocus}
               onBlur={fieldEvents.onBlur}
-              placeholder="6767"
+              placeholder={String(DEFAULT_DAEMON_PORT)}
               autoCapitalize="none"
               autoCorrect={false}
               keyboardType="number-pad"
@@ -808,7 +809,7 @@ function DirectUriFields({
           onFocus={fieldEvents.onFocus}
           onBlur={fieldEvents.onBlur}
           autoFocus={fieldEvents.autoFocus}
-          placeholder="tcp://localhost:6767?ssl=true"
+          placeholder={`tcp://localhost:${DEFAULT_DAEMON_PORT}?ssl=true`}
           autoCapitalize="none"
           autoCorrect={false}
           keyboardType="url"

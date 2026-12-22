@@ -82,7 +82,7 @@ function createCatalog(
 }
 
 describe("serializePiPaseoTools", () => {
-  test("marks speak as direct and all other Paseo tools as deferred with object parameters", () => {
+  test("marks speak as direct and all other D:GPT Studio tools as deferred with object parameters", () => {
     const catalog = createCatalog([
       createTool({
         name: "list_agents",
@@ -358,7 +358,7 @@ describe("PiPaseoToolBridge", () => {
 });
 
 describe("renderPiPaseoToolsExtensionBridge", () => {
-  test("activates tool_search when loaded and keeps Paseo tools deferred with a 1-line prompt hint", async () => {
+  test("activates tool_search when loaded and keeps D:GPT Studio tools deferred with a 1-line prompt hint", async () => {
     const bridge = await startPiPaseoToolBridge({
       catalog: createCatalog([
         createTool({
@@ -424,7 +424,7 @@ describe("renderPiPaseoToolsExtensionBridge", () => {
     expect(sections.paseo_tools).toBeUndefined();
   });
 
-  test("ignores non-reaching tools named tool_search or codemode and activates Paseo tools directly", async () => {
+  test("ignores non-reaching tools named tool_search or codemode and activates D:GPT Studio tools directly", async () => {
     const bridge = await startPiPaseoToolBridge({
       catalog: createCatalog([
         createTool({ name: "list_agents" }),
@@ -535,17 +535,17 @@ describe("renderPiPaseoToolsExtensionBridge", () => {
     });
 
     await expect(ext.registeredTools[0]!.execute("call-1", {})).rejects.toThrow(
-      /Invalid JSON response from Paseo tool bridge/,
+      /Invalid JSON response from D:GPT Studio tool bridge/,
     );
 
     responseBody = JSON.stringify({ ok: true });
     await expect(ext.registeredTools[0]!.execute("call-2", {})).rejects.toThrow(
-      /Missing content array from Paseo tool bridge/,
+      /Missing content array from D:GPT Studio tool bridge/,
     );
 
     responseBody = JSON.stringify([]);
     await expect(ext.registeredTools[0]!.execute("call-3", {})).rejects.toThrow(
-      /Malformed response from Paseo tool bridge/,
+      /Malformed response from D:GPT Studio tool bridge/,
     );
   });
 

@@ -131,7 +131,7 @@ test("directory, Git, and npm installs reject a reserved ID", async () => {
     "-C",
     gitDirectory,
     "-c",
-    "user.name=Paseo Tests",
+    "user.name=D:GPT Studio Tests",
     "-c",
     "user.email=paseo@example.test",
     "add",
@@ -141,7 +141,7 @@ test("directory, Git, and npm installs reject a reserved ID", async () => {
     "-C",
     gitDirectory,
     "-c",
-    "user.name=Paseo Tests",
+    "user.name=D:GPT Studio Tests",
     "-c",
     "user.email=paseo@example.test",
     "commit",
@@ -167,11 +167,11 @@ test("directory, Git, and npm installs reject a reserved ID", async () => {
     ).rejects.toThrow(/reserved for a built-in/);
     // "paseo/<panel>" names Paseo's own panels, so no plugin can take the id.
     await expect(client.installDirectoryPlugin(gitDirectory, "paseo")).rejects.toThrow(
-      /reserved for Paseo/,
+      /reserved for D:GPT Studio/,
     );
     await expect(
       client.installPluginSource({ source: "npm:unused-fixture", id: "paseo" }),
-    ).rejects.toThrow(/reserved for Paseo/);
+    ).rejects.toThrow(/reserved for D:GPT Studio/);
     expect(await client.listPlugins()).toEqual([]);
   } finally {
     await client.close();

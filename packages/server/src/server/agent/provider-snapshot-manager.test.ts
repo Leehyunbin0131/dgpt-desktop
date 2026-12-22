@@ -349,7 +349,6 @@ describe("ProviderSnapshotManager public surface", () => {
       expect(manager.getSnapshot("/tmp/project").records.map(({ entry }) => entry)).toContainEqual(
         expect.objectContaining({
           provider: "claude",
-          docsUrl: "https://paseo.sh/docs/supported-providers/claude-code",
         }),
       );
     } finally {

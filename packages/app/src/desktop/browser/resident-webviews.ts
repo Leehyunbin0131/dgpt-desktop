@@ -375,9 +375,10 @@ export function prepareBrowserWebview(
   webview.setAttribute("autosize", "on");
   // Electron appends app-identifying tokens that some sites reject. Set this before
   // navigation; internal webviews (such as login) do not use this browser helper.
+  // Electron writes the app's name without its space.
   webview.setAttribute(
     "useragent",
-    navigator.userAgent.replace(/\s+(?:Paseo|Electron)\/[\d.]+/g, ""),
+    navigator.userAgent.replace(/\s+(?:D:GPTStudio|Electron)\/[\d.]+/g, ""),
   );
   if (input.initialUrl) {
     (webview as BrowserWebviewElement).src = input.initialUrl;

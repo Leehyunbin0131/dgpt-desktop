@@ -85,7 +85,7 @@ it("renders a pending streaming link as a non-interactive link-styled span", () 
       <QueryClientProvider client={client}>
         <MarkdownStreamingContext.Provider value={true}>
           <Link link={PENDING_LINK} anchorProps={PENDING_ANCHOR_PROPS}>
-            Paseo docs
+            D:GPT Studio docs
           </Link>
         </MarkdownStreamingContext.Provider>
       </QueryClientProvider>,
@@ -93,14 +93,14 @@ it("renders a pending streaming link as a non-interactive link-styled span", () 
   );
   expect(container.querySelector("a")).toBeNull();
   const span = container.querySelector("span");
-  expect(span?.textContent).toBe("Paseo docs");
+  expect(span?.textContent).toBe("D:GPT Studio docs");
   expect(span?.style.color).toBe("rgb(56, 189, 248)");
   expect(span?.style.overflowWrap).toBe("anywhere");
 });
 
-it("rewrites navigable paseo:// links to in-app web routes on browser web and keeps custom app schemes", () => {
+it("rewrites navigable dgpt-studio:// links to in-app web routes on browser web and keeps custom app schemes", () => {
   const internalAnchor = renderAnchor({
-    url: "paseo://h/srv-1/agent/agent-2",
+    url: "dgpt-studio://h/srv-1/agent/agent-2",
     sourceType: "markdown",
   });
   expect(internalAnchor.getAttribute("href")).toBe("/h/srv-1/agent/agent-2");
@@ -115,11 +115,11 @@ it("rewrites navigable paseo:// links to in-app web routes on browser web and ke
 const BLOCKED_LINKS = [
   { url: "javascript:alert(1)", sourceType: "markdown" as const },
   { url: "ms-msdt:/id%20PCWDiagnostic", sourceType: "markdown" as const },
-  { url: "paseo://pair#offer=secret", sourceType: "markdown" as const },
-  { url: "paseo://app/chat", sourceType: "markdown" as const },
+  { url: "dgpt-studio://pair#offer=secret", sourceType: "markdown" as const },
+  { url: "dgpt-studio://app/chat", sourceType: "markdown" as const },
 ];
 
-it("renders blocked and unroutable paseo:// links as inert spans without an anchor", () => {
+it("renders blocked and unroutable dgpt-studio:// links as inert spans without an anchor", () => {
   if (!Link) {
     throw new Error("Expected a web link renderer");
   }
@@ -188,9 +188,9 @@ describe("web Markdown link tooltips", () => {
   });
 
   it("shows destination URL tooltip on hover and keyboard focus for external aliased links", async () => {
-    renderMarkdownWithProviders("Read [Paseo Docs](https://paseo.sh/docs).");
+    renderMarkdownWithProviders("Read [D:GPT Studio Docs](https://paseo.sh/docs).");
 
-    const link = page.getByRole("link", { name: "Paseo Docs", exact: true });
+    const link = page.getByRole("link", { name: "D:GPT Studio Docs", exact: true });
     const tooltip = page.getByRole("tooltip");
 
     await link.hover();
@@ -211,16 +211,16 @@ describe("web Markdown link tooltips", () => {
     await expect.element(tooltip).not.toBeInTheDocument();
   });
 
-  it("shows destination tooltips for paseo:// and custom-scheme links", async () => {
+  it("shows destination tooltips for dgpt-studio:// and custom-scheme links", async () => {
     renderMarkdownWithProviders(
-      "Open [worker](paseo://h/srv-1/agent/agent-2) or [editor](vscode://file/tmp/a.ts).",
+      "Open [worker](dgpt-studio://h/srv-1/agent/agent-2) or [editor](vscode://file/tmp/a.ts).",
     );
 
     const tooltip = page.getByRole("tooltip");
 
     await page.getByRole("link", { name: "worker", exact: true }).hover();
     await expect.element(tooltip, { timeout: 2000 }).toBeVisible();
-    await expect.element(tooltip).toHaveTextContent("paseo://h/srv-1/agent/agent-2");
+    await expect.element(tooltip).toHaveTextContent("dgpt-studio://h/srv-1/agent/agent-2");
 
     await page.getByRole("button", { name: "Before" }).hover();
     await expect.element(tooltip).not.toBeInTheDocument();

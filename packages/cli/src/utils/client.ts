@@ -73,7 +73,7 @@ function describeConnectionRemedy(code: string, target: DaemonTarget, message: s
   if (code === "AUTH_FAILED")
     return "The daemon rejected the password. Check PASEO_PASSWORD and retry.";
   if (target.kind === "instance")
-    return `Start with: paseo daemon start --home ${JSON.stringify(target.home)}`;
+    return `Start with: dgpt-studio daemon start --home ${JSON.stringify(target.home)}`;
   const tlsUrl =
     message === "Unexpected server response: 400" ? tlsUrlForBareHost(target.host.trim()) : null;
   if (tlsUrl)

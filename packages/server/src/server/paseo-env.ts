@@ -1,4 +1,5 @@
 import path from "node:path";
+import { PRODUCT_SLUG } from "@getpaseo/protocol/brand";
 
 const PASEO_NODE_ENV = "PASEO_NODE_ENV";
 const ELECTRON_RUN_AS_NODE = "ELECTRON_RUN_AS_NODE";
@@ -98,7 +99,7 @@ export function stripLinuxDesktopRuntimeEnv(
   const platform = options?.platform ?? process.platform;
   if (platform !== "linux") return;
 
-  if (env.CHROME_DESKTOP === "Paseo.desktop" || env.CHROME_DESKTOP === "paseo-desktop.desktop") {
+  if (env.CHROME_DESKTOP === `${PRODUCT_SLUG}.desktop`) {
     delete env.CHROME_DESKTOP;
   }
   delete env.PASEO_DESKTOP_SANDBOX_REASON;

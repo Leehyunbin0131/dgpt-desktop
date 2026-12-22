@@ -234,7 +234,7 @@ function formatSkippedExternalMcpServersWarning(
 
 function formatClaudeMcpVersionUpdateMessage(version?: string): string {
   const foundSuffix = version ? ` (found ${version})` : "";
-  return `Update Claude Code to ${CLAUDE_MCP_SERVERS_VIA_INITIALIZE_MIN_VERSION} or later to use MCP servers with Paseo${foundSuffix}.`;
+  return `Update Claude Code to ${CLAUDE_MCP_SERVERS_VIA_INITIALIZE_MIN_VERSION} or later to use MCP servers with D:GPT Studio${foundSuffix}.`;
 }
 
 function normalizeClaudeSdkErrorMessage(message: string): string {

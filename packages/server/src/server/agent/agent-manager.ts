@@ -7441,7 +7441,7 @@ export class AgentManager {
       return;
     }
     throw new Error(
-      `Voice mode is unavailable for provider '${launchConfig.provider}': the session does not expose Paseo's 'speak' tool (requires native Paseo tool support or HTTP MCP server support).`,
+      `Voice mode is unavailable for provider '${launchConfig.provider}': the session does not expose D:GPT Studio's 'speak' tool (requires native D:GPT Studio tool support or HTTP MCP server support).`,
     );
   }
 
@@ -9631,7 +9631,7 @@ export class AgentManager {
       if (name === PASEO_MCP_SERVER_NAME || savedServerNames.has(name)) {
         const existingOwner = savedServerNames.has(name)
           ? "agent saved configuration"
-          : "Paseo internal MCP server";
+          : "D:GPT Studio internal MCP server";
         throw new Error(`MCP server '${name}' from plugin ${owner} collides with ${existingOwner}`);
       }
     }

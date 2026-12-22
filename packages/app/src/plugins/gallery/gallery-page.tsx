@@ -30,6 +30,8 @@ export function PluginGalleryPage({ serverId }: { serverId: string }) {
   const { t } = useTranslation();
   const connected = useHostRuntimeIsConnected(serverId);
   const supported = useHostFeature(serverId, "pluginManagement");
+  // The host has a directory to browse only when a plugin registry is configured on it.
+  const hasDirectory = useHostFeature(serverId, "pluginRegistry");
   useEffect(() => {
     preloadMarkdownParser();
   }, []);
@@ -43,7 +45,7 @@ export function PluginGalleryPage({ serverId }: { serverId: string }) {
   // The opening tab is chosen once, so installing the first plugin does not move the user off Browse.
   if (chosenTab === null && plugins.data)
     setChosenTab(plugins.data.length === 0 ? "browse" : "installed");
-  const tab: GalleryTab = chosenTab ?? "installed";
+  const tab: GalleryTab = hasDirectory ? (chosenTab ?? "installed") : "installed";
   const byListing = useMemo(() => installedByListing(installed), [installed]);
   const listings = useMemo(
     () => new Map((directory.query.data?.plugins ?? []).map((listing) => [listing.id, listing])),
@@ -108,7 +110,7 @@ export function PluginGalleryPage({ serverId }: { serverId: string }) {
           plugins={installed}
           listings={listings}
           query={query}
-          onBrowse={browse}
+          onBrowse={hasDirectory ? browse : null}
         />
       ) : (
         <BrowseTab serverId={serverId} installed={byListing} query={query} onInstall={install} />
@@ -118,12 +120,14 @@ export function PluginGalleryPage({ serverId }: { serverId: string }) {
   return (
     <View>
       <View style={styles.toolbar}>
-        <SegmentedControl
-          options={tabs}
-          value={tab}
-          onValueChange={setChosenTab}
-          testID="plugin-tabs"
-        />
+        {hasDirectory ? (
+          <SegmentedControl
+            options={tabs}
+            value={tab}
+            onValueChange={setChosenTab}
+            testID="plugin-tabs"
+          />
+        ) : null}
         <View style={styles.search}>
           <SearchField
             value={query}

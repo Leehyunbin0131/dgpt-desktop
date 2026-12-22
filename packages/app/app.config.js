@@ -84,8 +84,8 @@ function resolveBuildProfile(isFdroidBuild) {
 function resolveVariant(appVariant, isAndroidNightly) {
   if (isAndroidNightly) {
     return {
-      name: "Paseo Nightly",
-      packageId: "sh.paseo.nightly",
+      name: "D:GPT Studio Nightly",
+      packageId: "io.github.leehyunbin0131.dgptstudio.nightly",
       googleServicesFile: resolveSecretFile({
         envKey: "GOOGLE_SERVICES_FILE_NIGHTLY",
         fallbackRelativePath: "./.secrets/google-services.nightly.json",
@@ -96,8 +96,8 @@ function resolveVariant(appVariant, isAndroidNightly) {
 
   const variants = {
     production: {
-      name: "Paseo",
-      packageId: "sh.paseo",
+      name: "D:GPT Studio",
+      packageId: "io.github.leehyunbin0131.dgptstudio",
       googleServicesFile: resolveSecretFile({
         envKey: "GOOGLE_SERVICES_FILE_PROD",
         fallbackRelativePath: "./.secrets/google-services.prod.json",
@@ -108,8 +108,8 @@ function resolveVariant(appVariant, isAndroidNightly) {
       }),
     },
     development: {
-      name: "Paseo Debug",
-      packageId: "sh.paseo.debug",
+      name: "D:GPT Studio Debug",
+      packageId: "io.github.leehyunbin0131.dgptstudio.debug",
       googleServicesFile: resolveSecretFile({
         envKey: "GOOGLE_SERVICES_FILE_DEBUG",
         fallbackRelativePath: "./.secrets/google-services.debug.json",
@@ -151,11 +151,11 @@ module.exports = ({ config } = {}) => {
     version: appConfigVersion.version,
     orientation: "default",
     icon: "./assets/images/icon.png",
-    scheme: "paseo",
+    scheme: "dgpt-studio",
     userInterfaceStyle: "automatic",
     newArchEnabled: true,
     ios: {
-      icon: "./assets/images/Paseo.icon",
+      icon: "./assets/images/AppIcon.icon",
       supportsTablet: true,
       infoPlist: {
         NSMicrophoneUsageDescription: "This app needs access to the microphone for voice commands.",
@@ -262,10 +262,6 @@ module.exports = ({ config } = {}) => {
       diagnosticRevision: process.env.PASEO_DIAGNOSTIC_REVISION,
       diagnosticBuildTime: process.env.PASEO_DIAGNOSTIC_BUILD_TIME,
       router: {},
-      eas: {
-        projectId: "0e7f65ce-0367-46c8-a238-2b65963d235a",
-      },
     },
-    owner: "getpaseo",
   };
 };

@@ -103,7 +103,7 @@ function resolvePluginClientInfo(): ProviderClientInfo {
   if (!cachedPluginClientInfo) {
     cachedPluginClientInfo = {
       name: "paseo",
-      title: "Paseo",
+      title: "D:GPT Studio",
       version: resolveDaemonVersion(import.meta.url),
     };
   }

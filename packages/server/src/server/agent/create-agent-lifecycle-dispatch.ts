@@ -163,7 +163,7 @@ export class CreateAgentLifecycleDispatch {
       worktreesRoot: this.dependencies.worktreesRoot,
     });
     if (!ownership.allowed) {
-      throw new Error("Auto-created worktree is not a Paseo-owned worktree");
+      throw new Error("Auto-created worktree is not a D:GPT Studio-owned worktree");
     }
 
     const result = await this.dependencies.workspaceArchive.archive({

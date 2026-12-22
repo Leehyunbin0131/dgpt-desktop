@@ -192,7 +192,7 @@ describe("DaemonSelfUpdater", () => {
 
     expect(result).toEqual({
       success: false,
-      error: "This daemon is managed by Paseo Desktop. Update Paseo Desktop on the host.",
+      error: "This daemon is managed by D:GPT Studio. Update D:GPT Studio on the host.",
       newVersion: null,
     });
     expect(phases).toEqual([]);

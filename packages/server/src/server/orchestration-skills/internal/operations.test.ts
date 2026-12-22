@@ -15,6 +15,15 @@ import {
   updateSkills,
 } from "./operations";
 
+// The product has retired no skill yet. These names keep the clean-up of retired skills under test.
+(LEGACY_SKILL_NAMES as string[]).push(
+  "paseo-chat",
+  "paseo-epic",
+  "paseo-loop",
+  "paseo-orchestrate",
+  "paseo-orchestrator",
+);
+
 const ALL_SKILLS: SkillSelection = { mode: "all" };
 
 function only(...skills: string[]): SkillSelection {
@@ -896,5 +905,26 @@ describe("uninstallSkills", () => {
 
     expect(status.state).toBe("not-installed");
     expect(await installedIn(sandbox.targets, "paseo-chat")).toEqual([false, false, false, false]);
+  });
+
+  it("leaves the skill folders of an installed Paseo alone", async () => {
+    const retired = (LEGACY_SKILL_NAMES as string[]).splice(0);
+    try {
+      await writeBundleSkill(sandbox.targets.sourceDir, "dgpt-studio", { "SKILL.md": "v1" });
+      for (const name of ["paseo", "paseo-loop"]) {
+        await writeOnDiskSkillToAllTargets(sandbox.targets, name, { "SKILL.md": "from-paseo" });
+      }
+
+      await installSkills(sandbox.targets, ALL_SKILLS);
+      await uninstallSkills(sandbox.targets, ALL_SKILLS);
+
+      for (const name of ["paseo", "paseo-loop"]) {
+        expect(
+          await fs.readFile(path.join(sandbox.targets.claudeDir, name, "SKILL.md"), "utf8"),
+        ).toBe("from-paseo");
+      }
+    } finally {
+      (LEGACY_SKILL_NAMES as string[]).push(...retired);
+    }
   });
 });

@@ -349,9 +349,9 @@ export class PluginService {
       const list = enabledRequired.join(", ");
       const recovery =
         enabledRequired.length === 1
-          ? `paseo plugin unrequire ${enabledRequired[0]} --offline`
-          : "paseo plugin unrequire <id> --offline";
-      const message = `Required plugin${enabledRequired.length === 1 ? "" : "s"} failed to start because plugins are disabled: ${list}. Enable plugins with "paseo daemon config set pluginsEnabled true", or clear the required flag with "${recovery}" or in config.json.`;
+          ? `dgpt-studio plugin unrequire ${enabledRequired[0]} --offline`
+          : "dgpt-studio plugin unrequire <id> --offline";
+      const message = `Required plugin${enabledRequired.length === 1 ? "" : "s"} failed to start because plugins are disabled: ${list}. Enable plugins with "dgpt-studio daemon config set pluginsEnabled true", or clear the required flag with "${recovery}" or in config.json.`;
       this.logger.fatal({ requiredPlugins: enabledRequired }, message);
       throw new Error(message);
     }
@@ -389,8 +389,8 @@ export class PluginService {
             .join("; ");
           const recovery =
             failed.length === 1
-              ? `paseo plugin unrequire ${failed[0]} --offline`
-              : "paseo plugin unrequire <id> --offline";
+              ? `dgpt-studio plugin unrequire ${failed[0]} --offline`
+              : "dgpt-studio plugin unrequire <id> --offline";
           const message = `Required plugin${failed.length === 1 ? "" : "s"} failed to start: ${details}. Fix the plugin, or clear the required flag with "${recovery}" or in config.json.`;
           this.logger.fatal({ failedPlugins: failed }, message);
           await this.stopAllPlugins().catch(() => undefined);
@@ -464,7 +464,7 @@ export class PluginService {
   private assertPluginIdNotReserved(pluginId: string): void {
     // "paseo/<panel>" names Paseo's own panels to plugins.
     if (pluginId === "paseo") {
-      throw new Error(`Plugin ID "${pluginId}" is reserved for Paseo`);
+      throw new Error(`Plugin ID "${pluginId}" is reserved for D:GPT Studio`);
     }
     if (this.builtinPluginIds.has(pluginId)) {
       throw new Error(`Plugin ID "${pluginId}" is reserved for a built-in plugin`);

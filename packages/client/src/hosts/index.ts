@@ -160,7 +160,7 @@ export function createHostActions(
   },
 ): PaseoHostActions {
   const assertActive = () => {
-    if (owner.signal.aborted) throw new Error("Paseo API is disposed");
+    if (owner.signal.aborted) throw new Error("D:GPT Studio API is disposed");
   };
   return {
     list: () => {

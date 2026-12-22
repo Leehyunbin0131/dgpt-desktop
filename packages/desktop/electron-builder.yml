@@ -1,11 +1,13 @@
 npmRebuild: false
-appId: sh.paseo.desktop
-productName: Paseo
-executableName: Paseo
+appId: io.github.leehyunbin0131.dgpt-studio
+productName: "D:GPT Studio"
+# The update cache folder comes from this name. It must differ from Paseo's.
+extraMetadata:
+  name: dgpt-studio
 protocols:
-  - name: Paseo agent link
+  - name: D:GPT Studio link
     schemes:
-      - paseo
+      - dgpt-studio
 afterPack: ./scripts/after-pack.js
 afterSign: ./scripts/after-sign.js
 directories:
@@ -35,12 +37,18 @@ extraResources:
     to: app-dist
   - from: assets/editor-targets
     to: editor-target-icons
+  - from: ../../LICENSE
+    to: LICENSE
+  - from: ../../NOTICE
+    to: NOTICE
 publish:
   provider: github
-  owner: getpaseo
-  repo: paseo
+  owner: Leehyunbin0131
+  repo: dgpt-studio
 mac:
-  artifactName: "Paseo-${version}-${arch}.${ext}"
+  # File names cannot contain the ":" of the product name.
+  executableName: "DGPT Studio"
+  artifactName: "DGPT-Studio-${version}-${arch}.${ext}"
   minimumSystemVersion: "13.0.0"
   category: public.app-category.developer-tools
   # An Icon Composer document, compiled by Xcode's actool (26 or later) at build time.
@@ -51,8 +59,8 @@ mac:
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.inherit.plist
   extraResources:
-    - from: bin/paseo
-      to: bin/paseo
+    - from: bin/dgpt-studio
+      to: bin/dgpt-studio
     - from: assets/icon.png
       to: icon.png
   target:
@@ -62,14 +70,15 @@ dmg:
   # actool also derives an .icns from the document, but only up to 256 px.
   icon: assets/icon.icns
 linux:
+  executableName: dgpt-studio
   category: Development
   icon: assets
-  artifactName: "Paseo-${version}-${arch}.${ext}"
-  maintainer: "Mohamed Boudra <hello@moboudra.com>"
-  vendor: "Paseo"
+  artifactName: "DGPT-Studio-${version}-${arch}.${ext}"
+  maintainer: "Leehyunbin0131 <Leehyunbin0131@users.noreply.github.com>"
+  vendor: "D:GPT Studio"
   extraResources:
-    - from: bin/paseo
-      to: bin/paseo
+    - from: bin/dgpt-studio
+      to: bin/dgpt-studio
     - from: assets/icon.png
       to: icon.png
   target:
@@ -78,27 +87,30 @@ linux:
     - rpm
     - tar.gz
 deb:
+  packageName: dgpt-studio
   afterInstall: scripts/linux-sandbox/after-install.tpl
 rpm:
+  packageName: dgpt-studio
   afterInstall: scripts/linux-sandbox/after-install.tpl
   # Electron apps can bundle the same binaries under different install paths.
   fpm:
     - "--rpm-rpmbuild-define=_build_id_links none"
 appImage:
   # A nonempty argument list replaces builder's hardcoded --no-sandbox default.
-  executableArgs: ["--class=Paseo"]
+  executableArgs: ["--class=dgpt-studio"]
   # Keep the AppImage filename stable across versions (no ${version}) so
   # electron-updater overwrites the file in place instead of renaming it to a new
   # versioned path. A rename orphans the old binary, breaks desktop shortcuts, and
-  # dangles the ~/.local/bin/paseo CLI symlink, which points at $APPIMAGE. The
+  # dangles the ~/.local/bin/dgpt-studio CLI symlink, which points at $APPIMAGE. The
   # version stays discoverable via the release tag and the in-app version.
-  artifactName: "Paseo-${arch}.${ext}"
+  artifactName: "DGPT-Studio-${arch}.${ext}"
 win:
-  artifactName: "Paseo-Setup-${version}-${arch}.${ext}"
+  executableName: "DGPT Studio"
+  artifactName: "DGPT-Studio-Setup-${version}-${arch}.${ext}"
   icon: assets/icon.ico
   extraResources:
-    - from: bin/paseo.cmd
-      to: bin/paseo.cmd
+    - from: bin/dgpt-studio.cmd
+      to: bin/dgpt-studio.cmd
   target:
     - target: nsis
       arch:

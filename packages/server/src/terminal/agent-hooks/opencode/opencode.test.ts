@@ -132,6 +132,19 @@ describe("OpenCode terminal agent hooks", () => {
     ]);
   });
 
+  it("runs the CLI of the app that opened the terminal", async () => {
+    const cli = "/opt/DGPT Studio/resources/bin/dgpt-studio";
+    const { plugin, commands } = loadInstalledPlugin("terminal-1", Promise.resolve(0), {
+      PASEO_HOOK_CLI: cli,
+    });
+
+    await plugin.server().event({
+      event: { type: "session.status", properties: { status: { type: "busy" } } },
+    });
+
+    expect(commands).toEqual([[cli, "hooks", "opencode", "session.status.busy"]]);
+  });
+
   it("stops the OpenCode 2 subscription when unloaded", async () => {
     const { plugin, commands } = loadInstalledPlugin();
     const events = new PassThrough({ objectMode: true });
@@ -244,7 +257,11 @@ interface InstalledPlugin {
   }): () => void;
 }
 
-function loadInstalledPlugin(terminalId = "terminal-1", exited = Promise.resolve(0)) {
+function loadInstalledPlugin(
+  terminalId = "terminal-1",
+  exited = Promise.resolve(0),
+  env: Record<string, string> = {},
+) {
   const configDir = createTempDir("paseo-opencode-runtime-");
   const { configPath } = installAgentHooks(opencodeAgentHookProvider, { configDir });
   const source = readFileSync(configPath, "utf8");
@@ -254,7 +271,7 @@ function loadInstalledPlugin(terminalId = "terminal-1", exited = Promise.resolve
     source.replace("export default", "globalThis.plugin ="),
     {
       AbortController,
-      process: { env: { PASEO_TERMINAL_ID: terminalId } },
+      process: { env: { PASEO_TERMINAL_ID: terminalId, ...env } },
       Bun: {
         spawn(command: string[]) {
           commands.push(command);

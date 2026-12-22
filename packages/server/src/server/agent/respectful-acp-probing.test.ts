@@ -250,7 +250,7 @@ describe("respectful ACP probing", () => {
       expect(initializeCall?.params).toMatchObject({
         clientInfo: {
           name: "paseo",
-          title: "Paseo",
+          title: "D:GPT Studio",
           version: resolveDaemonVersion(import.meta.url),
         },
       });
@@ -412,7 +412,7 @@ describe("respectful ACP probing", () => {
       expect(init?.params).toMatchObject({
         clientInfo: {
           name: "paseo",
-          title: "Paseo",
+          title: "D:GPT Studio",
           version: resolveDaemonVersion(import.meta.url),
         },
       });

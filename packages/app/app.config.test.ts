@@ -268,7 +268,7 @@ describe("app icons", () => {
       writeFileSync(join(root, "ios/Podfile.properties.json"), "{}");
 
       const { exp } = await getPrebuildConfigAsync(__dirname, { platforms: ["ios"] });
-      expect(exp.ios?.icon).toBe("./assets/images/Paseo.icon");
+      expect(exp.ios?.icon).toBe("./assets/images/AppIcon.icon");
       expect(exp.icon).toBe("./assets/images/icon.png");
       exp.mods = { ios: { dangerous: exp.mods.ios.dangerous } };
       process.chdir(root);
@@ -278,10 +278,10 @@ describe("app icons", () => {
         assertMissingModProviders: false,
       });
 
-      const copiedBundle = join(root, "ios/Paseo/Paseo.icon");
+      const copiedBundle = join(root, "ios/Paseo/AppIcon.icon");
       const iconJson = JSON.parse(readFileSync(join(copiedBundle, "icon.json"), "utf8"));
       const layer = iconJson.groups?.[0]?.layers?.[0]?.["image-name"];
-      expect(layer).toBe("butterfly.svg");
+      expect(layer).toBe("mark.svg");
       expect(existsSync(join(copiedBundle, "Assets", layer))).toBe(true);
       expect(existsSync(resolve(__dirname, exp.icon as string))).toBe(true);
     } finally {

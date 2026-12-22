@@ -21,7 +21,7 @@ afterEach(async () => {
 });
 
 describe("desktop external protocol policy (filesystem persistence)", () => {
-  it("allows http/https without prompting and refuses dangerous or internal paseo:// URLs", async () => {
+  it("allows http/https without prompting and refuses dangerous or internal dgpt-studio:// URLs", async () => {
     const userDataPath = await createTempUserData();
     const prompt =
       vi.fn<(request: ExternalProtocolPromptRequest) => Promise<ExternalProtocolPromptResult>>();
@@ -31,8 +31,8 @@ describe("desktop external protocol policy (filesystem persistence)", () => {
     expect(await policy.authorize("http://localhost:3000")).toBe(true);
     expect(await policy.authorize("file:///etc/passwd")).toBe(false);
     expect(await policy.authorize("ms-msdt:/id%20PCWDiagnostic")).toBe(false);
-    expect(await policy.authorize("paseo://h/s1/agent/a1")).toBe(false);
-    expect(await policy.authorize("paseo://app/chat")).toBe(false);
+    expect(await policy.authorize("dgpt-studio://h/s1/agent/a1")).toBe(false);
+    expect(await policy.authorize("dgpt-studio://app/chat")).toBe(false);
     expect(await policy.authorize("javascript:alert(1)")).toBe(false);
     expect(await policy.authorize("not-a-url")).toBe(false);
     expect(prompt).not.toHaveBeenCalled();
@@ -83,7 +83,7 @@ describe("desktop external protocol policy (filesystem persistence)", () => {
       filePath,
       JSON.stringify({
         version: 1,
-        allowedProtocols: ["file:", "MS-MSDT:", "paseo:", "intent:", "VSCODE:", "bad scheme"],
+        allowedProtocols: ["file:", "MS-MSDT:", "dgpt-studio:", "intent:", "VSCODE:", "bad scheme"],
       }),
       "utf8",
     );

@@ -135,9 +135,9 @@ test("links in chat and file tabs offer file actions and reveal the file in File
 });
 
 const UNIFIED_LINKS_REPLY = [
-  "Open [general settings](paseo://settings/general),",
+  "Open [general settings](dgpt-studio://settings/general),",
   "[editor link](vscode://file/tmp/example.ts),",
-  "[blocked pairing](paseo://pair#offer=secret),",
+  "[blocked pairing](dgpt-studio://pair#offer=secret),",
   "or [blocked script](javascript:alert(1)).",
 ].join(" ");
 
@@ -161,7 +161,7 @@ test("chat links classify internal, custom-scheme, and blocked URLs on web", asy
 
     // Right-click menu labels match the unified link classification.
     await internalLink.click({ button: "right" });
-    await expectMenuItems(page, ["Open in Paseo", "Copy link"]);
+    await expectMenuItems(page, ["Open in D:GPT Studio", "Copy link"]);
     await dismissMenu(page);
 
     const editorLink = replyLink(page, "editor link");

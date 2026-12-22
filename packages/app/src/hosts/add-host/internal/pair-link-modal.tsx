@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useReducer, useRef, useState } from "react";
+import { PAIRING_LINK_BASE_URL } from "@getpaseo/protocol/brand";
 import { useTranslation } from "react-i18next";
 import { Alert, Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
@@ -208,7 +209,7 @@ function PairLinkModalContent({
           nativeID="pair-link-input"
           accessibilityLabel={t("pairing.link.label")}
           onChangeText={handleChangeOfferUrl}
-          placeholder="https://app.paseo.sh/#offer=..."
+          placeholder={`${PAIRING_LINK_BASE_URL}#offer=...`}
           autoFocus
           autoCapitalize="none"
           autoCorrect={false}

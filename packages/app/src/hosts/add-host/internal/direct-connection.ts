@@ -8,6 +8,7 @@ import {
   resolveDirectSchemeTls,
   type DirectConnectionHostLabels,
 } from "@/components/direct-connection-host";
+import { DEFAULT_DAEMON_PORT } from "@getpaseo/protocol/brand";
 import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
 import {
   parseConnectionUri,
@@ -42,7 +43,7 @@ export type ResolvedDirectConnection =
   | { kind: "direct"; uri: string; endpoint: string; useTls: boolean; password?: string }
   | { kind: "relay"; link: string; password?: string };
 
-const DEFAULT_PORT = "6767";
+const DEFAULT_PORT = String(DEFAULT_DAEMON_PORT);
 
 export function openDirectConnection(): DirectConnectionForm {
   return { mode: "form", host: "", port: DEFAULT_PORT, useTls: false, password: "" };

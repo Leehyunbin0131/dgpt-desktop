@@ -1,4 +1,6 @@
-export const PASEO_LINK_SCHEME = "paseo:";
+import { PRODUCT_SLUG } from "./brand.js";
+
+export const PASEO_LINK_SCHEME = `${PRODUCT_SLUG}:`;
 
 export const INTERNAL_SETTINGS_SECTION_SLUGS = [
   "general",
@@ -66,7 +68,7 @@ export function buildInternalLinkRoute(target: PaseoInternalLinkTarget): string 
 }
 
 export function buildInternalLink(target: PaseoInternalLinkTarget): string {
-  return `paseo:/${buildInternalLinkRoute(target)}`;
+  return `${PASEO_LINK_SCHEME}/${buildInternalLinkRoute(target)}`;
 }
 
 function parseHostTarget(segments: readonly string[]): PaseoInternalLinkTarget | null {

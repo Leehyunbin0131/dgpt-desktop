@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SettingsCard, SettingsDetailRow, SettingsSection } from "@/components/settings";
+import { useHostFeature } from "@/runtime/host-features";
 import { PairDeviceModal } from "./pair-device-modal";
 import { CONNECTIVITY_DOCS_URL } from "./pair-device-section";
 import { TailscaleRow } from "./tailscale-row";
@@ -17,6 +18,8 @@ export interface WaysToConnectProps {
  */
 export function WaysToConnect({ serverId, onOpenRelay }: WaysToConnectProps) {
   const { t } = useTranslation();
+  // The host offers relay only when a relay server is configured on it.
+  const hasRelay = useHostFeature(serverId, "relayConfig");
   const [pairing, setPairing] = useState(false);
   const openPairing = useCallback(() => {
     if (onOpenRelay) {
@@ -38,12 +41,14 @@ export function WaysToConnect({ serverId, onOpenRelay }: WaysToConnectProps) {
   return (
     <SettingsSection title={t("devices.waysToConnect")} link={docsLink}>
       <SettingsCard>
-        <SettingsDetailRow
-          label={t("devices.relay.title")}
-          hint={t("devices.relay.hint")}
-          onPress={openPairing}
-          testID="devices-relay"
-        />
+        {hasRelay ? (
+          <SettingsDetailRow
+            label={t("devices.relay.title")}
+            hint={t("devices.relay.hint")}
+            onPress={openPairing}
+            testID="devices-relay"
+          />
+        ) : null}
         <TailscaleRow serverId={serverId} />
       </SettingsCard>
       {onOpenRelay ? null : (
