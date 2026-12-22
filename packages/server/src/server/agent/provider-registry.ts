@@ -44,6 +44,7 @@ import type { OpenCodeBridge } from "./providers/opencode/bridge.js";
 import { OmpAgentClient } from "./providers/omp/agent.js";
 import type { OmpRuntime } from "./providers/omp/runtime.js";
 import { PiRpcAgentClient } from "./providers/pi/agent.js";
+import { DgptAgentClient } from "./providers/dgpt/agent.js";
 import { TraeACPAgentClient } from "./providers/trae-acp-agent.js";
 import { MockLoadTestAgentClient } from "./providers/mock-load-test-agent.js";
 import { MockSlowProviderClient } from "./providers/mock-slow-provider.js";
@@ -162,6 +163,7 @@ interface ProviderContract {
 
 // Every built-in provider that starts a local harness honors a wrap; the mock providers start none.
 const PROVIDER_CONTRACTS: Record<string, ProviderContract> = {
+  dgpt: { supportsLaunchWrap: true },
   claude: { supportsLaunchWrap: true },
   codex: { supportsLaunchWrap: true },
   copilot: { supportsLaunchWrap: true },
@@ -178,6 +180,11 @@ const CUSTOM_ACP_PROVIDER_CONTRACT: ProviderContract = {
 };
 
 const PROVIDER_CLIENT_FACTORIES: Record<string, ProviderClientFactory> = {
+  dgpt: (logger, runtimeSettings) =>
+    new DgptAgentClient({
+      logger,
+      runtimeSettings,
+    }),
   claude: (logger, runtimeSettings) =>
     new ClaudeAgentClient({
       logger,

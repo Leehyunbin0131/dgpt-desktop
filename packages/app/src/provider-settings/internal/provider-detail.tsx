@@ -1,3 +1,4 @@
+import { PRIMARY_AGENT_PROVIDER_ID } from "@getpaseo/protocol/dgpt-product";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { View } from "react-native";
@@ -12,6 +13,7 @@ import {
 } from "@/components/settings";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { DgptApiKeySection } from "@/dgpt/dgpt-api-key-section";
 import { readAcpProviderInstallGuide } from "@/hooks/use-acp-provider-catalog";
 import { useProvidersSnapshot } from "@/hooks/use-providers-snapshot";
 import { useHostRuntimeIsConnected } from "@/runtime/host-runtime";
@@ -121,6 +123,9 @@ export function ProviderDetail({
   return (
     <View testID="provider-detail">
       {sections.error !== null ? <ProviderErrorAlert label={label} error={sections.error} /> : null}
+      {provider === PRIMARY_AGENT_PROVIDER_ID ? (
+        <DgptApiKeySection mode="settings" serverId={serverId} />
+      ) : null}
       <EnabledCard serverId={serverId} entry={entry} />
       <ProviderInstallationSection
         state={shownInstallation}

@@ -1,4 +1,5 @@
 import { en, type TranslationResources } from "./en";
+import { dgpt } from "./dgpt";
 import { mcpServer } from "./mcp-server";
 import { pluginSettings } from "./plugin-settings";
 
@@ -2061,9 +2062,10 @@ export const fr: TranslationResources = {
           description: "Commençons par choisir une apparence",
         },
         providers: {
-          label: "Fournisseurs",
-          title: "Vos fournisseurs",
-          description: "D:GPT Studio utilise les CLI d'agents déjà installées sur cet ordinateur",
+          label: "Clé API",
+          title: "Connecter D:GPT",
+          description:
+            "Saisissez votre clé API D:GPT pour utiliser ses modèles. Vous pouvez aussi l'ajouter plus tard dans les réglages.",
         },
         projects: {
           label: "Projets",
@@ -4142,5 +4144,6 @@ export const fr: TranslationResources = {
     noProviders: "Aucun fournisseur de tunnel disponible.",
     retry: "Réessayer",
   },
+  dgpt: dgpt.fr,
   mcpServer: mcpServer.fr,
 };

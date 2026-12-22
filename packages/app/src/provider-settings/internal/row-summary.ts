@@ -1,3 +1,4 @@
+import { PRIMARY_AGENT_PROVIDER_ID } from "@getpaseo/protocol/dgpt-product";
 import type { ProviderInstallationRead } from "@/components/provider-installation";
 import { filterSelectableModels } from "@/provider-selection/model-catalog";
 import type { ProviderEntry } from "./provider-config";
@@ -7,6 +8,8 @@ export type RowSummary =
   /** Not known yet; the row holds the line's space. */
   | { kind: "pending" }
   | { kind: "ready"; version: string | null; models: number }
+  /** D:GPT runs but lists no models, which is how it answers without an API key. */
+  | { kind: "needsApiKey" }
   | { kind: "updateAvailable"; version: string | null }
   | { kind: "updating"; target: string | null }
   /** The provider or its last update failed. A null message has no detail to show. */
@@ -55,6 +58,13 @@ function readSettled(entry: ProviderEntry, { state, updates }: InstallationFacts
   // The last count stays while the provider is probed again; only a first probe holds the line.
   if (state.status === "loading" || (entry.status === "loading" && models === 0)) {
     return { kind: "pending" };
+  }
+  if (
+    entry.provider === PRIMARY_AGENT_PROVIDER_ID &&
+    entry.status === "ready" &&
+    (entry.models?.length ?? 0) === 0
+  ) {
+    return { kind: "needsApiKey" };
   }
   const inspection = state.status === "ready" ? state.installation?.inspection : undefined;
   const version = inspection?.status === "installed" ? (inspection.version ?? null) : null;

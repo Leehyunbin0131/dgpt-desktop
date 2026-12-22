@@ -261,6 +261,7 @@ import {
 import { ScheduleSession } from "./session/schedule/schedule-session.js";
 import { ProviderCatalogSession } from "./session/provider/provider-catalog-session.js";
 import { UsageSession } from "./session/usage/usage-session.js";
+import { DgptAuthSession } from "./session/dgpt/dgpt-auth-session.js";
 import {
   SpeechModelsSession,
   type SpeechModelsSessionOptions,
@@ -1053,6 +1054,7 @@ export class Session {
   private readonly scheduleSession: ScheduleSession;
   private readonly providerCatalogSession: ProviderCatalogSession;
   private readonly usageSession: UsageSession;
+  private readonly dgptAuthSession: DgptAuthSession;
   private readonly speechModelsSession: SpeechModelsSession;
   private readonly workspaceFilesSession: WorkspaceFilesSession;
   private readonly agentConfigSession: AgentConfigSession;
@@ -1453,6 +1455,15 @@ export class Session {
         invalidateProviderAvailability: (provider) =>
           this.agentManager.invalidateProviderAvailability(provider),
         listDraftControls: (config) => this.agentManager.listDraftControls(config),
+      },
+      providerSnapshotManager,
+      logger: this.sessionLogger,
+    });
+    this.dgptAuthSession = new DgptAuthSession({
+      host: {
+        emit: (msg) => this.emit(msg),
+        invalidateProviderAvailability: (provider) =>
+          this.agentManager.invalidateProviderAvailability(provider),
       },
       providerSnapshotManager,
       logger: this.sessionLogger,
@@ -4349,6 +4360,12 @@ export class Session {
         return this.usageSession.handleLegacyList(msg);
       case "usage.list_reports.request":
         return this.usageSession.handleListReports(msg);
+      case "dgpt.auth.get_status.request":
+        return this.dgptAuthSession.handleGetStatus(msg);
+      case "dgpt.auth.set_api_key.request":
+        return this.dgptAuthSession.handleSetApiKey(msg);
+      case "dgpt.auth.clear_api_key.request":
+        return this.dgptAuthSession.handleClearApiKey(msg);
       default:
         return undefined;
     }

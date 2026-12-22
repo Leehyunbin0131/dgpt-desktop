@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { PressHighlight } from "@/components/ui/press-highlight";
 import { ScrollView } from "@/components/ui/scroll-view";
 import { useIsCompactFormFactor } from "@/constants/layout";
+import { useDgptApiKeySetup, type DgptApiKeySetup } from "@/dgpt/use-dgpt-api-key-setup";
 import { useProjectSuggestions, type ProjectSuggestionsController } from "@/project-suggestions";
 import type { Theme } from "@/styles/theme";
 import type { OnboardingModel, OnboardingState, OnboardingStepId } from "./model";
@@ -33,6 +34,9 @@ export function OnboardingModal({ model, state }: { model: OnboardingModel; stat
   const { addChecked } = projectSuggestions;
   const orchestration = useOrchestrationSetup(state.serverId);
   const { apply: applyOrchestration } = orchestration;
+  // Held here so Continue can save the typed key, and so it survives moving between steps.
+  const dgptSetup = useDgptApiKeySetup(state.serverId);
+  const { onOnboardingContinue: saveApiKey } = dgptSetup;
 
   const handleComplete = useCallback(() => {
     void model.complete();
@@ -51,14 +55,21 @@ export function OnboardingModal({ model, state }: { model: OnboardingModel; stat
       if (await applyOrchestration()) handleAdvance();
     })();
   }, [applyOrchestration, handleAdvance]);
+  const handleSubmitApiKey = useCallback(() => {
+    void (async () => {
+      if (await saveApiKey()) handleAdvance();
+    })();
+  }, [handleAdvance, saveApiKey]);
   const primary = usePrimaryAction({
     step,
     isLast,
     projectSuggestions,
     orchestration,
+    dgptSetup,
     onAdvance: handleAdvance,
     onAddSuggestions: handleAddSuggestions,
     onApplyOrchestration: handleApplyOrchestration,
+    onSubmitApiKey: handleSubmitApiKey,
   });
 
   // The compact sheet stacks a title row, the step and the actions. The desktop card gives the
@@ -134,6 +145,8 @@ export function OnboardingModal({ model, state }: { model: OnboardingModel; stat
                 serverId={state.serverId}
                 projectSuggestions={projectSuggestions}
                 orchestration={orchestration}
+                dgptSetup={dgptSetup}
+                onSubmitApiKey={handleSubmitApiKey}
               />
             </View>
           </ScrollView>
@@ -145,7 +158,8 @@ export function OnboardingModal({ model, state }: { model: OnboardingModel; stat
 }
 
 /**
- * The footer's main button. On Projects, with folders checked, it adds them and moves on only once
+ * The footer's main button. On Providers, with an API key typed, it checks and saves the key and
+ * moves on only once the host has it. On Projects, with folders checked, it adds them and moves on only once
  * every one was added. On Orchestration it applies the switches and moves on once they all took.
  * Otherwise it moves on. Moving on from the last step finishes setup, so that step's work still
  * runs first; Orchestration is last in the compact layout.
@@ -155,9 +169,11 @@ function usePrimaryAction(input: {
   isLast: boolean;
   projectSuggestions: ProjectSuggestionsController;
   orchestration: OrchestrationSetupController;
+  dgptSetup: DgptApiKeySetup;
   onAdvance: () => void;
   onAddSuggestions: () => void;
   onApplyOrchestration: () => void;
+  onSubmitApiKey: () => void;
 }): { label: string; busy: boolean; onPress: () => void } {
   const { t } = useTranslation();
   const {
@@ -165,12 +181,24 @@ function usePrimaryAction(input: {
     isLast,
     projectSuggestions,
     orchestration,
+    dgptSetup,
     onAdvance,
     onAddSuggestions,
     onApplyOrchestration,
+    onSubmitApiKey,
   } = input;
   const { checkedCount, isAdding } = projectSuggestions;
   const advanceLabel = isLast ? t("onboarding.setup.finish") : t("onboarding.setup.continue");
+  if (step === "providers" && dgptSetup.hasDraftKey) {
+    return {
+      label:
+        dgptSetup.snapshot.busy === "saving"
+          ? t("dgpt.apiKey.verifying")
+          : t("dgpt.apiKey.verifyAndContinue"),
+      busy: dgptSetup.isBusy,
+      onPress: onSubmitApiKey,
+    };
+  }
   // Rows leave the list as they are added, so the count can reach zero while adding.
   if (step === "projects" && (isAdding || checkedCount > 0)) {
     return {

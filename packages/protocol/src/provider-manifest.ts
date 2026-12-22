@@ -221,9 +221,20 @@ const MOCK_SLOW_MODES: AgentProviderModeDefinition[] = [
 
 export const AGENT_PROVIDER_DEFINITIONS: AgentProviderDefinition[] = [
   {
+    id: "dgpt",
+    label: "D:GPT",
+    description:
+      "Daegu University D:GPT coding agent with GPT and Claude models behind one API key",
+    enabledByDefault: true,
+    defaultModeId: null,
+    modes: [],
+  },
+  // Paseo's own providers are hidden, not removed: see dgpt-product.ts.
+  {
     id: "claude",
     label: "Claude",
     description: "Anthropic's multi-tool assistant with MCP support, streaming, and deep reasoning",
+    enabledByDefault: false,
     defaultModeId: "auto",
     modes: CLAUDE_MODES,
     voice: {
@@ -236,6 +247,7 @@ export const AGENT_PROVIDER_DEFINITIONS: AgentProviderDefinition[] = [
     id: "codex",
     label: "Codex",
     description: "OpenAI's Codex workspace agent with sandbox controls and optional network access",
+    enabledByDefault: false,
     defaultModeId: "auto-review",
     modes: CODEX_MODES,
     voice: {
@@ -248,6 +260,7 @@ export const AGENT_PROVIDER_DEFINITIONS: AgentProviderDefinition[] = [
     id: "copilot",
     label: "Copilot",
     description: "GitHub Copilot via Agent Client Protocol with dynamic modes and session support",
+    enabledByDefault: false,
     catalogRefresh: "on_demand",
     defaultModeId: "https://agentclientprotocol.com/protocol/session-modes#agent",
     modes: COPILOT_MODES,
@@ -256,6 +269,7 @@ export const AGENT_PROVIDER_DEFINITIONS: AgentProviderDefinition[] = [
     id: "opencode",
     label: "OpenCode",
     description: "Open-source coding assistant with multi-provider model support",
+    enabledByDefault: false,
     // No static default: OpenCode users can rename or delete any agent,
     // including "build". Leaving this unset means the daemon and OpenCode
     // itself decide (see normalizeOpenCodeModeId in opencode-agent.ts).
@@ -270,6 +284,7 @@ export const AGENT_PROVIDER_DEFINITIONS: AgentProviderDefinition[] = [
     id: "pi",
     label: "Pi",
     description: "Minimal terminal-based coding agent with multi-provider LLM support",
+    enabledByDefault: false,
     defaultModeId: null,
     modes: [],
   },

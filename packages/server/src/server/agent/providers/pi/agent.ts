@@ -105,6 +105,7 @@ import {
   copyPiSessionFileWithCwd,
   listPiImportableSessions,
   readPiImportSessionConfig,
+  type PiStateLocation,
 } from "./session-descriptor.js";
 import { modelDisplayLabel } from "../model-label.js";
 import type { PiRuntime, PiRuntimeSession, PiStartSessionInput } from "./runtime.js";
@@ -141,6 +142,7 @@ import {
 } from "./tool-call-mapper.js";
 
 const PI_PROVIDER = "pi";
+const PI_LABEL = "Pi";
 const PI_PROJECT_TRUST_ARGS = ["--approve"];
 const DEFAULT_PI_THINKING_LEVEL: PiThinkingLevel = "medium";
 const PI_BINARY_COMMAND = process.env.PI_COMMAND ?? process.env.PI_ACP_PI_COMMAND ?? "pi";
@@ -237,12 +239,18 @@ const PI_THINKING_OPTIONS: ReadonlyArray<{
   { id: "max", label: "Max", description: "Extreme reasoning" },
 ] as const;
 
-export interface PiRpcAgentClientOptions {
+/** The overrides let a CLI built on Pi reuse this client. Each one defaults to Pi's own value. */
+export interface PiRpcAgentClientOptions extends PiStateLocation {
   logger: Logger;
   runtimeSettings?: ProviderRuntimeSettings;
   runtime?: PiRuntime;
   usagePollScheduler?: PiUsagePollScheduler;
   lookupLatestRelease?: LatestReleaseLookup;
+  provider?: AgentProvider;
+  label?: string;
+  /** Read each time a process starts, so a CLI that moves is found again. */
+  defaultCommand?: () => [string, ...string[]];
+  installation?: AgentClientInstallation;
 }
 
 const PI_INSTALL_URL = "https://pi.dev/docs/latest/quickstart";
@@ -299,6 +307,8 @@ function isPiMissingClearQueueRpc(error: unknown): boolean {
 type PiSessionCleanup = () => void | Promise<void>;
 
 interface PiRpcAgentSessionOptions {
+  provider?: AgentProvider;
+  label?: string;
   runtimeSession: PiRuntimeSession;
   config: AgentSessionConfig;
   initialState: PiSessionState;
@@ -646,10 +656,14 @@ function isPiUnknownMcpConfigError(error: unknown): boolean {
   return /Unknown option:\s*--mcp-config/i.test(toDiagnosticErrorMessage(error));
 }
 
-function resolvePiAgentDir(env: Record<string, string> | undefined): string {
-  const configured = env?.PI_CODING_AGENT_DIR?.trim() || process.env.PI_CODING_AGENT_DIR?.trim();
+function resolvePiAgentDir(
+  env: Record<string, string> | undefined,
+  location: PiStateLocation = {},
+): string {
+  const agentDirEnv = location.agentDirEnv ?? "PI_CODING_AGENT_DIR";
+  const configured = env?.[agentDirEnv]?.trim() || process.env[agentDirEnv]?.trim();
   if (!configured) {
-    return join(homedir(), ".pi", "agent");
+    return join(homedir(), location.configDirName ?? ".pi", "agent");
   }
   if (configured === "~") {
     return homedir();
@@ -660,8 +674,11 @@ function resolvePiAgentDir(env: Record<string, string> | undefined): string {
   return resolvePath(configured);
 }
 
-function readPiGlobalMcpConfig(env: Record<string, string> | undefined): Record<string, unknown> {
-  const globalConfigPath = join(resolvePiAgentDir(env), "mcp.json");
+function readPiGlobalMcpConfig(
+  env: Record<string, string> | undefined,
+  location: PiStateLocation | undefined,
+): Record<string, unknown> {
+  const globalConfigPath = join(resolvePiAgentDir(env, location), "mcp.json");
   if (!existsSync(globalConfigPath)) {
     return {};
   }
@@ -685,10 +702,11 @@ function createPiMcpConfigFile(
   servers: Record<string, McpServerConfig>,
   options?: {
     piGlobalConfigEnv?: Record<string, string>;
+    location?: PiStateLocation;
   },
 ): PiTempFile {
   const globalConfig = options?.piGlobalConfigEnv
-    ? readPiGlobalMcpConfig(options.piGlobalConfigEnv)
+    ? readPiGlobalMcpConfig(options.piGlobalConfigEnv, options.location)
     : {};
   let configuredServers: Record<string, unknown> = {};
   if (isRecord(globalConfig.mcpServers)) {
@@ -1268,11 +1286,14 @@ function createRuntime(
   logger: Logger,
   runtimeSettings: ProviderRuntimeSettings | undefined,
   requestTimeoutMs: number,
+  command: [string, ...string[]],
+  label: string,
 ): PiRuntime {
   return new PiCliRuntime({
     logger,
     runtimeSettings,
-    command: [PI_BINARY_COMMAND],
+    command,
+    diagnosticName: `${label} RPC`,
     commandsRpcName: "get_commands",
     requestTimeoutMs,
   });
@@ -1280,6 +1301,7 @@ function createRuntime(
 
 export class PiRpcAgentSession implements AgentSession {
   readonly provider: AgentProvider;
+  private readonly label: string;
   readonly capabilities: AgentCapabilityFlags;
 
   private readonly subscribers = new Set<(event: AgentStreamEvent) => void>();
@@ -1339,7 +1361,7 @@ export class PiRpcAgentSession implements AgentSession {
     const env = this.runtimeSession.environment;
     if (this.closed) return null;
     return {
-      provider: "pi",
+      provider: this.provider,
       model: modelToId(this.state.model) ?? undefined,
       env,
       sessionKey: this.usageSessionKey,
@@ -1352,7 +1374,8 @@ export class PiRpcAgentSession implements AgentSession {
     this.state = options.initialState;
     this.config.thinkingOptionId = this.state.thinkingLevel;
     this.capabilities = options.capabilities;
-    this.provider = PI_PROVIDER;
+    this.provider = options.provider ?? PI_PROVIDER;
+    this.label = options.label ?? PI_LABEL;
     this.currentModeId = options.currentModeId ?? null;
     this.persistedSessionFile = options.persistedSessionFile;
     this.paseoToolNames = options.paseoToolNames;
@@ -1418,10 +1441,10 @@ export class PiRpcAgentSession implements AgentSession {
   async startTurn(prompt: AgentPromptInput, options?: AgentRunOptions): Promise<StartTurnResult> {
     this.requireSessionAfterStop();
     if (this.runtimeExit === "unexpected") {
-      throw new Error("Pi process exited. Reload agent before sending another message.");
+      throw new Error(`${this.label} process exited. Reload agent before sending another message.`);
     }
     if (this.activeTurnId) {
-      throw new Error("A Pi turn is already active");
+      throw new Error(`A ${this.label} turn is already active`);
     }
 
     const turnId = randomUUID();
@@ -1445,7 +1468,7 @@ export class PiRpcAgentSession implements AgentSession {
       () => undefined,
     );
     const payload = await convertPromptInput(prompt, { model: this.state.model });
-    if (this.closed) throw new Error("Pi session is closed");
+    if (this.closed) throw new Error(`${this.label} session is closed`);
     if (this.activeTurnId !== turnId) return { turnId };
     this.activeNoTurnPromptText = payload.text;
 
@@ -1650,7 +1673,7 @@ export class PiRpcAgentSession implements AgentSession {
   }
 
   async setMode(_modeId: string): Promise<void | AgentProviderNotice> {
-    throw new Error("Pi does not expose selectable modes");
+    throw new Error(`${this.label} does not expose selectable modes`);
   }
 
   getPendingPermissions(): AgentPermissionRequest[] {
@@ -1774,14 +1797,14 @@ export class PiRpcAgentSession implements AgentSession {
     let targetEntry: PiCapturedEntry;
     try {
       if (this.activeTurnId) {
-        throw new Error("Cannot rewind the Pi conversation while a turn is active");
+        throw new Error(`Cannot rewind the ${this.label} conversation while a turn is active`);
       }
       await this.refreshState().catch(() => undefined);
       await this.requestEntryCapture("rewind");
       const entry = this.treeUserEntriesById.get(input.messageId);
       if (!entry) {
         throw new Error(
-          `Pi rewind target ${input.messageId} was not found in captured tree entries`,
+          `${this.label} rewind target ${input.messageId} was not found in captured tree entries`,
         );
       }
       targetEntry = entry;
@@ -1840,7 +1863,7 @@ export class PiRpcAgentSession implements AgentSession {
       await this.runtimeSession.close();
     } finally {
       await Promise.all([this.pendingOutput, ...this.pendingExtensionHydrations]);
-      this.rejectAllExtensionResults(new Error("Pi session closed"));
+      this.rejectAllExtensionResults(new Error(`${this.label} session closed`));
       await this.cleanup?.();
     }
   }
@@ -1929,7 +1952,7 @@ export class PiRpcAgentSession implements AgentSession {
       return { model: modelToId(this.state.model) };
     }
     if (!parsedReference.provider) {
-      throw new Error(`Pi model id must include a provider: ${modelId}`);
+      throw new Error(`${this.label} model id must include a provider: ${modelId}`);
     }
 
     this.requireSessionAfterStop();
@@ -2101,7 +2124,7 @@ export class PiRpcAgentSession implements AgentSession {
     emit: (event: AgentStreamEvent) => void,
   ): Promise<void> {
     if (this.outOfBandCompactionEmit) {
-      throw new Error("A Pi compact command is already running");
+      throw new Error(`A ${this.label} compact command is already running`);
     }
     this.outOfBandCompactionEmit = emit;
     this.outOfBandCompactionStarted = false;
@@ -2215,7 +2238,7 @@ export class PiRpcAgentSession implements AgentSession {
     const result = new Promise<unknown>((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pendingExtensionResults.delete(requestId);
-        reject(new Error(`Pi extension result timed out for request ${requestId}`));
+        reject(new Error(`${this.label} extension result timed out for request ${requestId}`));
       }, this.extensionTimeoutMs);
       this.pendingExtensionResults.set(requestId, { resolve, reject, timer });
     });
@@ -2308,7 +2331,8 @@ export class PiRpcAgentSession implements AgentSession {
       this.resolveExtensionResult(payload.requestId, payload.result);
       return true;
     }
-    const error = typeof payload.error === "string" ? payload.error : "Pi extension command failed";
+    const error =
+      typeof payload.error === "string" ? payload.error : `${this.label} extension command failed`;
     this.rejectExtensionResult(payload.requestId, new Error(error));
     return true;
   }
@@ -2351,7 +2375,10 @@ export class PiRpcAgentSession implements AgentSession {
     const request =
       mapped?.type === "permission"
         ? mapped.request
-        : mapExtensionUiRequestToPermission(event, { provider: this.provider, label: "Pi" });
+        : mapExtensionUiRequestToPermission(event, {
+            provider: this.provider,
+            label: this.label,
+          });
     if (!request) {
       return;
     }
@@ -2851,7 +2878,7 @@ export class PiRpcAgentSession implements AgentSession {
       this.interruptingTurn.turnId === turnId &&
       (errorMessage || isPiAbortedTerminalResponse(messages))
     ) {
-      this.interruptingTurn.error = errorMessage ?? "Pi turn failed";
+      this.interruptingTurn.error = errorMessage ?? `${this.label} turn failed`;
       return;
     }
     this.interruptingTurn = null;
@@ -2896,6 +2923,24 @@ export class PiRpcAgentSession implements AgentSession {
   }
 }
 
+function createPiInstallation(options: PiRpcAgentClientOptions): AgentClientInstallation {
+  const lookup = options.lookupLatestRelease ?? lookupLatestPiRelease;
+  return createCliInstallation({
+    name: "Pi",
+    defaultBinary: PI_BINARY_COMMAND,
+    runtimeSettings: options.runtimeSettings,
+    installUrl: PI_INSTALL_URL,
+    updateUrl: PI_INSTALL_URL,
+    checkForUpdates: async ({ cli, installedVersion, signal }) =>
+      compareWithLatestRelease({
+        installed: installedVersion,
+        latest: await lookup({ executablePath: cli.command, signal }),
+      }),
+    // `--self` updates Pi itself and leaves installed Pi packages alone.
+    update: { args: ["update", "--self"], successMessage: updatedForNewAgents("Pi") },
+  });
+}
+
 export class PiRpcAgentClient implements AgentClient {
   readonly provider: AgentProvider;
   readonly capabilities: AgentCapabilityFlags;
@@ -2906,29 +2951,25 @@ export class PiRpcAgentClient implements AgentClient {
   private readonly runtime?: PiRuntime;
   private readonly usagePollScheduler?: PiUsagePollScheduler;
   private readonly adapterHints = new Set<string>();
+  private readonly label: string;
+  private readonly location: PiStateLocation;
+  private readonly defaultCommand: () => [string, ...string[]];
 
   constructor(options: PiRpcAgentClientOptions) {
-    this.provider = PI_PROVIDER;
+    this.provider = options.provider ?? PI_PROVIDER;
+    this.label = options.label ?? PI_LABEL;
+    this.location = {
+      agentDirEnv: options.agentDirEnv,
+      sessionDirEnv: options.sessionDirEnv,
+      configDirName: options.configDirName,
+    };
+    this.defaultCommand = options.defaultCommand ?? (() => [PI_BINARY_COMMAND]);
     this.capabilities = capabilitiesForClient();
     this.logger = options.logger;
     this.runtimeSettings = options.runtimeSettings;
     this.runtime = options.runtime;
     this.usagePollScheduler = options.usagePollScheduler;
-    const lookup = options.lookupLatestRelease ?? lookupLatestPiRelease;
-    this.installation = createCliInstallation({
-      name: "Pi",
-      defaultBinary: PI_BINARY_COMMAND,
-      runtimeSettings: options.runtimeSettings,
-      installUrl: PI_INSTALL_URL,
-      updateUrl: PI_INSTALL_URL,
-      checkForUpdates: async ({ cli, installedVersion, signal }) =>
-        compareWithLatestRelease({
-          installed: installedVersion,
-          latest: await lookup({ executablePath: cli.command, signal }),
-        }),
-      // `--self` updates Pi itself and leaves installed Pi packages alone.
-      update: { args: ["update", "--self"], successMessage: updatedForNewAgents("Pi") },
-    });
+    this.installation = options.installation ?? createPiInstallation(options);
   }
 
   async createSession(
@@ -2963,6 +3004,8 @@ export class PiRpcAgentClient implements AgentClient {
     });
     try {
       return new PiRpcAgentSession({
+        provider: this.provider,
+        label: this.label,
         runtimeSession: started.runtimeSession,
         config,
         initialState: started.initialState,
@@ -2988,7 +3031,7 @@ export class PiRpcAgentClient implements AgentClient {
   ): Promise<AgentSession> {
     const sessionFile = handle.nativeHandle;
     if (!sessionFile) {
-      throw new Error("Pi resume requires a native session file handle");
+      throw new Error(`${this.label} resume requires a native session file handle`);
     }
 
     const persistenceMetadata = parsePersistenceMetadata(handle.metadata);
@@ -3039,6 +3082,8 @@ export class PiRpcAgentClient implements AgentClient {
         started.initialState,
       );
       return new PiRpcAgentSession({
+        provider: this.provider,
+        label: this.label,
         runtimeSession: started.runtimeSession,
         config: {
           ...resumeConfig.config,
@@ -3115,7 +3160,7 @@ export class PiRpcAgentClient implements AgentClient {
         });
         if (context?.signal.aborted) await closeSession();
       });
-      if (!runtimeSession) throw new Error("Pi catalog runtime did not start");
+      if (!runtimeSession) throw new Error(`${this.label} catalog runtime did not start`);
       const catalogSession = runtimeSession;
       const piModels = await runProviderRefreshActivity(context, "get_available_models", () =>
         catalogSession.getAvailableModels(null),
@@ -3127,7 +3172,7 @@ export class PiRpcAgentClient implements AgentClient {
         () => catalogSession.getState(),
       );
       const models = piModels.map((model) => {
-        const mapped = mapPiModel(model, PI_PROVIDER);
+        const mapped = mapPiModel(model, this.provider);
         const isConfigured =
           model.provider === configuredModel?.provider && model.id === configuredModel?.id;
         if (isConfigured) mapped.isDefault = true;
@@ -3151,6 +3196,7 @@ export class PiRpcAgentClient implements AgentClient {
       ...options,
       sessionDir: PiProviderOptionsSchema.parse(options?.providerOptions ?? {}).sessionDir,
       runtimeSettings: this.runtimeSettings,
+      ...this.location,
     });
   }
 
@@ -3179,30 +3225,50 @@ export class PiRpcAgentClient implements AgentClient {
     try {
       const launch = await this.resolvePiLaunch();
       const availability = await checkProviderLaunchAvailable(launch);
-      const authConfigPath = join(homedir(), ".pi", "agent", "auth.json");
+      const authConfig = this.describeAuthConfig();
 
       return {
-        diagnostic: formatProviderDiagnostic("Pi", [
+        diagnostic: formatProviderDiagnostic(this.label, [
           ...(await buildCommandResolutionDiagnosticRows(launch, {
             knownBinaryNames: [launch.command],
           })),
           ...(await buildBinaryDiagnosticRows(launch, availability)),
           {
-            label: "Auth config (~/.pi/agent/auth.json)",
-            value: existsSync(authConfigPath) ? "found" : "not found",
+            label: `Auth config (${authConfig.label})`,
+            value: existsSync(authConfig.path) ? "found" : "not found",
           },
         ]),
       };
     } catch (error) {
       this.logger.debug({ err: error }, "Pi diagnostic lookup failed");
       return {
-        diagnostic: formatProviderDiagnosticError("Pi", error),
+        diagnostic: formatProviderDiagnosticError(this.label, error),
       };
     }
   }
 
+  private describeAuthConfig(): { path: string; label: string } {
+    if (!this.location.agentDirEnv) {
+      return {
+        path: join(homedir(), ".pi", "agent", "auth.json"),
+        label: "~/.pi/agent/auth.json",
+      };
+    }
+    const path = join(resolvePiAgentDir(this.runtimeSettings?.env, this.location), "auth.json");
+    return { path, label: path };
+  }
+
   private resolveRuntime(rpcTimeoutMs: number): PiRuntime {
-    return this.runtime ?? createRuntime(this.logger, this.runtimeSettings, rpcTimeoutMs);
+    return (
+      this.runtime ??
+      createRuntime(
+        this.logger,
+        this.runtimeSettings,
+        rpcTimeoutMs,
+        this.defaultCommand(),
+        this.label,
+      )
+    );
   }
 
   private hasAdapterHint(key: string): boolean {
@@ -3361,6 +3427,7 @@ export class PiRpcAgentClient implements AgentClient {
   }): Promise<PiStartedMcpSession> {
     const mcpConfigFile = createPiMcpConfigFile(input.mcpServers, {
       piGlobalConfigEnv: input.mcpEnv,
+      location: this.location,
     });
     let paseoExtension: PiTempFile | null = null;
     let runtimeSession: PiRuntimeSession | null = null;
@@ -3453,9 +3520,13 @@ export class PiRpcAgentClient implements AgentClient {
   }
 
   private async resolvePiLaunch(): Promise<ResolvedProviderLaunch> {
-    return resolveProviderLaunch({
+    const [defaultBinary, ...defaultArgs] = this.defaultCommand();
+    const launch = await resolveProviderLaunch({
       commandConfig: this.runtimeSettings?.command,
-      defaultBinary: PI_BINARY_COMMAND,
+      defaultBinary,
     });
+    return launch.source === "override"
+      ? launch
+      : { ...launch, args: [...defaultArgs, ...launch.args] };
   }
 }

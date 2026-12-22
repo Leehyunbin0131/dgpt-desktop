@@ -4,6 +4,7 @@ import Bot from "lucide-react-native/icons/bot";
 import PackagePlus from "lucide-react-native/icons/package-plus";
 import { SvgXml } from "react-native-svg";
 import { afterEach, describe, expect, it } from "vitest";
+import { PaseoLogo } from "@/components/icons/paseo-logo";
 import { replaceProviderSnapshotIcons } from "@/data/provider-icons";
 import { useProviderIcon, useProviderIcons, type ProviderIconComponent } from "./provider-icons";
 
@@ -27,6 +28,12 @@ describe("useProviderIcon", () => {
       expect(typeof Icon).toBe("function");
     },
   );
+
+  it("draws D:GPT with the product's own mark, whatever icon a host sends", () => {
+    replaceProviderSnapshotIcons("server-1", [{ provider: "dgpt", iconSvg: "<svg />" }]);
+    expect(renderHook(() => useProviderIcon("dgpt")).result.current).toBe(PaseoLogo);
+    expect(renderHook(() => useProviderIcon("dgpt", "server-1")).result.current).toBe(PaseoLogo);
+  });
 
   it("renders registered snapshot SVG metadata with the requested size and color", () => {
     const svg = '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" /></svg>';

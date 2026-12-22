@@ -29,6 +29,23 @@ function isPluginHelperPath(filePath, appPath) {
   );
 }
 
+// dgpt is a Bun-compiled executable. Under the hardened runtime its JIT and the .node files it
+// loads need the same exceptions as the Plugin Helper.
+function isBundledDgptCodePath(filePath, appPath) {
+  const relativePath = path.relative(path.resolve(appPath), path.resolve(filePath));
+  const normalizedRelative = relativePath.split(path.sep).join("/");
+  const dgptDir = "Contents/Resources/dgpt/";
+
+  return (
+    normalizedRelative === `${dgptDir}dgpt` ||
+    (normalizedRelative.startsWith(dgptDir) && /\.(?:node|dylib)$/.test(normalizedRelative))
+  );
+}
+
+function needsPluginEntitlements(filePath, appPath) {
+  return isPluginHelperPath(filePath, appPath) || isBundledDgptCodePath(filePath, appPath);
+}
+
 function resolveDefaultSignAsync() {
   const electronBuilderPkg = require.resolve("electron-builder/package.json");
   const appBuilderPkg = createRequire(electronBuilderPkg).resolve("app-builder-lib/package.json");
@@ -54,7 +71,7 @@ function createMacSigner(deps = {}) {
             ...opts,
             optionsForFile: (filePath) => {
               const base = opts.optionsForFile ? opts.optionsForFile(filePath) : {};
-              if (!isPluginHelperPath(filePath, opts.app)) {
+              if (!needsPluginEntitlements(filePath, opts.app)) {
                 return base;
               }
               return {
@@ -84,4 +101,5 @@ module.exports = signMacApp;
 module.exports.default = signMacApp;
 module.exports.sign = signMacApp;
 module.exports.createMacSigner = createMacSigner;
+module.exports.needsPluginEntitlements = needsPluginEntitlements;
 module.exports.PLUGIN_HELPER_ENTITLEMENTS_PATH = PLUGIN_HELPER_ENTITLEMENTS_PATH;

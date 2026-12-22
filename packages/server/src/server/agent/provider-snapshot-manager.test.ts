@@ -326,6 +326,42 @@ describe("ProviderSnapshotManager public surface", () => {
     },
   );
 
+  test("publishes D:GPT and leaves out the other built-in providers by default", async () => {
+    const manager = new ProviderSnapshotManager({
+      logger: createTestLogger(),
+      extraClients: { dgpt: createExtraClient("dgpt") },
+    });
+    try {
+      const providers = manager.getSnapshot("/tmp/project").records.map(({ entry }) => entry);
+      expect(providers.map(({ provider }) => provider)).toEqual(["dgpt"]);
+      expect(providers.filter(({ enabled }) => enabled)).toEqual([
+        expect.objectContaining({ provider: "dgpt", label: "D:GPT" }),
+      ]);
+      // Still registered, so an agent stored under one gets a reason instead of "not configured".
+      expect(manager.listRegisteredProviderIds()).toContain("claude");
+      await expect(
+        manager.getProvider({ cwd: "/tmp/project", provider: "claude", wait: true }),
+      ).resolves.toMatchObject({ provider: "claude", enabled: false, status: "unavailable" });
+    } finally {
+      manager.destroy();
+    }
+  });
+
+  test("publishes a built-in provider once config.json enables it", () => {
+    const manager = new ProviderSnapshotManager({ logger: createTestLogger() });
+    const published = () =>
+      manager.getSnapshot("/tmp/project").records.map(({ entry }) => entry.provider);
+    try {
+      expect(published()).not.toContain("codex");
+      manager.applyMutableProviderConfig({ codex: { enabled: true } });
+      expect(published()).toContain("codex");
+      manager.applyMutableProviderConfig({ codex: { enabled: false } });
+      expect(published()).not.toContain("codex");
+    } finally {
+      manager.destroy();
+    }
+  });
+
   test("carries a plugin provider icon and docs link in snapshot metadata", () => {
     const iconSvg = '<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z" /></svg>';
     const docsUrl = "https://example.com/docs";
@@ -348,7 +384,7 @@ describe("ProviderSnapshotManager public surface", () => {
       );
       expect(manager.getSnapshot("/tmp/project").records.map(({ entry }) => entry)).toContainEqual(
         expect.objectContaining({
-          provider: "claude",
+          provider: "dgpt",
         }),
       );
     } finally {
@@ -543,7 +579,10 @@ describe("ProviderSnapshotManager public surface", () => {
   });
 
   test("getSnapshot returns loading entries for built-in providers before warmup", () => {
-    const manager = new ProviderSnapshotManager({ logger: createTestLogger() });
+    const manager = new ProviderSnapshotManager({
+      logger: createTestLogger(),
+      providerOverrides: { claude: { enabled: true }, codex: { enabled: true } },
+    });
     try {
       const snapshot = manager.getSnapshot("/tmp/project").records.map(({ entry }) => entry);
       const claude = snapshot.find((entry) => entry.provider === "claude");
@@ -560,7 +599,11 @@ describe("ProviderSnapshotManager public surface", () => {
   test("loading entries already report launch-wrap support, before any discovery", () => {
     const manager = new ProviderSnapshotManager({
       logger: createTestLogger(),
-      providerOverrides: { "my-codex": { extends: "codex", label: "My Codex" } },
+      providerOverrides: {
+        claude: { enabled: true },
+        codex: { enabled: true },
+        "my-codex": { extends: "codex", label: "My Codex" },
+      },
     });
     try {
       const snapshot = manager.getSnapshot("/tmp/project").records.map(({ entry }) => entry);
@@ -583,20 +626,16 @@ describe("ProviderSnapshotManager public surface", () => {
     const manager = new ProviderSnapshotManager({
       logger: createTestLogger(),
       providerOverrides: {
-        claude: { enabled: false },
-        codex: { enabled: false },
-        copilot: { enabled: false },
-        opencode: { enabled: false },
-        pi: { enabled: false },
+        dgpt: { enabled: false },
       },
       extraClients: {
-        codex: createExtraClient("codex", { isAvailable, fetchCatalog }),
+        dgpt: createExtraClient("dgpt", { isAvailable, fetchCatalog }),
       },
     });
     try {
       const entries = await manager.listProviders({ cwd: "/tmp/project", wait: true });
-      const codex = entries.find((entry) => entry.provider === "codex");
-      expect(codex).toMatchObject({ provider: "codex", enabled: false, status: "unavailable" });
+      const dgpt = entries.find((entry) => entry.provider === "dgpt");
+      expect(dgpt).toMatchObject({ provider: "dgpt", enabled: false, status: "unavailable" });
       expect(isAvailable).not.toHaveBeenCalled();
       expect(fetchCatalog).not.toHaveBeenCalled();
     } finally {
@@ -1054,10 +1093,11 @@ describe("ProviderSnapshotManager public surface", () => {
     }
   });
 
-  test("listProviders returns an entry per registered provider", async () => {
+  test("listProviders leaves out built-in providers that are off, except D:GPT", async () => {
     const manager = new ProviderSnapshotManager({
       logger: createTestLogger(),
       providerOverrides: {
+        dgpt: { enabled: false },
         claude: { enabled: false },
         codex: { enabled: false },
         copilot: { enabled: false },
@@ -1068,7 +1108,7 @@ describe("ProviderSnapshotManager public surface", () => {
     try {
       const entries = await manager.listProviders({ cwd: "/tmp/project", wait: true });
       const providers = entries.map((entry) => entry.provider).sort();
-      expect(providers).toEqual(["claude", "codex", "copilot", "omp", "opencode", "pi"]);
+      expect(providers).toEqual(["dgpt"]);
       for (const entry of entries) {
         expect(entry.enabled).toBe(false);
         expect(entry.status).toBe("unavailable");
@@ -2164,7 +2204,8 @@ describe("ProviderSnapshotManager applyMutableProviderConfig", () => {
       expect(manager.hasProvider("custom")).toBe(true);
       expect(
         committed[0]!.records.map(({ entry }) => [entry.provider, entry.status, entry.label]),
-      ).toContainEqual(["codex", "unavailable", "Codex"]);
+      ).toContainEqual(["custom", "unavailable", "Custom"]);
+      expect(committed[0]!.records.map(({ entry }) => entry.provider)).not.toContain("codex");
       expect(manager.getProviderLabel("claude")).toBe("Changed");
     } finally {
       manager.destroy();
@@ -2198,9 +2239,9 @@ describe("ProviderSnapshotManager applyMutableProviderConfig", () => {
       expect(manager.getAgentManagerProviderState().providerDefinitions.codex?.enabled).toBe(false);
       const statuses = [];
       for (const { records } of transitions) {
-        statuses.push(records.find(({ entry }) => entry.provider === "codex")!.entry.status);
+        statuses.push(records.find(({ entry }) => entry.provider === "codex")?.entry.status);
       }
-      expect(statuses).toEqual(["ready", "unavailable"]);
+      expect(statuses).toEqual(["ready", undefined]);
       expect(logs.map((line) => JSON.parse(line))).toMatchObject([
         { msg: "Provider snapshot subscriber failed", err: { message: "subscriber failed" } },
         { msg: "Provider snapshot subscriber failed", err: { message: "subscriber failed" } },
@@ -2268,6 +2309,7 @@ describe("ProviderSnapshotManager lifecycle", () => {
     const manager = new ProviderSnapshotManager({
       logger: createTestLogger(),
       providerOverrides: {
+        dgpt: { enabled: false },
         claude: { enabled: false },
         codex: { enabled: false },
         copilot: { enabled: false },
@@ -2279,12 +2321,12 @@ describe("ProviderSnapshotManager lifecycle", () => {
       const listener = vi.fn();
       manager.on("change", listener);
       manager.getSnapshot("/tmp/project");
-      manager.applyMutableProviderConfig({ claude: { enabled: false, label: "Changed" } });
+      manager.applyMutableProviderConfig({ dgpt: { enabled: false, label: "Changed" } });
       const firstCallCount = listener.mock.calls.length;
       expect(firstCallCount).toBe(1);
 
       manager.off("change", listener);
-      manager.applyMutableProviderConfig({ claude: { enabled: false, label: "Changed again" } });
+      manager.applyMutableProviderConfig({ dgpt: { enabled: false, label: "Changed again" } });
       expect(listener.mock.calls.length).toBe(firstCallCount);
     } finally {
       manager.destroy();
@@ -2521,6 +2563,7 @@ describe("ProviderSnapshotManager cwd routing", () => {
     const manager = new ProviderSnapshotManager({
       logger: createTestLogger(),
       providerOverrides: {
+        dgpt: { enabled: false },
         claude: { enabled: false },
         codex: { enabled: false },
         copilot: { enabled: false },
@@ -2532,7 +2575,7 @@ describe("ProviderSnapshotManager cwd routing", () => {
       const listener = vi.fn();
       manager.on("change", listener);
       manager.getSnapshot();
-      manager.applyMutableProviderConfig({ claude: { enabled: false, label: "Changed" } });
+      manager.applyMutableProviderConfig({ dgpt: { enabled: false, label: "Changed" } });
       const cwds = listener.mock.calls.map((call) => call[0].current.cwd);
       expect(cwds).toContain(GLOBAL_PROVIDER_SNAPSHOT_KEY);
     } finally {
@@ -3717,7 +3760,7 @@ test("result identity covers content, metadata and status while unchanged refres
 });
 
 const PUBLICATION_PROVIDERS = Object.fromEntries(
-  ["claude", "codex", "copilot", "opencode", "pi", "omp"].map((provider) => [
+  ["dgpt", "claude", "codex", "copilot", "opencode", "pi", "omp"].map((provider) => [
     provider,
     { enabled: provider === "codex" },
   ]),
@@ -4521,7 +4564,7 @@ test("listProviderEnvironments isolates per-provider resolveUsageLaunch failures
   const manager = new ProviderSnapshotManager({
     logger,
     providerOverrides: {
-      claude: { env: { CLAUDE_CONFIG_DIR: "/tmp/claude-healthy" } },
+      claude: { enabled: true, env: { CLAUDE_CONFIG_DIR: "/tmp/claude-healthy" } },
       codex: { env: { CODEX_HOME: "/tmp/codex-broken" } },
     },
     extraClients: {
@@ -4555,6 +4598,32 @@ test("listProviderEnvironments isolates per-provider resolveUsageLaunch failures
     );
   } finally {
     warn.mockRestore();
+    await manager.shutdown();
+    manager.destroy();
+  }
+});
+
+test("resolveProviderEnv honors configured provider env even when the provider is disabled", async () => {
+  const manager = new ProviderSnapshotManager({
+    logger: createTestLogger(),
+    providerOverrides: {
+      dgpt: {
+        enabled: false,
+        env: {
+          DGPT_API_BASE_URL: "https://private.example/v1",
+          DGPT_CODING_AGENT_DIR: "/srv/private-dgpt",
+        },
+      },
+    },
+  });
+  try {
+    expect(await manager.resolveTargetUsageScope({ provider: "dgpt" })).toBeNull();
+    const env = manager.resolveProviderEnv("dgpt");
+    expect(env).not.toBeNull();
+    expect(env?.DGPT_API_BASE_URL).toBe("https://private.example/v1");
+    expect(env?.DGPT_CODING_AGENT_DIR).toBe("/srv/private-dgpt");
+    expect(manager.resolveProviderEnv("nonexistent-provider")).toBeNull();
+  } finally {
     await manager.shutdown();
     manager.destroy();
   }

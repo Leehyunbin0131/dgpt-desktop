@@ -657,6 +657,7 @@ test("launch-wrap support comes from the provider contract and follows extends",
     Object.keys(registry).map((id) => [id, registry[id].createClient(logger).supportsLaunchWrap]),
   );
   expect(support).toEqual({
+    dgpt: true,
     claude: true,
     codex: true,
     copilot: true,
@@ -921,12 +922,24 @@ test("custom provider without label throws", () => {
   ).toThrowError("Custom provider 'zai' requires a label");
 });
 
+test("D:GPT is the only built-in agent on by default", () => {
+  const registry = buildProviderRegistry(logger);
+
+  expect(
+    Object.values(registry)
+      .filter((definition) => definition.enabled)
+      .map((definition) => definition.id),
+  ).toEqual(["dgpt"]);
+  expect(registry.dgpt.createClient(logger).provider).toBe("dgpt");
+});
+
 test("enabled: false keeps provider metadata in registry", () => {
   const registry = buildProviderRegistry(logger, {
     providerOverrides: {
       claude: {
         enabled: false,
       },
+      codex: { enabled: true },
     },
   });
 

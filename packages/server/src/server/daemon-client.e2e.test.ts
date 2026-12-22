@@ -182,6 +182,13 @@ test("DaemonClient uploads file bytes to daemon temp storage", async () => {
   }
 });
 
+/** Titles are written in the background by an agent, whose prompts these tests must not count. */
+async function sendTitlePromptsElsewhere(client: DaemonClient): Promise<void> {
+  await client.patchDaemonConfig({
+    metadataGeneration: { providers: [{ provider: "opencode", model: "test-model" }] },
+  });
+}
+
 test("DaemonClient uploads a >24 MiB multi-photo batch sequentially with supportsDrain=false, delivers native image blocks, projects timeline images, and rejects outside paths", async () => {
   const clients = createTestAgentClients();
   const claude = clients.claude as AgentClient;
@@ -233,6 +240,7 @@ test("DaemonClient uploads a >24 MiB multi-photo batch sequentially with support
 
   try {
     await client.connect();
+    await sendTitlePromptsElsewhere(client);
     const agent = await client.createAgent({
       provider: "claude",
       cwd: tmpCwd(),
@@ -457,6 +465,7 @@ export default function contribute(server: { registerProvider(p: ProviderRegistr
 
   try {
     await client.connect();
+    await sendTitlePromptsElsewhere(client);
     expect(client.getLastServerInfoMessage()?.features?.uploadedImageAttachments).toBe(true);
 
     const pngBytes = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x42]);

@@ -54,6 +54,7 @@ import {
   shutdownAgentClients,
   type ProviderDefinition,
 } from "./provider-registry.js";
+import { isHiddenBuiltinProvider } from "@getpaseo/protocol/dgpt-product";
 import { BUILTIN_PROVIDER_IDS } from "@getpaseo/protocol/provider-manifest";
 import { applyMutableProviderConfigToOverrides } from "../daemon-config-store.js";
 import {
@@ -280,6 +281,8 @@ interface ProviderCatalog {
 interface RegistryGeneration {
   definitions: Record<AgentProvider, ProviderDefinition>;
   order: readonly AgentProvider[];
+  /** `order` without Paseo's own providers while they are off, which clients never see. */
+  published: readonly AgentProvider[];
   providerStates: ReadonlyMap<
     AgentProvider,
     { initial: ProviderSnapshotRecord; discoveryLimit: LimitFunction }
@@ -675,6 +678,15 @@ export class ProviderSnapshotManager {
     return client;
   }
 
+  resolveProviderEnv(provider: string): NodeJS.ProcessEnv | null {
+    const definition = this.generation.definitions[provider];
+    if (!definition) return null;
+    return createProviderEnv({
+      baseEnv: process.env,
+      runtimeSettings: definition.configuration?.runtimeSettings,
+    });
+  }
+
   async resolveUsageLaunch(provider: string) {
     const definition = this.generation.definitions[provider];
     if (!definition?.enabled) return undefined;
@@ -795,10 +807,13 @@ export class ProviderSnapshotManager {
       { ...input, providers: [input.provider] },
       { retryError: true },
     );
-    if (!entry) {
+    if (entry) return entry;
+    // Registered but hidden, so callers still learn that it is disabled.
+    const hidden = this.generation.providerStates.get(input.provider)?.initial.entry;
+    if (!hidden) {
       throw new Error(`Provider ${input.provider} is not configured`);
     }
-    return entry;
+    return hidden;
   }
 
   private async readProviders(
@@ -1149,8 +1164,12 @@ export class ProviderSnapshotManager {
     >) {
       const definition = registry[provider];
       if (!definition) continue;
+      // An injected client is there to be used, even for a provider that is off by default.
+      const enabled = providerOverrides?.[provider]?.enabled !== false;
       registry[provider] = {
         ...definition,
+        enabled,
+        configuration: definition.configuration && { ...definition.configuration, enabled },
         catalogRefresh: client.catalogRefresh ?? definition.catalogRefresh,
         createClient: () => client,
         resolveCreateConfig:
@@ -1300,7 +1319,16 @@ export class ProviderSnapshotManager {
         }),
       });
     }
-    return { definitions, order, providerStates, shownModels: collectShownModels(overrides) };
+    const published = order.filter(
+      (provider) => definitions[provider]!.enabled || !isHiddenBuiltinProvider(provider),
+    );
+    return {
+      definitions,
+      order,
+      published,
+      providerStates,
+      shownModels: collectShownModels(overrides),
+    };
   }
 
   /** The record a snapshot publishes: the provider's result with the current shown models. */
@@ -1716,7 +1744,7 @@ export class ProviderSnapshotManager {
     const transitions: ProviderSnapshotTransition[] = [];
     for (const cwd of cwds) {
       const target = this.targets.get(cwd)!;
-      const records = this.generation.order.map((provider) => {
+      const records = this.generation.published.map((provider) => {
         const binding = target.bindings.get(provider);
         const result = binding?.key
           ? this.catalogs.get(binding.key)?.get(provider)?.result
@@ -1753,7 +1781,7 @@ export class ProviderSnapshotManager {
         readers: 0,
         snapshot: {
           cwd,
-          records: this.generation.order.map((provider) =>
+          records: this.generation.published.map((provider) =>
             this.publishedRecord(this.generation.providerStates.get(provider)!.initial),
           ),
         },

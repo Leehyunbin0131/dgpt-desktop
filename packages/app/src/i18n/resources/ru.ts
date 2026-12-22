@@ -1,4 +1,5 @@
 import { en, type TranslationResources } from "./en";
+import { dgpt } from "./dgpt";
 import { mcpServer } from "./mcp-server";
 import { pluginSettings } from "./plugin-settings";
 
@@ -2040,9 +2041,10 @@ export const ru: TranslationResources = {
           description: "Начнём с выбора оформления",
         },
         providers: {
-          label: "Провайдеры",
-          title: "Ваши провайдеры",
-          description: "D:GPT Studio использует CLI агентов, уже установленные на этом компьютере",
+          label: "API-ключ",
+          title: "Подключите D:GPT",
+          description:
+            "Введите API-ключ D:GPT, чтобы использовать его модели. Его можно добавить и позже в настройках.",
         },
         projects: {
           label: "Проекты",
@@ -4121,5 +4123,6 @@ export const ru: TranslationResources = {
     noProviders: "Нет доступных провайдеров туннелей.",
     retry: "Повторить",
   },
+  dgpt: dgpt.ru,
   mcpServer: mcpServer.ru,
 };

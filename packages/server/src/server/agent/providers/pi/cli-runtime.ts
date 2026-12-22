@@ -37,6 +37,8 @@ export interface PiCliRuntimeOptions {
   command?: [string, ...string[]];
   commandsRpcName?: string;
   requestTimeoutMs?: number;
+  /** Names the process in errors. Defaults to "Pi RPC". */
+  diagnosticName?: string;
   spawnProcess?: (launch: PiRuntimeLaunch) => ChildProcessWithoutNullStreams;
 }
 
@@ -73,7 +75,7 @@ export class PiCliRuntime implements PiRuntime {
     const processOptions = {
       launch: processLaunch,
       logger: this.options.logger,
-      diagnosticName: "Pi RPC",
+      diagnosticName: this.options.diagnosticName ?? "Pi RPC",
       defaultRequestTimeoutMs: this.options.requestTimeoutMs,
       ...(spawn ? { spawn: () => spawn(launch) } : {}),
     };

@@ -1691,6 +1691,45 @@ test("keeps the transport connected when a session RPC ping times out", async ()
   expect(client.getConnectionState().status).toBe("connected");
 });
 
+test("reads, sets and clears the D:GPT API key", async () => {
+  const mock = createMockTransport();
+  const client = new DaemonClient({
+    url: "ws://test",
+    clientId: "clsk_dgpt_auth",
+    reconnect: { enabled: false },
+    transportFactory: () => mock.transport,
+  });
+  clients.push(client);
+  const connectPromise = client.connect();
+  mock.triggerOpen({ features: { dgptAuth: true } });
+  await connectPromise;
+
+  const answer = async (
+    pending: Promise<unknown>,
+    request: Record<string, unknown>,
+    payload: Record<string, unknown>,
+  ) => {
+    const { requestId, ...sent } = parseSentFrame(mock.sent.at(-1)) as Record<string, unknown>;
+    expect(sent).toEqual(request);
+    const type = String(request.type).replace(/request$/, "response");
+    mock.triggerMessage(wrapSessionMessage({ type, payload: { requestId, ...payload } }));
+    await expect(pending).resolves.toEqual({ requestId, ...payload });
+  };
+  const status = { configured: false, source: "none", keyHint: null, error: null };
+
+  await answer(client.getDgptAuthStatus(), { type: "dgpt.auth.get_status.request" }, status);
+  await answer(
+    client.setDgptApiKey("sk-test"),
+    { type: "dgpt.auth.set_api_key.request", apiKey: "sk-test" },
+    { ...status, success: false, error: "Rejected" },
+  );
+  await answer(
+    client.clearDgptApiKey(),
+    { type: "dgpt.auth.clear_api_key.request" },
+    { ...status, success: true },
+  );
+});
+
 test("waits for the daemon to acknowledge push token revocation", async () => {
   const mock = createMockTransport();
   const client = new DaemonClient({

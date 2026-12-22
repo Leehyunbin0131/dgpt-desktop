@@ -2294,6 +2294,24 @@ export const UsageListReportsRequestMessageSchema = z.object({
   forceRefresh: z.boolean().optional(),
 });
 
+export const DgptAuthGetStatusRequestMessageSchema = z.object({
+  type: z.literal("dgpt.auth.get_status.request"),
+  requestId: z.string(),
+});
+
+export const DgptAuthSetApiKeyRequestMessageSchema = z.object({
+  type: z.literal("dgpt.auth.set_api_key.request"),
+  requestId: z.string(),
+  apiKey: z.string(),
+  /** Checks the key against the gateway before saving it. Defaults to true. */
+  validate: z.boolean().optional(),
+});
+
+export const DgptAuthClearApiKeyRequestMessageSchema = z.object({
+  type: z.literal("dgpt.auth.clear_api_key.request"),
+  requestId: z.string(),
+});
+
 export const ResumeAgentRequestMessageSchema = z.object({
   type: z.literal("resume_agent_request"),
   handle: AgentPersistenceHandleSchema,
@@ -4204,6 +4222,9 @@ export const SessionInboundMessageSchema = z.discriminatedUnion("type", [
   ProviderInstallationUpdateSubscribeRequestMessageSchema,
   ProviderUsageListRequestMessageSchema,
   UsageListReportsRequestMessageSchema,
+  DgptAuthGetStatusRequestMessageSchema,
+  DgptAuthSetApiKeyRequestMessageSchema,
+  DgptAuthClearApiKeyRequestMessageSchema,
   ResumeAgentRequestMessageSchema,
   ImportAgentRequestMessageSchema,
   RefreshAgentRequestMessageSchema,
@@ -4523,6 +4544,8 @@ export const ServerInfoStatusPayloadSchema = z
     // COMPAT(providersSnapshot): added in v0.1.48, remove gating when all clients use snapshot
     features: z
       .object({
+        // COMPAT(dgptAuth): added in v0.22.3, remove gate after 2027-06-22 once daemons support D:GPT auth RPCs.
+        dgptAuth: z.boolean().optional(),
         // COMPAT(agentRequestReceipts): added in v0.8.0; remove gate after 2027-03-05.
         agentRequestReceipts: z.boolean().optional(),
         // COMPAT(workspaceRequestReceipts): added in v0.8.0; remove gate after 2027-03-07.
@@ -8033,6 +8056,48 @@ export const UsageListReportsResponseMessageSchema = z.object({
   payload: z.object({ requestId: z.string(), error: z.string().nullable() }),
 });
 
+/** Where the key in use comes from: the CLI's own `auth.json`, or `DGPT_API_KEY` on the host. */
+const DgptAuthSourceSchema = z.enum(["stored", "env", "none"]);
+
+export const DgptAuthGetStatusResponseMessageSchema = z.object({
+  type: z.literal("dgpt.auth.get_status.response"),
+  payload: z.object({
+    requestId: z.string(),
+    configured: z.boolean(),
+    source: DgptAuthSourceSchema,
+    /** A masked form of the key. The key itself never leaves the host. */
+    keyHint: z.string().nullable().optional(),
+    gatewayUrl: z.string().optional(),
+    error: z.string().nullable(),
+  }),
+});
+
+export const DgptAuthSetApiKeyResponseMessageSchema = z.object({
+  type: z.literal("dgpt.auth.set_api_key.response"),
+  payload: z.object({
+    requestId: z.string(),
+    success: z.boolean(),
+    configured: z.boolean(),
+    source: DgptAuthSourceSchema,
+    keyHint: z.string().nullable().optional(),
+    /** Models the key may use. Absent when the key was saved without checking it. */
+    modelCount: z.number().int().nonnegative().optional(),
+    error: z.string().nullable(),
+  }),
+});
+
+export const DgptAuthClearApiKeyResponseMessageSchema = z.object({
+  type: z.literal("dgpt.auth.clear_api_key.response"),
+  payload: z.object({
+    requestId: z.string(),
+    success: z.boolean(),
+    configured: z.boolean(),
+    source: DgptAuthSourceSchema,
+    keyHint: z.string().nullable().optional(),
+    error: z.string().nullable(),
+  }),
+});
+
 const AgentSlashCommandSchema = z.object({
   name: z.string(),
   description: z.string(),
@@ -8872,6 +8937,9 @@ export const SessionOutboundMessageSchema = z.discriminatedUnion("type", [
   ProviderUsageListResponseMessageSchema,
   UsageListReportsUpdateMessageSchema,
   UsageListReportsResponseMessageSchema,
+  DgptAuthGetStatusResponseMessageSchema,
+  DgptAuthSetApiKeyResponseMessageSchema,
+  DgptAuthClearApiKeyResponseMessageSchema,
   ListCommandsResponseSchema,
   ListTerminalsResponseSchema,
   TerminalsChangedSchema,
@@ -9100,6 +9168,15 @@ export type UsageProblem = z.infer<typeof UsageProblemSchema>;
 export type UsageReport = z.infer<typeof UsageReportSchema>;
 export type UsageReportEntry = z.infer<typeof UsageReportEntrySchema>;
 export type UsageListReportsResponseMessage = z.infer<typeof UsageListReportsResponseMessageSchema>;
+export type DgptAuthGetStatusResponseMessage = z.infer<
+  typeof DgptAuthGetStatusResponseMessageSchema
+>;
+export type DgptAuthSetApiKeyResponseMessage = z.infer<
+  typeof DgptAuthSetApiKeyResponseMessageSchema
+>;
+export type DgptAuthClearApiKeyResponseMessage = z.infer<
+  typeof DgptAuthClearApiKeyResponseMessageSchema
+>;
 export type ProviderUsageStatus = z.infer<typeof ProviderUsageStatusSchema>;
 export type ProviderUsage = z.infer<typeof ProviderUsageSchema>;
 export type ProviderUsageWindow = z.infer<typeof ProviderUsageWindowSchema>;

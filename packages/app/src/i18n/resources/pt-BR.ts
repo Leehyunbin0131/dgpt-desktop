@@ -1,4 +1,5 @@
 import { en, type TranslationResources } from "./en";
+import { dgpt } from "./dgpt";
 import { mcpServer } from "./mcp-server";
 import { pluginSettings } from "./plugin-settings";
 
@@ -2029,9 +2030,10 @@ export const ptBR: TranslationResources = {
           description: "Vamos começar escolhendo uma aparência",
         },
         providers: {
-          label: "Provedores",
-          title: "Seus provedores",
-          description: "O D:GPT Studio usa as CLIs de agentes já instaladas neste computador",
+          label: "Chave de API",
+          title: "Conecte o D:GPT",
+          description:
+            "Insira sua chave de API do D:GPT para usar os modelos. Você também pode adicioná-la depois nas Configurações.",
         },
         projects: {
           label: "Projetos",
@@ -4047,5 +4049,6 @@ export const ptBR: TranslationResources = {
     noProviders: "Nenhum provedor de túnel disponível.",
     retry: "Tentar novamente",
   },
+  dgpt: dgpt["pt-BR"],
   mcpServer: mcpServer["pt-BR"],
 };

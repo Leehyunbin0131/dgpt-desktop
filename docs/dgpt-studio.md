@@ -41,6 +41,8 @@ Paseo가 운영하는 서버나 문서에 기대는 기능입니다. 지우지 �
 | 휴대폰 앱 안내           | `brand.ts`의 `HAS_MOBILE_APP`                                     |
 | 도움말 문서 링크         | `brand.ts`의 `docsUrl`                                            |
 | Hub 명령                 | `packages/cli/src/cli.ts`에서 숨김 해제                           |
+| 다른 내장 프로바이더     | `config.json`의 `agents.providers.<id>.enabled: true`             |
+| 서드파티 프로바이더 추가 | `packages/app/src/dgpt/config.ts`의 `ALLOW_THIRD_PARTY_PROVIDERS` |
 
 `packages/website`, `nix/`, `docker/`, `assets/brand/`, 번역된 README는 Paseo의 것을 그대로 두었습니다. 제품에는 들어가지 않습니다.
 
@@ -91,35 +93,9 @@ Paseo는 Apache License 2.0입니다. 배포할 때 다음을 지킵니다.
 
 아직 확인하지 않은 것: Windows, macOS, 창 닫기로 정상 종료, 턴별 변경 검토.
 
-연결에 쓴 `config.json`입니다. `sessionDir`은 CLI 세션을 가져올 때만 쓰입니다.
+`dgpt` 프로바이더는 기본값으로 등록되어 있어 별도 `config.json` 없이 동작합니다. 기본 터미널 프로필도 `dgpt` 하나만 노출합니다. 다른 내장 프로바이더(`claude`, `codex`, `copilot`, `opencode`, `pi`, `omp`)는 기본 비활성 상태이며 스냅샷에서 숨깁니다. `opencode`가 꺼져 있으면 `OpenCodeBridge`를 시작하지 않고 사용자 OpenCode 설정 폴더에도 쓰지 않습니다.
 
-```json
-{
-  "version": 1,
-  "agents": {
-    "providers": {
-      "dgpt": {
-        "extends": "pi",
-        "label": "D:GPT",
-        "command": ["dgpt"],
-        "options": { "sessionDir": "~/.dgpt/agent/sessions" }
-      },
-      "claude": { "enabled": false },
-      "codex": { "enabled": false },
-      "copilot": { "enabled": false },
-      "opencode": { "enabled": false },
-      "pi": { "enabled": false },
-      "antigravity": { "enabled": false },
-      "mistral-vibe": { "enabled": false },
-      "muse": { "enabled": false }
-    }
-  }
-}
-```
-
-이 설정만으로는 모델 선택 창에서만 사라집니다. 첫 실행 안내의 제공자 목록과 터미널 프로필에는 계속 나옵니다.
-
-`dgpt`의 설정 폴더와 세션 폴더는 환경 변수 `DGPT_CODING_AGENT_DIR`, `DGPT_CODING_AGENT_SESSION_DIR`로 바꿉니다. `PI_`로 시작하는 이름은 듣지 않습니다.
+API 키(`sk-dgpt-...`)는 첫 실행 안내의 D:GPT 연결 단계나 설정 → D:GPT 화면에서 입력합니다. 데몬이 게이트웨이(`GET /v1/models`)로 키를 검증한 뒤 `~/.dgpt/agent/auth.json`에 `0600` 권한으로 저장하고 모델 목록을 다시 불러옵니다. `dgpt`의 설정 폴더, 세션 폴더, 게이트웨이 주소는 환경 변수 `DGPT_CODING_AGENT_DIR`, `DGPT_CODING_AGENT_SESSION_DIR`, `DGPT_API_BASE_URL`로 바꿉니다. `PI_`로 시작하는 이름은 듣지 않습니다.
 
 ## 빌드
 
@@ -130,13 +106,20 @@ npm ci
 npm run build:desktop -- --publish never --linux dir --x64
 ```
 
+데스크톱 패키징(`after-pack.js`)은 대상 플랫폼·아키텍처용 `Leehyunbin0131/dgpt-cli`(`v2.0.0`) 릴리즈 아카이브의 `SHA256SUMS`와 파일 매니페스트를 검증해 `<resources>/dgpt/`에 동봉하고, 내장 터미널용 심(`<resources>/bin/dgpt` 또는 `dgpt.cmd`)과 라이선스(`LICENSE-dgpt`, `LICENSE-dgpt-pi-MIT`)를 함께 넣습니다. 데몬은 동봉된 실행 파일을 우선 찾고, 개발 환경에서는 `DGPT_COMMAND`·`DGPT_BIN` 또는 `PATH`의 `dgpt`를 씁니다.
+
+- 미리 스테이징: `npm run stage:dgpt --workspace=@getpaseo/desktop -- --platform <os> --arch <arch>`
+- 동봉 건너뛰기(개발 전용): `DGPT_SKIP_BUNDLE=1`
+- 자동 다운로드 끄기(오프라인 패키징): `DGPT_AUTO_STAGE=0`
+- 미검증 로컬 `dgpt` 빌드 허용: `DGPT_ALLOW_UNVERIFIED_STAGE=1`
+
 결과는 `packages/desktop/release/linux-unpacked`에 생깁니다. NixOS에서는 두 명령과 앱 실행 모두 FHS 환경 안에서 해야 합니다.
 
 ## 할 일
 
 1. ~~**브랜딩**~~: 끝났습니다(2026-12-22). Windows와 macOS에서는 아직 확인하지 않았습니다.
-2. **D:GPT 기본 연결**: `dgpt` 프로바이더를 기본값으로 넣고 나머지를 숨깁니다. 관련 파일은 `packages/protocol/src/provider-manifest.ts`, `packages/protocol/src/terminal-profiles.ts`, `packages/server/src/server/agent/provider-registry.ts`입니다. OpenCode를 끄면 사용자 OpenCode 설정 폴더에 `paseo-managed-bridge`가 설치되지 않는지도 확인합니다. 그 폴더는 Paseo와 함께 쓰는 자리입니다.
-3. **API 키 입력**: 첫 실행 안내의 제공자 단계(`packages/app/src/onboarding/internal/steps/providers-step.tsx`)를 `sk-dgpt-...` 키 입력으로 바꿉니다.
-4. **`dgpt` 동봉**: 플랫폼별 실행 파일을 설치 파일에 넣습니다(압축 46~59MB).
+2. ~~**D:GPT 기본 연결**~~: 끝났습니다(2026-12-23). `dgpt` 기본 프로바이더·터미널 프로필·아이콘 등록, 나머지 내장 프로바이더·비D:GPT 내장 플러그인 숨김, `opencode` 비활성 시 브리지 미기동까지 반영했습니다.
+3. ~~**API 키 입력**~~: 끝났습니다(2026-12-23). 첫 실행 안내와 설정 화면에서 게이트웨이 검증 후 `~/.dgpt/agent/auth.json` 저장·삭제 및 모델 목록 자동 갱신이 동작합니다.
+4. ~~**`dgpt` 동봉**~~: 끝났습니다(2026-12-23). `dgpt-cli` v2.0.0 검증·동봉·터미널 심·macOS 서명 권한·라이선스(`NOTICE`, `LICENSE-dgpt`, `LICENSE-dgpt-pi-MIT`)를 반영했습니다. macOS 실제 공증/서명 실행과 Windows 실기 실행은 아직 확인하지 않았습니다.
 5. **CI**: 저장소의 GitHub Actions는 꺼 두었습니다. Paseo의 워크플로에는 `main` 푸시만으로 웹사이트 배포나 Docker 빌드가 시작되는 것이 있습니다. 필요한 것만 고친 뒤 켭니다. 워크플로와 배포 스크립트(`scripts/nightly-*.mjs`, `scripts/gpui.mjs`)에는 Paseo 이름과 저장소가 그대로 있습니다. `.github/ci-paths.yml`과 `scripts/ci-workflow.test.mjs`의 `skills/paseo-plugin` 경로도 `skills/dgpt-studio-plugin`으로 바꿉니다.
-6. **배포 준비**: 저장소를 공개하고 버전 번호를 정합니다. 지금은 Paseo와 같은 0.22.3이고, 플러그인이 요구하는 `requirements.paseo`를 이 번호와 비교합니다. Nightly 채널은 CI가 만들어야 쓸 수 있습니다.
+6. **배포 준비**: 저장소는 공개 상태입니다. 버전 번호를 정하고(지금은 Paseo와 같은 0.22.3, 플러그인이 요구하는 `requirements.paseo`를 이 번호와 비교) Nightly 채널을 CI로 구성합니다.

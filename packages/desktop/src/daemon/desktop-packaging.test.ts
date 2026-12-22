@@ -13,7 +13,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const requireFromTest = createRequire(import.meta.url);
@@ -602,6 +602,8 @@ it("prunes bundled Claude Agent SDK binaries whether hoisted or nested under @ge
     arch: number;
   }) => Promise<void>;
 
+  // Bundling dgpt would download a release. scripts/bundle-dgpt.test.mjs covers it.
+  vi.stubEnv("DGPT_SKIP_BUNDLE", "1");
   const root = mkdtempSync(join(tmpdir(), "paseo-after-pack-claude-sdk-"));
   try {
     const appOutDir = join(root, "dist");
@@ -656,6 +658,7 @@ it("prunes bundled Claude Agent SDK binaries whether hoisted or nested under @ge
       expect(existsSync(keptRipgrep)).toBe(true);
     }
   } finally {
+    vi.unstubAllEnvs();
     rmSync(root, { recursive: true, force: true });
   }
 });

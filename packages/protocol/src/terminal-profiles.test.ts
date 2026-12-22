@@ -99,16 +99,10 @@ describe("resolveTerminalProfiles", () => {
     expect(result[1]).toBe(otherAgent);
   });
 
-  it("default profiles include claude, codex, opencode", () => {
-    const ids = DEFAULT_TERMINAL_PROFILES.map((p) => p.id);
-    expect(ids).toContain("claude");
-    expect(ids).toContain("codex");
-    expect(ids).toContain("opencode");
-  });
-
-  it("claude profile has the correct icon", () => {
-    const claude = DEFAULT_TERMINAL_PROFILES.find((p) => p.id === "claude");
-    expect(claude?.icon).toBe("claude");
+  it("ships D:GPT as the only default profile", () => {
+    expect(DEFAULT_TERMINAL_PROFILES).toEqual([
+      { id: "dgpt", name: "D:GPT", command: "dgpt", args: [PROMPT_SENTINEL], icon: "dgpt" },
+    ]);
   });
 
   it("every default profile takes a prompt, and drops the arg entirely without one", () => {
@@ -118,16 +112,6 @@ describe("resolveTerminalProfiles", () => {
       // an empty argument, and a bare `--prompt=` is not the same as omitting it.
       expect(substitutePrompt(profile, "")).toEqual({ command: profile.command, args: [] });
     }
-  });
-
-  it("ships the prompt form each CLI actually accepts", () => {
-    const byId = new Map(DEFAULT_TERMINAL_PROFILES.map((profile) => [profile.id, profile]));
-    // claude, codex, and pi take the prompt as a trailing positional.
-    for (const id of ["claude", "codex", "pi"]) {
-      expect(byId.get(id)?.args).toEqual(["{{{prompt}}}"]);
-    }
-    // opencode's positional is the project directory, so the prompt is a flag.
-    expect(byId.get("opencode")?.args).toEqual(["--prompt={{{prompt}}}"]);
   });
 
   it("adopts the right prompt form per command, not a blanket trailing positional", () => {
@@ -145,6 +129,7 @@ describe("resolveTerminalProfiles", () => {
   it.each([
     ["codex", ["--profile", "work", "login"]],
     ["opencode", ["--model", "anthropic/claude", "run"]],
+    ["dgpt", ["--use-theme", "dark", "update"]],
   ])("does not adopt %s when a subcommand follows global options", (command, args) => {
     const persisted = { id: "profile_generated", name: command, command, args };
     const [resolved] = resolveTerminalProfiles([persisted]);
@@ -156,6 +141,8 @@ describe("resolveTerminalProfiles", () => {
     ["codex", ["--profile", "work"]],
     ["opencode", ["--model", "anthropic/claude"]],
     ["pi", ["--thinking", "high"]],
+    ["dgpt", ["--agent-dir", "/tmp/dgpt"]],
+    ["claude", ["--continue"]],
   ])("adopts %s when global options are the only existing args", (command, args) => {
     const [resolved] = resolveTerminalProfiles([
       { id: "profile_generated", name: command, command, args },
@@ -163,20 +150,11 @@ describe("resolveTerminalProfiles", () => {
 
     expect(resolved?.args).toEqual([...args, expect.stringContaining("{{{prompt}}}")]);
   });
-
-  it("codex profile has the correct icon", () => {
-    const codex = DEFAULT_TERMINAL_PROFILES.find((p) => p.id === "codex");
-    expect(codex?.icon).toBe("codex");
-  });
-
-  it("opencode profile has the correct icon", () => {
-    const opencode = DEFAULT_TERMINAL_PROFILES.find((p) => p.id === "opencode");
-    expect(opencode?.icon).toBe("opencode");
-  });
 });
 
 describe("guessTerminalProfileIcon", () => {
   it.each([
+    ["dgpt", "dgpt"],
     ["claude", "claude"],
     ["codex", "codex"],
     ["opencode", "opencode"],

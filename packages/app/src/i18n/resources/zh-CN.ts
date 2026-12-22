@@ -1,4 +1,5 @@
 import { type TranslationResources } from "./en";
+import { dgpt } from "./dgpt";
 import { mcpServer } from "./mcp-server";
 import { pluginSettings } from "./plugin-settings";
 
@@ -1990,9 +1991,9 @@ export const zhCN: TranslationResources = {
           description: "先选择一个外观",
         },
         providers: {
-          label: "提供方",
-          title: "你的提供方",
-          description: "D:GPT Studio 使用这台电脑上已安装的智能体 CLI",
+          label: "API 密钥",
+          title: "连接 D:GPT",
+          description: "输入 D:GPT API 密钥即可使用其模型。你也可以稍后在设置中添加。",
         },
         projects: {
           label: "项目",
@@ -4002,5 +4003,6 @@ export const zhCN: TranslationResources = {
     noProviders: "没有可用的隧道提供程序。",
     retry: "重试",
   },
+  dgpt: dgpt["zh-CN"],
   mcpServer: mcpServer["zh-CN"],
 };

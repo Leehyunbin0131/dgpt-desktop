@@ -140,6 +140,9 @@ import type {
   ListAvailableProvidersResponse,
   GetProvidersSnapshotResponseMessage,
   RefreshProvidersSnapshotResponseMessage,
+  DgptAuthClearApiKeyResponseMessage,
+  DgptAuthGetStatusResponseMessage,
+  DgptAuthSetApiKeyResponseMessage,
   ProviderDiagnosticResponseMessage,
   ProviderUsageListResponseMessage,
   ProviderInstallationInspectResponseMessage,
@@ -910,6 +913,9 @@ type ListProviderModesPayload = ListProviderModesResponseMessage["payload"];
 type ListAvailableProvidersPayload = ListAvailableProvidersResponse["payload"];
 type GetProvidersSnapshotPayload = GetProvidersSnapshotResponseMessage["payload"];
 type RefreshProvidersSnapshotPayload = RefreshProvidersSnapshotResponseMessage["payload"];
+export type DgptAuthStatusPayload = DgptAuthGetStatusResponseMessage["payload"];
+export type DgptAuthSetApiKeyPayload = DgptAuthSetApiKeyResponseMessage["payload"];
+export type DgptAuthClearApiKeyPayload = DgptAuthClearApiKeyResponseMessage["payload"];
 type ProviderDiagnosticPayload = ProviderDiagnosticResponseMessage["payload"];
 type ProviderUsageListPayload = ProviderUsageListResponseMessage["payload"];
 type ProviderInstallationInspectPayload = ProviderInstallationInspectResponseMessage["payload"];
@@ -1480,6 +1486,8 @@ const FOREGROUND_STALE_CONNECT_MS = 3_000;
 const DEFAULT_SESSION_RPC_TIMEOUT_MS = 60_000;
 // Allow the daemon's 120-second run-start wait to finish and return its result.
 const SEND_AGENT_MESSAGE_TIMEOUT_MS = 150_000;
+// The key check takes up to 15s, and the host answers once the model list is refreshed.
+const DGPT_AUTH_CHANGE_TIMEOUT_MS = 150_000;
 // The daemon allows 90s per provider; retain its result through the delivery margin.
 const RECENT_PROVIDER_SESSIONS_TIMEOUT_MS = 100_000;
 const PUSH_TOKEN_REVOCATION_TIMEOUT_MS = 2_000;
@@ -7501,6 +7509,35 @@ export class DaemonClientCore {
       },
       responseType: "provider_diagnostic_response",
       timeout: 180000,
+    });
+  }
+
+  /** Whether the host has a D:GPT API key, without the key itself. Requires `features.dgptAuth`. */
+  async getDgptAuthStatus(): Promise<DgptAuthStatusPayload> {
+    return this.sendNamespacedCorrelatedSessionRequest<"dgpt.auth.get_status.response">({
+      message: { type: "dgpt.auth.get_status.request" },
+    });
+  }
+
+  /**
+   * Checks the key against the D:GPT gateway, then saves it on the host. A rejected key resolves
+   * with `success: false` and leaves the saved one alone. Requires `features.dgptAuth`.
+   */
+  async setDgptApiKey(apiKey: string): Promise<DgptAuthSetApiKeyPayload> {
+    return this.sendNamespacedCorrelatedSessionRequest<"dgpt.auth.set_api_key.response">({
+      message: {
+        type: "dgpt.auth.set_api_key.request",
+        apiKey,
+      },
+      timeout: DGPT_AUTH_CHANGE_TIMEOUT_MS,
+    });
+  }
+
+  /** Removes the saved key. `DGPT_API_KEY` on the host still applies. Requires `features.dgptAuth`. */
+  async clearDgptApiKey(): Promise<DgptAuthClearApiKeyPayload> {
+    return this.sendNamespacedCorrelatedSessionRequest<"dgpt.auth.clear_api_key.response">({
+      message: { type: "dgpt.auth.clear_api_key.request" },
+      timeout: DGPT_AUTH_CHANGE_TIMEOUT_MS,
     });
   }
 

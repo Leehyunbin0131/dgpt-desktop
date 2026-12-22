@@ -12,5 +12,12 @@ branch was changed by D:GPT Studio. To list those files:
 
     git diff --stat vendor/paseo main
 
+The desktop app bundles D:GPT CLI (dgpt),
+https://github.com/Leehyunbin0131/dgpt-cli, as a separate program in its
+"dgpt" resource directory. D:GPT CLI is licensed under the Blue Oak Model
+License 1.0.0 (https://blueoakcouncil.org/license/1.0.0); the license text ships
+with the app as LICENSE-dgpt. D:GPT CLI contains Pi, which is licensed under the
+MIT License; its license text ships with the app as LICENSE-dgpt-pi-MIT.
+
 D:GPT Studio is not affiliated with or endorsed by Paseo, its author, or Daegu
 University. The name "Paseo" is used only to state the origin of the source.

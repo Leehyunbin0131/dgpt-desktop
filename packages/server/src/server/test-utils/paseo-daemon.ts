@@ -199,6 +199,7 @@ async function prepareTestDaemonConfig(
   const workDir = options.workDir ?? (await createTrackedTempDir("paseo-work-", createdDirs));
   const listenHost = options.listen ?? "127.0.0.1";
   const listenPort = options.listenPort ?? 0;
+  const agentClients = options.agentClients ?? createTestAgentClients();
   const config: PaseoDaemonConfig = {
     listen: `${listenHost}:${listenPort}`,
     paseoHome,
@@ -209,8 +210,11 @@ async function prepareTestDaemonConfig(
     mcpEnabled: options.mcpEnabled ?? true,
     mcpDebug: options.mcpDebug ?? false,
     isDev: options.isDev,
-    agentClients: options.agentClients ?? createTestAgentClients(),
-    providerOverrides: options.providerOverrides,
+    agentClients,
+    // On by default, so without a test client the daemon would run the developer's own D:GPT CLI.
+    providerOverrides: agentClients.dgpt
+      ? options.providerOverrides
+      : { dgpt: { enabled: false }, ...options.providerOverrides },
     providerCatalogRefreshTimeoutMs: options.providerCatalogRefreshTimeoutMs,
     agentStoragePath: path.join(paseoHome, "agents"),
     relayEnabled: options.relayEnabled ?? false,

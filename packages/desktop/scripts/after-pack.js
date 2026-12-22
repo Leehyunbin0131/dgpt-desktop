@@ -3,6 +3,8 @@ const path = require("path");
 
 const { smokePackagedDesktopApp } = require("../e2e/packaged-app-smoke.js");
 
+const { bundleDgptIntoResources } = require("./bundle-dgpt.js");
+
 const { installLinuxLauncher } = require("./linux-sandbox");
 
 const { executableName } = require("./package-names.js");
@@ -120,6 +122,7 @@ exports.default = async function afterPack(context) {
   const arch = ARCH_MAP[context.arch] || process.arch;
 
   pruneNativeModules(context.appOutDir, platform, arch);
+  await bundleDgptIntoResources({ appOutDir: context.appOutDir, platform, arch });
 
   if (platform === "linux") {
     installLinuxLauncher(context.appOutDir);

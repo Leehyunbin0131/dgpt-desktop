@@ -75,6 +75,7 @@ describe("bootstrap provider availability", () => {
       mcpEnabled: false,
       mcpDebug: false,
       agentClients: {},
+      providerOverrides: { codex: { enabled: true } },
       agentStoragePath,
       relayEnabled: false,
       appBaseUrl: "https://app.paseo.sh",

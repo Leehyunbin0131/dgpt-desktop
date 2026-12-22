@@ -83,6 +83,8 @@ function describeRowSummary(
         status: undefined,
       };
     }
+    case "needsApiKey":
+      return { text: t("dgpt.rowNeedsApiKey"), status: undefined };
     case "updateAvailable":
       return {
         text: [summary.version, t("settings.providers.installation.updateAvailable")]

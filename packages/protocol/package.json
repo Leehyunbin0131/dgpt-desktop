@@ -23,6 +23,10 @@
       "types": "./dist/addresses.d.ts",
       "default": "./dist/addresses.js"
     },
+    "./dgpt-product": {
+      "types": "./dist/dgpt-product.d.ts",
+      "default": "./dist/dgpt-product.js"
+    },
     "./network-tunnel": {
       "types": "./dist/network-tunnel/index.d.ts",
       "default": "./dist/network-tunnel/index.js"

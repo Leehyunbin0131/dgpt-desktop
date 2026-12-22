@@ -1,4 +1,5 @@
 import { en, type TranslationResources } from "./en";
+import { dgpt } from "./dgpt";
 import { mcpServer } from "./mcp-server";
 import { pluginSettings } from "./plugin-settings";
 
@@ -2021,9 +2022,10 @@ export const ko: TranslationResources = {
           description: "먼저 모양을 골라 보세요",
         },
         providers: {
-          label: "제공자",
-          title: "제공자",
-          description: "D:GPT Studio는 이 컴퓨터에 이미 설치된 에이전트 CLI를 사용합니다",
+          label: "API 키",
+          title: "D:GPT 연결",
+          description:
+            "D:GPT 모델을 사용하려면 API 키를 입력하세요. 나중에 설정에서 추가할 수도 있습니다.",
         },
         projects: {
           label: "프로젝트",
@@ -4075,5 +4077,6 @@ export const ko: TranslationResources = {
     noProviders: "사용 가능한 터널 공급자가 없습니다.",
     retry: "다시 시도",
   },
+  dgpt: dgpt.ko,
   mcpServer: mcpServer.ko,
 };
