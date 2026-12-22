@@ -2622,6 +2622,8 @@ export class VoiceAssistantWebSocketServer {
       localCredentialAuth: connection.authMethod === "local_credential",
       ...(this.serverCapabilities ? { capabilities: this.serverCapabilities } : {}),
       features: {
+        // COMPAT(dgptAuth): added in v0.22.3, remove gate after 2027-06-22.
+        dgptAuth: true,
         connectedHosts: true,
         hostMultiplexing: true,
         // COMPAT(relayProtectedSecurity): added in v0.13.0, remove gate after 2027-04-21.

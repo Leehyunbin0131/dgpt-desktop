@@ -2,28 +2,11 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+// Paseo's provider and usage-source plugins stay in `plugins/` but are not listed: D:GPT is the only agent.
 export const builtinPlugins = [
-  "antigravity-provider",
-  "claude-usage-source",
   "cloudflared-tunnel",
-  "codex-usage-source",
-  "copilot-usage-source",
-  "cursor-usage-source",
-  "fx-provider",
-  "goose-provider",
-  "grok-usage-source",
-  "hermes-provider",
-  "hoplite-provider",
-  "kimi-usage-source",
-  "minimax-usage-source",
-  "mistral-vibe-provider",
-  "muse-provider",
-  "omp-usage-source",
-  "opencode-go-usage-source",
-  "openrouter-host-usage-source",
   "tailscale-funnel",
   "worktree-include",
-  "zai-usage-source",
 ] as const;
 
 export function resolveBuiltinPluginsRoot(moduleUrl: string | URL = import.meta.url): string {

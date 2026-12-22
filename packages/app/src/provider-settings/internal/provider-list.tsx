@@ -7,6 +7,7 @@ import { useProviderInstallation } from "@/components/provider-installation";
 import { SettingsAddRow, SettingsCard, SettingsSection } from "@/components/settings";
 import { Button } from "@/components/ui/button";
 import { SkeletonPulse, useSkeletonPulse } from "@/components/ui/skeleton";
+import { ALLOW_THIRD_PARTY_PROVIDERS } from "@/dgpt/config";
 import { useProvidersSnapshot } from "@/hooks/use-providers-snapshot";
 import { useHostRuntimeIsConnected } from "@/runtime/host-runtime";
 import { createCardRowGeometry } from "@/components/ui/control-geometry";
@@ -31,6 +32,7 @@ export interface ProviderListProps {
 export function ProviderList({ serverId, onOpenProvider, sheetFrame }: ProviderListProps) {
   const { t } = useTranslation();
   const isConnected = useHostRuntimeIsConnected(serverId) && serverId.length > 0;
+  const canAdd = ALLOW_THIRD_PARTY_PROVIDERS && isConnected;
   const { entries, isLoading } = useProvidersSnapshot(serverId);
   const { setEnabled, togglingProviderId } = useProviderConfigActions(serverId);
   const definitions = useMemo(() => buildProviderDefinitions(entries), [entries]);
@@ -47,7 +49,7 @@ export function ProviderList({ serverId, onOpenProvider, sheetFrame }: ProviderL
 
   const addButton = useMemo(
     () =>
-      isConnected ? (
+      canAdd ? (
         <Button
           variant="ghost"
           leftIcon={Plus}
@@ -58,7 +60,7 @@ export function ProviderList({ serverId, onOpenProvider, sheetFrame }: ProviderL
           {t("settings.providers.list.add")}
         </Button>
       ) : null,
-    [isConnected, openAdd, t],
+    [canAdd, openAdd, t],
   );
 
   let body: React.ReactNode;
@@ -84,11 +86,13 @@ export function ProviderList({ serverId, onOpenProvider, sheetFrame }: ProviderL
             />
           );
         })}
-        <SettingsAddRow
-          label={t("settings.providers.addProvider")}
-          onPress={openAdd}
-          testID="provider-list-add-row"
-        />
+        {canAdd ? (
+          <SettingsAddRow
+            label={t("settings.providers.addProvider")}
+            onPress={openAdd}
+            testID="provider-list-add-row"
+          />
+        ) : null}
       </SettingsCard>
     );
   }
@@ -102,7 +106,7 @@ export function ProviderList({ serverId, onOpenProvider, sheetFrame }: ProviderL
       >
         {body}
       </SettingsSection>
-      {isConnected ? (
+      {canAdd ? (
         <AddProviderSheet
           serverId={serverId}
           visible={adding}

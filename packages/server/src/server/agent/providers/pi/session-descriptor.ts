@@ -23,7 +23,14 @@ const PI_SESSION_HEADER_SCAN_BYTES = 1024 * 1024;
 const IMPORT_CANDIDATE_OVERSCAN = 40;
 const IMPORT_CANDIDATE_MIN = 400;
 
-interface PiSessionDescriptorOptions extends ListImportableSessionsOptions {
+/** Where a CLI built on Pi keeps its state. Each value defaults to Pi's own. */
+export interface PiStateLocation {
+  agentDirEnv?: string;
+  sessionDirEnv?: string;
+  configDirName?: string;
+}
+
+interface PiSessionDescriptorOptions extends ListImportableSessionsOptions, PiStateLocation {
   sessionDir?: string;
   runtimeSettings?: ProviderRuntimeSettings;
   env?: NodeJS.ProcessEnv;
@@ -211,10 +218,16 @@ async function resolvePiSessionsDir(options: PiSessionDescriptorOptions): Promis
     return resolveConfigPath(options.sessionDir, { baseDir, homeDir });
   }
 
-  const agentDir = resolvePiAgentDir({ runtimeSettings: options.runtimeSettings, env, homeDir });
+  const agentDir = resolvePiAgentDir({
+    runtimeSettings: options.runtimeSettings,
+    env,
+    homeDir,
+    agentDirEnv: options.agentDirEnv,
+    configDirName: options.configDirName,
+  });
 
-  const envSessionDir =
-    options.runtimeSettings?.env?.[PI_SESSION_DIR_ENV] ?? env[PI_SESSION_DIR_ENV];
+  const sessionDirEnv = options.sessionDirEnv ?? PI_SESSION_DIR_ENV;
+  const envSessionDir = options.runtimeSettings?.env?.[sessionDirEnv] ?? env[sessionDirEnv];
   if (envSessionDir?.trim()) {
     return resolveConfigPath(envSessionDir, { baseDir, homeDir });
   }
@@ -222,6 +235,7 @@ async function resolvePiSessionsDir(options: PiSessionDescriptorOptions): Promis
   const settingsSessionDir = await readConfiguredSessionDir({
     agentDir,
     cwd: options.cwd,
+    configDirName: options.configDirName,
   });
   if (settingsSessionDir?.trim()) {
     return resolveConfigPath(settingsSessionDir, { baseDir, homeDir });
@@ -234,22 +248,28 @@ function resolvePiAgentDir(input: {
   runtimeSettings?: ProviderRuntimeSettings;
   env: NodeJS.ProcessEnv;
   homeDir: string;
+  agentDirEnv?: string;
+  configDirName?: string;
 }): string {
-  const configured = input.runtimeSettings?.env?.[PI_AGENT_DIR_ENV] ?? input.env[PI_AGENT_DIR_ENV];
+  const agentDirEnv = input.agentDirEnv ?? PI_AGENT_DIR_ENV;
+  const configured = input.runtimeSettings?.env?.[agentDirEnv] ?? input.env[agentDirEnv];
   if (configured?.trim()) {
     return resolveConfigPath(configured, { baseDir: process.cwd(), homeDir: input.homeDir });
   }
-  return path.join(input.homeDir, PI_CONFIG_DIR_NAME, "agent");
+  return path.join(input.homeDir, input.configDirName ?? PI_CONFIG_DIR_NAME, "agent");
 }
 
 async function readConfiguredSessionDir(input: {
   agentDir: string;
   cwd: string | undefined;
+  configDirName?: string;
 }): Promise<string | null> {
   const values = await Promise.all([
     readSessionDirFromSettings(path.join(input.agentDir, "settings.json")),
     input.cwd
-      ? readSessionDirFromSettings(path.join(input.cwd, PI_CONFIG_DIR_NAME, "settings.json"))
+      ? readSessionDirFromSettings(
+          path.join(input.cwd, input.configDirName ?? PI_CONFIG_DIR_NAME, "settings.json"),
+        )
       : null,
   ]);
   return values[1] ?? values[0] ?? null;

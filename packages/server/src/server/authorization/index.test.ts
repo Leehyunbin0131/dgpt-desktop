@@ -199,6 +199,42 @@ describe("SessionAuthorization", () => {
     expect(both.allowsOutbound(outboundMessage("daemon.auth.password.set.response"))).toBe(true);
   });
 
+  test("authorizes dgpt.auth status reads with daemon.read and key mutations with daemon.manage", () => {
+    const readOnly = new SessionAuthorization(["daemon.read"]);
+    expect(readOnly.allowsInbound(inboundMessage("dgpt.auth.get_status.request"))).toBe(true);
+    expect(readOnly.allowsOutbound(outboundMessage("dgpt.auth.get_status.response"))).toBe(true);
+    expect(readOnly.allowsInbound(inboundMessage("dgpt.auth.set_api_key.request"))).toBe(false);
+    expect(readOnly.allowsOutbound(outboundMessage("dgpt.auth.set_api_key.response"))).toBe(false);
+    expect(readOnly.allowsInbound(inboundMessage("dgpt.auth.clear_api_key.request"))).toBe(false);
+    expect(readOnly.allowsOutbound(outboundMessage("dgpt.auth.clear_api_key.response"))).toBe(
+      false,
+    );
+
+    const manager = new SessionAuthorization(["daemon.manage"]);
+    expect(manager.allowsInbound(inboundMessage("dgpt.auth.get_status.request"))).toBe(false);
+    expect(manager.allowsOutbound(outboundMessage("dgpt.auth.get_status.response"))).toBe(false);
+    expect(manager.allowsInbound(inboundMessage("dgpt.auth.set_api_key.request"))).toBe(true);
+    expect(manager.allowsOutbound(outboundMessage("dgpt.auth.set_api_key.response"))).toBe(true);
+    expect(manager.allowsInbound(inboundMessage("dgpt.auth.clear_api_key.request"))).toBe(true);
+    expect(manager.allowsOutbound(outboundMessage("dgpt.auth.clear_api_key.response"))).toBe(true);
+
+    const unrelated = new SessionAuthorization(["workspace.read"]);
+    for (const type of [
+      "dgpt.auth.get_status.request",
+      "dgpt.auth.set_api_key.request",
+      "dgpt.auth.clear_api_key.request",
+    ] as const) {
+      expect(unrelated.allowsInbound(inboundMessage(type))).toBe(false);
+    }
+    for (const type of [
+      "dgpt.auth.get_status.response",
+      "dgpt.auth.set_api_key.response",
+      "dgpt.auth.clear_api_key.response",
+    ] as const) {
+      expect(unrelated.allowsOutbound(outboundMessage(type))).toBe(false);
+    }
+  });
+
   test("assertPermissionsWithinCeiling permits subsets and rejects permissions outside the ceiling", () => {
     expect(() =>
       assertPermissionsWithinCeiling(["workspace.read"], ["access.manage", "workspace.read"]),

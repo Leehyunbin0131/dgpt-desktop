@@ -1,4 +1,5 @@
 import { en, type TranslationResources } from "./en";
+import { dgpt } from "./dgpt";
 import { mcpServer } from "./mcp-server";
 import { pluginSettings } from "./plugin-settings";
 
@@ -2015,10 +2016,10 @@ export const ja: TranslationResources = {
           description: "まずは外観を選びましょう",
         },
         providers: {
-          label: "プロバイダー",
-          title: "プロバイダー",
+          label: "API キー",
+          title: "D:GPT に接続",
           description:
-            "D:GPT Studio はこのコンピューターにインストール済みのエージェント CLI を使います",
+            "D:GPT のモデルを使うには API キーを入力してください。後から設定で追加することもできます。",
         },
         projects: {
           label: "プロジェクト",
@@ -4028,5 +4029,6 @@ export const ja: TranslationResources = {
     noProviders: "利用可能なトンネルプロバイダーがありません。",
     retry: "再試行",
   },
+  dgpt: dgpt.ja,
   mcpServer: mcpServer.ja,
 } as const;

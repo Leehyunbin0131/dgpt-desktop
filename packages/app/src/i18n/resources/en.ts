@@ -1,3 +1,4 @@
+import { dgpt } from "./dgpt";
 import { mcpServer } from "./mcp-server";
 import { pluginGallery } from "./plugin-gallery";
 
@@ -2024,9 +2025,10 @@ export const en = {
           description: "Let's start by picking a look",
         },
         providers: {
-          label: "Providers",
-          title: "Your providers",
-          description: "D:GPT Studio runs the agent CLIs already on this computer",
+          label: "API key",
+          title: "Connect D:GPT",
+          description:
+            "Enter your D:GPT API key to use its models. You can also add it later in Settings.",
         },
         projects: {
           label: "Projects",
@@ -4163,6 +4165,7 @@ export const en = {
     noProviders: "No tunnel providers available.",
     retry: "Retry",
   },
+  dgpt: dgpt.en,
   mcpServer: mcpServer.en,
 } as const;
 

@@ -3,13 +3,21 @@ import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync }
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { expect, test } from "vitest";
+import { afterAll, beforeAll, expect, test, vi } from "vitest";
 
 // The launcher reads Linux /proc state as well as POSIX command interfaces.
 const it = test.runIf(process.platform === "linux");
 
 const require = createRequire(import.meta.url);
 const afterPack = require("../../scripts/after-pack.js").default;
+
+// Bundling dgpt would download a release. scripts/bundle-dgpt.test.mjs covers it.
+beforeAll(() => {
+  vi.stubEnv("DGPT_SKIP_BUNDLE", "1");
+});
+afterAll(() => {
+  vi.unstubAllEnvs();
+});
 
 function installStatusGrep(commands: string, noNewPrivs: boolean) {
   writeFileSync(join(commands, "status"), `NoNewPrivs:\t${noNewPrivs ? 1 : 0}\n`);

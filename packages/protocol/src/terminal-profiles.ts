@@ -11,22 +11,8 @@ import { KNOWN_PROVIDER_ICON_NAMES } from "./provider-icon-names.js";
  */
 export const PROMPT_SENTINEL = "{{{prompt}}}";
 
-// Prompt forms are taken from each CLI's own `--help`. claude, codex, and pi
-// take the prompt as a trailing positional. opencode's positional is the
-// project directory, so its prompt goes through `--prompt`, written in the
-// `--flag=value` form to keep it one argv entry that can be dropped whole when
-// no prompt is typed.
 export const DEFAULT_TERMINAL_PROFILES: readonly TerminalProfile[] = [
-  { id: "claude", name: "Claude Code", command: "claude", args: [PROMPT_SENTINEL], icon: "claude" },
-  { id: "codex", name: "Codex", command: "codex", args: [PROMPT_SENTINEL], icon: "codex" },
-  {
-    id: "opencode",
-    name: "OpenCode",
-    command: "opencode",
-    args: [`--prompt=${PROMPT_SENTINEL}`],
-    icon: "opencode",
-  },
-  { id: "pi", name: "Pi", command: "pi", args: [PROMPT_SENTINEL], icon: "pi" },
+  { id: "dgpt", name: "D:GPT", command: "dgpt", args: [PROMPT_SENTINEL], icon: "dgpt" },
 ];
 
 export interface SubstitutableCommand {
@@ -131,15 +117,18 @@ export function getTerminalProfileIcon(profile: TerminalProfile): string | undef
   return profile.icon ?? guessTerminalProfileIcon(profile.command);
 }
 
-// Base command name to the sentinel-bearing args that command wants, derived
-// from the shipped defaults rather than written out again, so adding a default
-// profile later cannot silently miss the adoption below or get the wrong form.
-const PROMPT_ARGS_BY_COMMAND = new Map(
-  DEFAULT_TERMINAL_PROFILES.map((profile) => [
-    getCommandBaseName(profile.command),
-    (profile.args ?? []).filter(containsSentinel),
-  ]),
-);
+// Base command name to the sentinel-bearing args that command wants. Paseo's agents are no longer
+// default profiles, but saved profiles still launch them, so their prompt forms stay.
+// The forms come from each CLI's own `--help`: opencode's positional is the project directory, so
+// its prompt goes through `--prompt`, written as `--flag=value` to keep it one argv entry that can
+// be dropped whole when no prompt is typed. The others take a trailing positional.
+const PROMPT_ARGS_BY_COMMAND = new Map<string, readonly string[]>([
+  ["dgpt", [PROMPT_SENTINEL]],
+  ["claude", [PROMPT_SENTINEL]],
+  ["codex", [PROMPT_SENTINEL]],
+  ["opencode", [`--prompt=${PROMPT_SENTINEL}`]],
+  ["pi", [PROMPT_SENTINEL]],
+]);
 
 // Adoption applies only to the interactive, prompt-taking form of each CLI.
 // These are the global options whose values would otherwise look positional
@@ -252,6 +241,15 @@ const GLOBAL_OPTIONS_WITH_VALUES_BY_COMMAND = new Map<string, ReadonlySet<string
     ]),
   ],
 ]);
+// D:GPT is built on Pi and keeps its options.
+GLOBAL_OPTIONS_WITH_VALUES_BY_COMMAND.set(
+  "dgpt",
+  new Set([
+    ...(GLOBAL_OPTIONS_WITH_VALUES_BY_COMMAND.get("pi") ?? []),
+    "--agent-dir",
+    "--use-theme",
+  ]),
+);
 
 // Profiles predating the sentinel got materialized into user config the first
 // time anyone touched the profile list (host-page.tsx patches the whole list on
@@ -266,7 +264,7 @@ const GLOBAL_OPTIONS_WITH_VALUES_BY_COMMAND = new Map<string, ReadonlySet<string
 // normalizes `/usr/local/bin/codex` and `codex.cmd` onto the same agent.
 //
 // User args are preserved: `codex --yolo` becomes `codex --yolo {{{prompt}}}`.
-// The appended form comes from the shipped default for that command, so
+// The appended form is the one listed for that command, so
 // opencode gets `--prompt=` rather than a trailing positional, which it would
 // read as a project directory. A profile that already carries the sentinel
 // anywhere is left alone, and so is one pointing at any other command. Nothing

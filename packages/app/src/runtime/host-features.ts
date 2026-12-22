@@ -50,6 +50,12 @@ export function useHostFeatureAvailability(
   });
 }
 
+/** Whether the host can hold a D:GPT API key for the app; null until it has said. */
+export function useSupportsDgptAuth(serverId: string | null | undefined): boolean | null {
+  // COMPAT(dgptAuth): added in v0.22.3, remove gate after 2027-06-22 once daemons support D:GPT auth RPCs.
+  return useHostFeatureAvailability(serverId, "dgptAuth");
+}
+
 export function useHostFeatureMap(
   serverIds: readonly string[],
   feature: HostFeatureName,

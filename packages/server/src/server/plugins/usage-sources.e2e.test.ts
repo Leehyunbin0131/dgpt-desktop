@@ -1536,8 +1536,8 @@ test("#11529: stock claude and codex with harmless flags keep local usage while 
     agentClients: {},
     builtinPlugins,
     providerOverrides: {
-      claude: { command: ["claude", "--chrome"] },
-      codex: { command: ["codex", "--search"] },
+      claude: { enabled: true, command: ["claude", "--chrome"] },
+      codex: { enabled: true, command: ["codex", "--search"] },
     },
   });
   const client = new DaemonClient({ url: `ws://127.0.0.1:${daemon.port}/ws` });

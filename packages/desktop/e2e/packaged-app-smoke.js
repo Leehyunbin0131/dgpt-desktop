@@ -92,6 +92,26 @@ function getCliShimPath(appPath) {
   return path.join(appPath, "resources", "bin", COMMAND_NAME);
 }
 
+function assertBundledDgpt(appPath) {
+  if (process.env.DGPT_SKIP_BUNDLE === "1") {
+    return;
+  }
+
+  const windows = process.platform === "win32";
+  const resourcesDir = path.dirname(path.dirname(getCliShimPath(appPath)));
+  assertExecutable(
+    path.join(resourcesDir, "dgpt", windows ? "dgpt.exe" : "dgpt"),
+    "Bundled dgpt executable",
+  );
+  assertExecutable(
+    path.join(resourcesDir, "bin", windows ? "dgpt.cmd" : "dgpt"),
+    "Bundled dgpt terminal shim",
+  );
+  for (const license of ["LICENSE-dgpt", "LICENSE-dgpt-pi-MIT"]) {
+    assert.ok(fs.existsSync(path.join(resourcesDir, license)), `Missing ${license}`);
+  }
+}
+
 function getMacMainExecutablePath(appPath) {
   return path.join(appPath, "Contents", "MacOS", DISPLAY_FILE_NAME);
 }
@@ -1329,6 +1349,7 @@ async function smokePackagedDesktopApp({
 }) {
   assertExecutable(executablePath, "Packaged app executable");
   assertLinuxDesktopIdentity(appPath);
+  assertBundledDgpt(appPath);
   assertDarwinSigningAndLibraryValidation(appPath);
   await smokeColdCliDaemonStart({ appPath });
 

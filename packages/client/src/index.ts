@@ -52,6 +52,11 @@ import type {
 } from "@getpaseo/protocol/messages";
 import { DaemonClient, type CreateAgentRequestOptions } from "./daemon-client.js";
 export { DaemonRpcError } from "./daemon-client.js";
+export type {
+  DgptAuthClearApiKeyPayload,
+  DgptAuthSetApiKeyPayload,
+  DgptAuthStatusPayload,
+} from "./daemon-client.js";
 export {
   AgentQueueCollection,
   ARCHIVE_HEAD_LIMIT,
@@ -711,6 +716,10 @@ export interface PaseoClient extends PaseoApi {
   close(): Promise<void>;
   ensureConnected(): void;
   getConnectionState(): ConnectionState;
+  /** Kept off `PaseoApi`, which plugins receive: the host's API key is not theirs to change. */
+  getDgptAuthStatus: DaemonClient["getDgptAuthStatus"];
+  setDgptApiKey: DaemonClient["setDgptApiKey"];
+  clearDgptApiKey: DaemonClient["clearDgptApiKey"];
 }
 
 export function createPaseoClient(config: PaseoClientConfig): PaseoClient {
@@ -734,6 +743,9 @@ export function createPaseoClient(config: PaseoClientConfig): PaseoClient {
     },
     ensureConnected: () => daemonClient.ensureConnected(),
     getConnectionState: () => daemonClient.getConnectionState(),
+    getDgptAuthStatus: () => daemonClient.getDgptAuthStatus(),
+    setDgptApiKey: (apiKey) => daemonClient.setDgptApiKey(apiKey),
+    clearDgptApiKey: () => daemonClient.clearDgptApiKey(),
   };
 }
 

@@ -52,6 +52,27 @@ describe("provider row summary", () => {
     });
   });
 
+  it("asks for an API key when D:GPT runs but lists no models", () => {
+    const dgpt = entry({ provider: "dgpt", label: "D:GPT", models: [] });
+    const updatable = installed("1.11.0", {
+      updates: { status: "ready", updateCheck: { status: "available" } },
+    });
+    expect(readRowSummary(dgpt, installed("1.11.0"))).toEqual({ kind: "needsApiKey" });
+    expect(readRowSummary({ ...dgpt, models: undefined }, oldHost)).toEqual({
+      kind: "needsApiKey",
+    });
+    expect(readRowSummary(dgpt, updatable)).toEqual({ kind: "needsApiKey" });
+  });
+
+  it("asks for no API key while D:GPT is off, failing, being probed or listing models", () => {
+    const dgpt = entry({ provider: "dgpt", label: "D:GPT", models: [] });
+    expect(readRowSummary({ ...dgpt, enabled: false }, oldHost).kind).toBe("disabled");
+    expect(readRowSummary({ ...dgpt, status: "error" }, oldHost).kind).toBe("failing");
+    expect(readRowSummary({ ...dgpt, status: "loading" }, oldHost).kind).toBe("pending");
+    expect(readRowSummary(entry({ provider: "dgpt" }), oldHost)).toMatchObject({ models: 2 });
+    expect(readRowSummary(entry({ models: [] }), oldHost)).toMatchObject({ kind: "ready" });
+  });
+
   it("says an update is available after the version", () => {
     const read = installed("2.1.321", {
       updates: { status: "ready", updateCheck: { status: "available", versions: ["2.1.400"] } },

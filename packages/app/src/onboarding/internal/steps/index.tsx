@@ -1,3 +1,4 @@
+import type { DgptApiKeySetup } from "@/dgpt/use-dgpt-api-key-setup";
 import type { ProjectSuggestionsController } from "@/project-suggestions";
 import type { OnboardingStepId } from "../model";
 import type { OrchestrationSetupController } from "../orchestration-setup";
@@ -12,17 +13,21 @@ export function OnboardingStepContent({
   serverId,
   projectSuggestions,
   orchestration,
+  dgptSetup,
+  onSubmitApiKey,
 }: {
   step: OnboardingStepId;
   serverId: string;
   projectSuggestions: ProjectSuggestionsController;
   orchestration: OrchestrationSetupController;
+  dgptSetup: DgptApiKeySetup;
+  onSubmitApiKey: () => void;
 }) {
   switch (step) {
     case "appearance":
       return <AppearanceStep />;
     case "providers":
-      return <ProvidersStep serverId={serverId} />;
+      return <ProvidersStep serverId={serverId} setup={dgptSetup} onSubmit={onSubmitApiKey} />;
     case "projects":
       return <ProjectsStep serverId={serverId} suggestions={projectSuggestions} />;
     case "orchestration":

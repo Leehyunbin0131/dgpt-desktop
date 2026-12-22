@@ -1,4 +1,5 @@
 import { en, type TranslationResources } from "./en";
+import { dgpt } from "./dgpt";
 import { mcpServer } from "./mcp-server";
 import { pluginSettings } from "./plugin-settings";
 
@@ -2022,9 +2023,9 @@ export const ar: TranslationResources = {
           description: "لنبدأ باختيار المظهر",
         },
         providers: {
-          label: "المزوّدون",
-          title: "مزوّدوك",
-          description: "يشغّل D:GPT Studio أدوات CLI للوكلاء المثبتة على هذا الكمبيوتر",
+          label: "مفتاح API",
+          title: "ربط D:GPT",
+          description: "أدخل مفتاح D:GPT API لاستخدام نماذجه. يمكنك أيضًا إضافته لاحقًا من الإعدادات.",
         },
         projects: {
           label: "المشاريع",
@@ -4054,5 +4055,6 @@ export const ar: TranslationResources = {
     noProviders: "لا يوجد مزوّدو أنفاق متاحون.",
     retry: "إعادة المحاولة",
   },
+  dgpt: dgpt.ar,
   mcpServer: mcpServer.ar,
 };
