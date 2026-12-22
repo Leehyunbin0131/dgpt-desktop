@@ -22,9 +22,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/dgpt-studio-workspace.svg" width="100%" alt="프로젝트에서 작업을 선택하고 D:GPT가 수정한 코드를 검토한 뒤 터미널에서 테스트하는 예시">
+  <a href="docs/images/dgpt-studio-workspace.png">
+    <img src="docs/images/dgpt-studio-workspace.png" width="100%" alt="D:GPT Studio에서 강의 검색 코드의 변경 내역과 내장 터미널의 테스트 결과를 나란히 연 화면">
+  </a>
   <br>
-  <sub>작업 흐름을 설명하기 위한 예시입니다. 실제 앱 화면과 다를 수 있습니다.</sub>
+  <sub>Linux 데스크톱 앱에서 예제 프로젝트의 강의 검색 기능을 검토하는 화면입니다. 이미지를 클릭하면 원본 크기로 볼 수 있습니다.</sub>
 </p>
 
 D:GPT Studio는 [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)를 데스크톱에서 쓰기 위한 비공식 오픈 소스 앱입니다. 터미널에서 시작한 대화를 불러와 이어가고, 에이전트가 수정한 파일을 답변 옆에서 확인할 수 있습니다.
