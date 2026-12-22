@@ -138,5 +138,5 @@ npm run build:desktop -- --publish never --linux dir --x64
 2. **D:GPT 기본 연결**: `dgpt` 프로바이더를 기본값으로 넣고 나머지를 숨깁니다. 관련 파일은 `packages/protocol/src/provider-manifest.ts`, `packages/protocol/src/terminal-profiles.ts`, `packages/server/src/server/agent/provider-registry.ts`입니다. OpenCode를 끄면 사용자 OpenCode 설정 폴더에 `paseo-managed-bridge`가 설치되지 않는지도 확인합니다. 그 폴더는 Paseo와 함께 쓰는 자리입니다.
 3. **API 키 입력**: 첫 실행 안내의 제공자 단계(`packages/app/src/onboarding/internal/steps/providers-step.tsx`)를 `sk-dgpt-...` 키 입력으로 바꿉니다.
 4. **`dgpt` 동봉**: 플랫폼별 실행 파일을 설치 파일에 넣습니다(압축 46~59MB).
-5. **CI**: 저장소의 GitHub Actions는 꺼 두었습니다. Paseo의 워크플로에는 `main` 푸시만으로 웹사이트 배포나 Docker 빌드가 시작되는 것이 있습니다. 필요한 것만 고친 뒤 켭니다.
+5. **CI**: 저장소의 GitHub Actions는 꺼 두었습니다. Paseo의 워크플로에는 `main` 푸시만으로 웹사이트 배포나 Docker 빌드가 시작되는 것이 있습니다. 필요한 것만 고친 뒤 켭니다. 워크플로와 배포 스크립트(`scripts/nightly-*.mjs`, `scripts/gpui.mjs`)에는 Paseo 이름과 저장소가 그대로 있습니다. `.github/ci-paths.yml`과 `scripts/ci-workflow.test.mjs`의 `skills/paseo-plugin` 경로도 `skills/dgpt-studio-plugin`으로 바꿉니다.
 6. **배포 준비**: 저장소를 공개하고 버전 번호를 정합니다. 지금은 Paseo와 같은 0.22.3이고, 플러그인이 요구하는 `requirements.paseo`를 이 번호와 비교합니다. Nightly 채널은 CI가 만들어야 쓸 수 있습니다.
