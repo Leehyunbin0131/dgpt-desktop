@@ -1,0 +1,99 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 607.5" width="1920" height="1080" font-family="Arial, sans-serif" font-size="16" fill="#e7edf3">
+  <title>D:GPT Studio — example workspace</title>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".45">
+      <stop stop-color="#88d9ba"/>
+      <stop offset=".6" stop-color="#71b4df"/>
+      <stop offset="1" stop-color="#a5b9ed"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="1.2" fill="#fff" opacity=".38"/>
+    </pattern>
+  </defs>
+  <rect width="1080" height="607.5" rx="20" fill="url(#sky)"/>
+  <rect width="1080" height="607.5" fill="url(#dots)"/>
+  <rect x="44" y="44" width="992" height="535" rx="16" fill="#102944" opacity=".22"/>
+  <rect x="44" y="34" width="992" height="535" rx="16" fill="#15181b"/>
+  <g transform="translate(44 34) scale(.65)">
+    <path fill="#1c2025" d="M0 48H238V823H25Q0 823 0 798Z"/>
+    <path d="M0 48H1526M238 48V823M896 48V823M896 554H1526M238 101H896" stroke="#363d45"/>
+    <circle cx="26" cy="24" r="6" fill="#2eb886"/>
+    <circle cx="46" cy="24" r="6" fill="#4f9ed4"/>
+    <circle cx="66" cy="24" r="6" fill="#eab65d"/>
+    <text x="763" y="30" text-anchor="middle" font-weight="bold">D:GPT Studio</text>
+
+    <g fill="#a9b7c6" font-size="13" letter-spacing="1.5">
+      <text x="22" y="81">PROJECTS</text>
+      <text x="920" y="81">CHANGES</text>
+      <text x="920" y="588">TERMINAL</text>
+    </g>
+    <path d="M205 75h14m-7-7v14" stroke="#b4bfca" stroke-width="2"/>
+    <text x="22" y="125" font-weight="bold">⌄  campus-app</text>
+    <rect x="12" y="141" width="214" height="38" rx="8" fill="#253e3b"/>
+    <circle cx="32" cy="160" r="4" fill="#54d4a4"/>
+    <text x="46" y="166" fill="#90eac8">Fix empty search</text>
+    <g fill="#b4bfca">
+      <text x="46" y="204">Course filters</text>
+      <text x="46" y="242">Update timetable</text>
+      <text x="22" y="292">›  study-notes</text>
+      <text x="22" y="334">›  library-api</text>
+      <text x="22" y="795">Settings</text>
+    </g>
+
+    <text x="266" y="81" font-weight="bold">Fix empty search</text>
+    <text x="865" y="81" text-anchor="end" fill="#a9b7c6">campus-app / main</text>
+    <rect x="476" y="133" width="389" height="48" rx="14" fill="#253649"/>
+    <text x="496" y="163">Skip the search when the query is blank.</text>
+    <g id="agent" transform="translate(269 211)">
+      <path fill="#2eb886" d="M0 0h10v5H5v5H0ZM10 5h5v5h-5Z"/>
+      <path fill="#4f9ed4" d="M0 10h5v5h5v5H0ZM10 10h5v5h-5Z"/>
+      <path fill="#eab65d" d="M19 3h5v5h-5ZM19 13h5v5h-5Z"/>
+      <text x="34" y="16" font-weight="bold">D:GPT</text>
+    </g>
+    <text x="269" y="263">I added a check in search.ts. Empty queries and whitespace now</text>
+    <text x="269" y="288">return an empty list without calling findCourses.</text>
+    <rect x="269" y="313" width="596" height="80" fill="#1c2329" rx="9"/>
+    <g font-family="monospace">
+      <text x="290" y="345" fill="#90eac8">if (!query.trim()) return [];</text>
+      <text x="290" y="372" fill="#c2cfde">return findCourses(query);</text>
+    </g>
+    <rect x="492" y="428" width="373" height="48" rx="14" fill="#253649"/>
+    <text x="512" y="458">Add a test for spaces and run the suite.</text>
+    <use xlink:href="#agent" y="295"/>
+    <text x="269" y="558">I added a test for a query containing only spaces. All four tests passed.</text>
+    <rect x="269" y="585" width="596" height="52" fill="#1c2329" rx="9"/>
+    <text x="288" y="617" fill="#bfd0dd">2 files changed</text>
+    <text x="814" y="617" fill="#70dfb3">+5</text>
+    <rect x="269" y="742" width="596" height="56" rx="12" fill="#20252b" stroke="#39424d"/>
+    <text x="287" y="776" fill="#a9b7c6">Ask D:GPT…</text>
+    <circle cx="837" cy="770" r="16" fill="#2eb886"/>
+    <path d="M837 777V763M831 769L837 763L843 769" stroke="#10211e" stroke-width="2" fill="none"/>
+
+    <g font-family="monospace">
+      <text x="920" y="128">src/search.ts</text>
+      <text x="1474" y="128" fill="#70dfb3">+1</text>
+      <text x="957" y="170" fill="#c2cfde">export function search(query: string) {</text>
+      <rect x="897" y="182" width="629" height="29" fill="#18382f"/>
+      <text x="921" y="202" fill="#90eac8">+<tspan x="977">if (!query.trim()) return [];</tspan></text>
+      <text x="977" y="234" fill="#c2cfde">return findCourses(query);</text>
+      <text x="957" y="266" fill="#c2cfde">}</text>
+      <path d="M897 297H1526" stroke="#363d45"/>
+      <text x="920" y="337">src/search.test.ts</text>
+      <text x="1474" y="337" fill="#70dfb3">+4</text>
+      <text x="957" y="380" fill="#c2cfde">import { search } from "./search";</text>
+      <rect x="897" y="392" width="629" height="116" fill="#18382f"/>
+      <g fill="#90eac8">
+        <text x="921" y="412">+</text>
+        <text x="921" y="441">+<tspan x="957">test("ignores spaces", () =&gt; {</tspan></text>
+        <text x="921" y="470">+<tspan x="977">expect(search(" ")).toEqual([]);</tspan></text>
+        <text x="921" y="499">+<tspan x="957">});</tspan></text>
+      </g>
+      <text x="920" y="635"><tspan fill="#eab65d">$</tspan> npm test</text>
+      <text x="920" y="673" fill="#70dfb3">PASS  src/search.test.ts</text>
+      <text x="920" y="716" fill="#c2cfde">Test Suites: 1 passed, 1 total</text>
+      <text x="920" y="744" fill="#c2cfde">Tests: 4 passed, 4 total</text>
+      <text x="920" y="789" fill="#eab65d">$</text>
+      <rect x="941" y="775" width="9" height="17" fill="#a9b7c6"/>
+    </g>
+  </g>
+</svg>

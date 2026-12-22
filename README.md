@@ -1,24 +1,73 @@
 <p align="center">
-  <img src="docs/images/dgpt-studio-icon.png" width="96" height="96" alt="D:GPT Studio 아이콘">
+  <img src="docs/images/dgpt-studio-icon.png" width="80" height="80" alt="D:GPT Studio 아이콘">
 </p>
 
 <h1 align="center">D:GPT Studio</h1>
 
 <p align="center">
-  대구대학교 D:GPT를 위한 비공식 데스크톱 코딩 에이전트
+  <strong>대구대학교 D:GPT로 코드를 고치고, 변경 사항을 검토하고, 테스트까지 한 창에서.</strong>
 </p>
 
-> [!NOTE]
-> 대구대학교나 Paseo의 공식 제품이 아닙니다. [Paseo](https://github.com/getpaseo/paseo) v0.22.3의 소스를 고쳐 만들었습니다. 바꾼 내용을 확인하는 방법은 [NOTICE](NOTICE)에 있습니다.
+<p align="center">
+  <a href="#개발-현황"><img src="https://img.shields.io/badge/status-in%20development-167E5C" alt="개발 중"></a>
+  <a href="https://github.com/Leehyunbin0131/dgpt-cli"><img src="https://img.shields.io/badge/agent-D%3AGPT%20CLI-1E6AA6" alt="D:GPT CLI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-A86C0E" alt="Apache License 2.0"></a>
+</p>
 
-D:GPT Studio는 [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)를 화면에서 쓰는 앱입니다. 프로젝트별로 작업을 나누고, 에이전트의 답변과 변경 내용, 터미널을 한 창에서 봅니다.
+<p align="center">
+  <a href="#주요-기능">주요 기능</a> ·
+  <a href="#시작하기">시작하기</a> ·
+  <a href="#개발-현황">개발 현황</a> ·
+  <a href="docs/dgpt-studio.md">개발 문서</a>
+</p>
 
-아직 개발 중이라 받을 수 있는 설치 파일이 없습니다.
+<p align="center">
+  <img src="docs/images/dgpt-studio-workspace.svg" width="100%" alt="프로젝트에서 작업을 선택하고 D:GPT가 수정한 코드를 검토한 뒤 터미널에서 테스트하는 예시">
+  <br>
+  <sub>작업 흐름을 설명하기 위한 예시입니다. 실제 앱 화면과 다를 수 있습니다.</sub>
+</p>
 
-## 개발
+D:GPT Studio는 [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)를 데스크톱에서 쓰기 위한 비공식 오픈 소스 앱입니다. 터미널에서 시작한 대화를 불러와 이어가고, 에이전트가 수정한 파일을 답변 옆에서 확인할 수 있습니다.
 
-빌드 방법, 제품 규칙, 할 일은 [docs/dgpt-studio.md](docs/dgpt-studio.md)에 있습니다. `docs/`의 다른 문서는 Paseo의 개발 문서이고, `README.ko.md`를 비롯한 번역 README도 Paseo의 원본입니다.
+## 주요 기능
 
-## 라이선스
+- **프로젝트별 작업 관리** — 버그 수정과 새 기능 개발을 별도 대화로 나누고, 작업을 전환해도 이전 맥락을 유지합니다.
+- **실시간 답변** — D:GPT의 답변을 생성되는 대로 읽고 필요하면 실행 중인 작업을 중단합니다.
+- **변경 사항 검토** — 파일별로 추가하거나 삭제한 코드를 비교합니다.
+- **내장 터미널** — 같은 작업 폴더에서 테스트를 실행하고 결과를 확인합니다.
 
-[Apache License 2.0](LICENSE). Paseo의 저작권은 Mohamed Boudra에게 있습니다.
+## 시작하기
+
+아직 설치 파일은 배포하지 않습니다. Linux x64에서는 소스에서 직접 빌드할 수 있습니다.
+
+1. Node.js 22.16.0 이상과 [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)를 설치하고 CLI에 API 키를 설정합니다.
+2. 저장소를 내려받고 데스크톱 앱을 빌드합니다.
+
+   ```bash
+   git clone https://github.com/Leehyunbin0131/dgpt-studio.git
+   cd dgpt-studio
+   npm ci
+   npm run build:desktop -- --publish never --linux dir --x64
+   ```
+
+3. [연결 설정 예시](docs/dgpt-studio.md#확인된-사실-2026-12-22)를 참고해 `~/.dgpt-studio/config.json`에 `dgpt`를 등록합니다.
+4. `packages/desktop/release/linux-unpacked/`에서 `dgpt-studio`를 실행합니다.
+
+> [!WARNING]
+> 테스트한 `dgpt` 1.11.0은 별도 승인 없이 셸 명령을 실행합니다. 신뢰하는 프로젝트에서 사용하세요.
+
+## 개발 현황
+
+Linux x64에서 원본 앱과 `dgpt`를 연결해 세션 가져오기, 코드 수정, 터미널 실행을 확인했습니다. Windows와 macOS는 아직 검증하지 않았습니다.
+
+- [x] D:GPT Studio 이름과 아이콘 적용
+- [ ] D:GPT 기본 연결 및 첫 실행 시 API 키 입력
+- [ ] 설치 파일에 D:GPT CLI 포함
+
+[빌드 환경과 남은 작업](docs/dgpt-studio.md#빌드)을 확인하세요. 다른 언어의 README와 일부 개발 문서는 원본 프로젝트 기준입니다.
+
+## 출처와 라이선스
+
+[Paseo v0.22.3](https://github.com/getpaseo/paseo/tree/v0.22.3) 소스를 수정해 만들었습니다. 대구대학교나 Paseo의 공식 제품이 아닙니다.
+
+[Apache License 2.0](LICENSE) · 원본 저작권 © Mohamed Boudra · [수정 내역 및 고지](NOTICE)
