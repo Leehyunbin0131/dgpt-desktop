@@ -1,0 +1,16 @@
+D:GPT Studio
+Copyright (c) 2026 Leehyunbin0131
+
+D:GPT Studio is a modified version of Paseo (https://github.com/getpaseo/paseo),
+Copyright (c) 2025-present Mohamed Boudra, licensed under the Apache License,
+Version 2.0. The license text is in the LICENSE file.
+
+It is based on Paseo v0.22.3. The original source of every Paseo release this
+product was built from is kept unmodified on the "vendor/paseo" branch of
+https://github.com/Leehyunbin0131/dgpt-studio. Every file that differs from that
+branch was changed by D:GPT Studio. To list those files:
+
+    git diff --stat vendor/paseo main
+
+D:GPT Studio is not affiliated with or endorsed by Paseo, its author, or Daegu
+University. The name "Paseo" is used only to state the origin of the source.

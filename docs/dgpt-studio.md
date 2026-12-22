@@ -7,6 +7,42 @@
 - **다른 프로바이더는 지우지 않고 숨깁니다.** 파일을 지우면 Paseo 새 버전을 병합할 때마다 충돌합니다.
 - **우리 코드는 새 파일에 둡니다.** Paseo 파일에는 연결에 필요한 최소한만 고칩니다.
 - **Paseo 이름과 로고는 제품에 쓰지 않습니다.** 출처를 밝히는 문장에만 씁니다.
+- **화면에 보이지 않는 이름은 그대로 둡니다.** `@getpaseo/*`, `PASEO_*` 환경 변수, `paseo.json`, 컴포넌트 이름이 여기에 듭니다. 바꾸면 병합 충돌만 늘어납니다.
+
+## 이름과 주소
+
+값은 `packages/protocol/src/brand.ts`와 `packages/desktop/electron-builder.yml`에 있습니다. 데스크톱 스크립트가 쓰는 파일 이름은 `packages/desktop/scripts/package-names.js`에 있습니다. Paseo와 같은 컴퓨터에 설치해도 서로 겹치지 않게 골랐습니다.
+
+| 항목                        | 값                                                      |
+| --------------------------- | ------------------------------------------------------- |
+| 제품 이름                   | `D:GPT Studio`                                          |
+| 파일 이름(macOS, Windows)   | `DGPT Studio` (`:`는 파일 이름에 쓸 수 없음)            |
+| 명령어, Linux 실행 파일     | `dgpt-studio`                                           |
+| 앱 ID                       | `io.github.leehyunbin0131.dgpt-studio`                  |
+| 데이터 폴더                 | `~/.dgpt-studio`                                        |
+| 앱 설정 폴더(Linux)         | `~/.config/dgpt-studio`                                 |
+| 데몬 포트                   | `4787` (Paseo는 `6767`)                                 |
+| 링크                        | `dgpt-studio://`                                        |
+| 업데이트, 릴리스 노트, 신고 | `Leehyunbin0131/dgpt-studio` (저장소가 공개되어야 동작) |
+| 오케스트레이션 스킬         | `dgpt-studio`, `dgpt-studio-*`                          |
+
+문구는 `scripts/brand/rebrand.mjs`가 한꺼번에 바꿉니다. 우리 문구에서 Paseo 자체를 가리킬 때는 `upstream Paseo`라고 씁니다. 그러면 스크립트가 건드리지 않습니다. 아이콘은 `scripts/brand/build-icons.mjs`가 D:GPT 로고로 모두 다시 그립니다.
+
+앱 이름이나 `packages/app/app.config.js`를 바꾼 뒤에는 `npx expo export --clear`로 Metro 캐시를 비우고 빌드합니다. 그러지 않으면 예전 이름이 화면 번들에 남습니다.
+
+### 숨긴 기능
+
+Paseo가 운영하는 서버나 문서에 기대는 기능입니다. 지우지 않고 숨겼습니다.
+
+| 기능                     | 다시 켜는 방법                                                    |
+| ------------------------ | ----------------------------------------------------------------- |
+| 릴레이로 원격 연결       | `config.json`의 `daemon.relay.endpoint`에 우리 릴레이 주소를 넣음 |
+| 플러그인 갤러리 둘러보기 | 환경 변수 `PASEO_PLUGIN_REGISTRY`에 레지스트리 주소를 넣음        |
+| 휴대폰 앱 안내           | `brand.ts`의 `HAS_MOBILE_APP`                                     |
+| 도움말 문서 링크         | `brand.ts`의 `docsUrl`                                            |
+| Hub 명령                 | `packages/cli/src/cli.ts`에서 숨김 해제                           |
+
+`packages/website`, `nix/`, `docker/`, `assets/brand/`, 번역된 README는 Paseo의 것을 그대로 두었습니다. 제품에는 들어가지 않습니다.
 
 ## Paseo 새 버전 받기
 
@@ -19,7 +55,14 @@ TREE=$(git rev-parse 'FETCH_HEAD^{tree}')
 COMMIT=$(git commit-tree "$TREE" -p vendor/paseo -m "vendor: import Paseo $V")
 git branch -f vendor/paseo "$COMMIT"
 git switch main && git merge vendor/paseo
+node scripts/brand/rebrand.mjs           # 새로 들어온 문구의 이름 바꾸기
+node scripts/brand/rebrand.mjs --check   # 남은 이름이 없는지 확인
 ```
+
+- 문구 때문에 충돌하면 Paseo 쪽을 받고 `rebrand.mjs`를 다시 실행합니다.
+- `README.md`, `NOTICE`, `docs/releases.md`, 아이콘은 우리 쪽을 남깁니다.
+- 바뀐 문구를 인용하는 테스트가 실패하면 `node scripts/brand/rebrand.mjs <테스트 파일>`로 그 파일만 바꿉니다.
+- `NOTICE`에 적힌 Paseo 버전을 고칩니다.
 
 현재 기준은 v0.22.3(`065d94f59e1d684b2290a5cd95860081164ada4e`)입니다.
 
@@ -28,7 +71,7 @@ git switch main && git merge vendor/paseo
 Paseo는 Apache License 2.0입니다. 배포할 때 다음을 지킵니다.
 
 - `LICENSE`와 저작권 표시를 유지합니다.
-- 수정한 Paseo 파일에는 수정했다는 표시를 남깁니다.
+- 수정한 Paseo 파일에는 수정했다는 표시를 남깁니다. `NOTICE`가 이 역할을 하고, `LICENSE`와 함께 앱에 들어갑니다.
 - 동봉하는 `dgpt`의 라이선스도 함께 넣습니다.
 
 ## 확인된 사실 (2026-12-22)
@@ -91,8 +134,9 @@ npm run build:desktop -- --publish never --linux dir --x64
 
 ## 할 일
 
-1. **브랜딩**: 이름, 아이콘, 앱 ID, 업데이트 주소를 바꿉니다. 시작점은 `packages/desktop/electron-builder.yml`과 `packages/desktop/package.json`입니다. `paseo.sh`와 `getpaseo/paseo`를 가리키는 링크도 정리합니다.
-2. **D:GPT 기본 연결**: `dgpt` 프로바이더를 기본값으로 넣고 나머지를 숨깁니다. 관련 파일은 `packages/protocol/src/provider-manifest.ts`, `packages/protocol/src/terminal-profiles.ts`, `packages/server/src/server/agent/provider-registry.ts`입니다.
+1. ~~**브랜딩**~~: 끝났습니다(2026-12-22). Windows와 macOS에서는 아직 확인하지 않았습니다.
+2. **D:GPT 기본 연결**: `dgpt` 프로바이더를 기본값으로 넣고 나머지를 숨깁니다. 관련 파일은 `packages/protocol/src/provider-manifest.ts`, `packages/protocol/src/terminal-profiles.ts`, `packages/server/src/server/agent/provider-registry.ts`입니다. OpenCode를 끄면 사용자 OpenCode 설정 폴더에 `paseo-managed-bridge`가 설치되지 않는지도 확인합니다. 그 폴더는 Paseo와 함께 쓰는 자리입니다.
 3. **API 키 입력**: 첫 실행 안내의 제공자 단계(`packages/app/src/onboarding/internal/steps/providers-step.tsx`)를 `sk-dgpt-...` 키 입력으로 바꿉니다.
 4. **`dgpt` 동봉**: 플랫폼별 실행 파일을 설치 파일에 넣습니다(압축 46~59MB).
 5. **CI**: 저장소의 GitHub Actions는 꺼 두었습니다. Paseo의 워크플로에는 `main` 푸시만으로 웹사이트 배포나 Docker 빌드가 시작되는 것이 있습니다. 필요한 것만 고친 뒤 켭니다.
+6. **배포 준비**: 저장소를 공개하고 버전 번호를 정합니다. 지금은 Paseo와 같은 0.22.3이고, 플러그인이 요구하는 `requirements.paseo`를 이 번호와 비교합니다. Nightly 채널은 CI가 만들어야 쓸 수 있습니다.
