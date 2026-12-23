@@ -50,6 +50,8 @@ import {
 import { setupDarwinCompositorWatchdog } from "./window/compositor-watchdog/index.js";
 import { reloadWhenRendererExits } from "./window/renderer-recovery.js";
 import { showWindowWhenReady } from "./window/show-when-ready.js";
+import { createBackgroundMode } from "./window/background-mode.js";
+import { createBackgroundTray } from "./window/background-tray.js";
 import { resolveDesktopWindowChromeMode, windowChromeModeArgument } from "./window/chrome.js";
 import { registerDialogHandlers, showExternalProtocolPrompt } from "./features/dialogs.js";
 import { createExternalProtocolPolicy } from "./features/external-protocol-policy.js";
@@ -893,6 +895,17 @@ const ownedDesktopWindows = createOwnedWindowRegistry<BrowserWindow>({
   webContentsId: (win) => win.webContents.id,
   isDestroyed: (win) => win.isDestroyed(),
 });
+const backgroundMode = createBackgroundMode({
+  keepRunningOnClose: async () => (await getDesktopSettingsStore().get()).window.keepRunningOnClose,
+  createTray: ({ open }) =>
+    createBackgroundTray({
+      appName: APP_NAME,
+      iconPath: getWindowIconPath(),
+      open,
+      quit: () => app.quit(),
+    }),
+  onError: (error) => log.error("[background] failed to keep running in the background", error),
+});
 
 async function createWindow(
   options: {
@@ -986,6 +999,10 @@ async function createWindow(
   setupWindowResizeEvents(mainWindow);
   if (windowStateStore) {
     setupWindowStatePersistence(mainWindow, windowStateStore);
+  }
+  // macOS already keeps an app without windows running, with its Dock icon to reopen it.
+  if (process.platform !== "darwin") {
+    backgroundMode.manage(mainWindow);
   }
   setupDefaultContextMenu(mainWindow, {
     onOpenLink: (url) => {
@@ -1190,10 +1207,14 @@ function setupSingleInstanceLock(): boolean {
     });
     log.info("[open-project] second-instance openProjectPath:", openProjectPath);
     // Relaunching the app (CLI `paseo [path]`, double-click, etc.) opens a new
-    // window rather than focusing the existing one. Wait for bootstrap (not just
+    // window rather than focusing the existing one, unless the app is in the
+    // background: then it brings the hidden window back. Wait for bootstrap (not just
     // app.whenReady) so the protocol + IPC handlers exist before the window loads.
     void bootstrapComplete
-      .then(() => desktopWindowOwner.openAdditional({ pendingProjectPath: openProjectPath }))
+      .then(() => {
+        if (!openProjectPath && backgroundMode.reveal()) return undefined;
+        return desktopWindowOwner.openAdditional({ pendingProjectPath: openProjectPath });
+      })
       .catch((error) => {
         log.error("[window] failed to create window from second-instance", error);
       });
@@ -1391,6 +1412,7 @@ electronAutoUpdater.on("before-quit-for-update", () => {
   log.info("[auto-updater] before-quit-for-update", { currentVersion: app.getVersion() });
   quitLifecycle.handleBeforeQuitForUpdate();
 });
+app.on("before-quit", backgroundMode.handleQuitStarted);
 app.on("before-quit", quitLifecycle.handleBeforeQuit);
 registerExternalQuitSignals({ signals: process, quit: () => app.quit() });
 

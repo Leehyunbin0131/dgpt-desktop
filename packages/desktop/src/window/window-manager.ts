@@ -312,6 +312,11 @@ export function setupWindowStatePersistence(win: BrowserWindow, store: WindowSta
   win.on("maximize", saveNow);
   win.on("unmaximize", saveNow);
   win.on("close", flushFinal);
+  // Closing can hide the window instead (see background-mode.ts). Once it is back,
+  // its next close is a final one again.
+  win.on("show", () => {
+    flushed = false;
+  });
   app.on("before-quit", flushFinal);
 
   win.on("closed", () => {

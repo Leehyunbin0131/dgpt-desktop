@@ -3095,6 +3095,11 @@ export const ko: TranslationResources = {
         description: "시작 가이드를 다시 엽니다",
         action: "보기",
       },
+      keepRunningOnClose: {
+        label: "창을 닫아도 계속 실행",
+        description:
+          "마지막 창을 닫아도 D:GPT와 에이전트가 시스템 트레이에서 계속 실행됩니다. 완전히 끄려면 트레이 메뉴에서 종료하세요",
+      },
       pluginExecutionBypass: {
         label: "확인 없이 플러그인 실행",
         description:

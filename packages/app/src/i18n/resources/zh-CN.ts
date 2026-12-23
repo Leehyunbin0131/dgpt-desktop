@@ -3038,6 +3038,11 @@ export const zhCN: TranslationResources = {
         description: "重新打开欢迎指南",
         action: "显示",
       },
+      keepRunningOnClose: {
+        label: "关闭窗口后继续运行",
+        description:
+          "关闭最后一个窗口后，D:GPT 及其智能体会继续在系统托盘中运行。如需退出，请使用托盘菜单",
+      },
       pluginExecutionBypass: {
         label: "无需询问直接运行插件",
         description: "任何已连接的主机都可以在 D:GPT 内运行插件代码，并访问您的其他主机",

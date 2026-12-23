@@ -14,6 +14,10 @@ export interface DesktopSettings {
   notifications: {
     playSound: boolean;
   };
+  window: {
+    /** Windows and Linux: closing the last window leaves the app running in the tray. */
+    keepRunningOnClose: boolean;
+  };
   daemon: {
     manageBuiltInDaemon: boolean;
     keepRunningAfterQuit: boolean;
@@ -24,6 +28,7 @@ interface DesktopSettingsPatch {
   releaseChannel?: AppReleaseChannel;
   updates?: Partial<DesktopSettings["updates"]>;
   notifications?: Partial<DesktopSettings["notifications"]>;
+  window?: Partial<DesktopSettings["window"]>;
   daemon?: Partial<DesktopSettings["daemon"]>;
 }
 
@@ -40,6 +45,9 @@ export const DEFAULT_DESKTOP_SETTINGS: DesktopSettings = {
   },
   notifications: {
     playSound: true,
+  },
+  window: {
+    keepRunningOnClose: true,
   },
   daemon: {
     manageBuiltInDaemon: true,
@@ -86,6 +94,7 @@ function parseStoredSettings(raw: unknown): StoredDesktopSettings {
   if (!isRecord(raw)) return buildDefaultSettings();
   const rawUpdates = isRecord(raw.updates) ? raw.updates : undefined;
   const rawNotifications = isRecord(raw.notifications) ? raw.notifications : undefined;
+  const rawWindow = isRecord(raw.window) ? raw.window : undefined;
   const rawDaemon = isRecord(raw.daemon) ? raw.daemon : undefined;
   const releaseChannel =
     coerceReleaseChannel(raw.releaseChannel) ?? DEFAULT_DESKTOP_SETTINGS.releaseChannel;
@@ -95,6 +104,9 @@ function parseStoredSettings(raw: unknown): StoredDesktopSettings {
   const playSound =
     (rawNotifications ? coerceBoolean(rawNotifications.playSound) : null) ??
     DEFAULT_DESKTOP_SETTINGS.notifications.playSound;
+  const keepRunningOnClose =
+    (rawWindow ? coerceBoolean(rawWindow.keepRunningOnClose) : null) ??
+    DEFAULT_DESKTOP_SETTINGS.window.keepRunningOnClose;
   const manageBuiltInDaemon =
     (rawDaemon ? coerceBoolean(rawDaemon.manageBuiltInDaemon) : null) ??
     DEFAULT_DESKTOP_SETTINGS.daemon.manageBuiltInDaemon;
@@ -112,6 +124,10 @@ function parseStoredSettings(raw: unknown): StoredDesktopSettings {
     notifications: {
       ...rawNotifications,
       playSound,
+    },
+    window: {
+      ...rawWindow,
+      keepRunningOnClose,
     },
     daemon: {
       ...rawDaemon,
@@ -154,6 +170,7 @@ function buildDefaultSettings(): StoredDesktopSettings {
     releaseChannel: DEFAULT_DESKTOP_SETTINGS.releaseChannel,
     updates: { ...DEFAULT_DESKTOP_SETTINGS.updates },
     notifications: { ...DEFAULT_DESKTOP_SETTINGS.notifications },
+    window: { ...DEFAULT_DESKTOP_SETTINGS.window },
     daemon: { ...DEFAULT_DESKTOP_SETTINGS.daemon },
   };
 }
@@ -174,6 +191,7 @@ function toDesktopSettings(stored: StoredDesktopSettings): DesktopSettings {
     releaseChannel: stored.releaseChannel,
     updates: { mode: stored.updates.mode },
     notifications: { playSound: stored.notifications.playSound },
+    window: { keepRunningOnClose: stored.window.keepRunningOnClose },
     daemon: {
       manageBuiltInDaemon: stored.daemon.manageBuiltInDaemon,
       keepRunningAfterQuit: stored.daemon.keepRunningAfterQuit,
@@ -203,6 +221,13 @@ function coerceDesktopSettingsPatch(input: unknown): DesktopSettingsPatch {
     const playSound = coerceBoolean(input.notifications.playSound);
     if (playSound !== null) {
       patch.notifications = { playSound };
+    }
+  }
+
+  if (isRecord(input.window)) {
+    const keepRunningOnClose = coerceBoolean(input.window.keepRunningOnClose);
+    if (keepRunningOnClose !== null) {
+      patch.window = { keepRunningOnClose };
     }
   }
 
@@ -254,6 +279,7 @@ function mergeDesktopSettings(
     releaseChannel: patch.releaseChannel ?? current.releaseChannel,
     updates: { ...current.updates, ...patch.updates },
     notifications: { ...current.notifications, ...patch.notifications },
+    window: { ...current.window, ...patch.window },
     daemon: { ...current.daemon, ...patch.daemon },
   };
 }

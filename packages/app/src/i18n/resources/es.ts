@@ -3080,6 +3080,11 @@ export const es: TranslationResources = {
         description: "Volver a abrir la guía de bienvenida",
         action: "Mostrar",
       },
+      keepRunningOnClose: {
+        label: "Seguir en ejecución al cerrar la ventana",
+        description:
+          "Al cerrar la última ventana, D:GPT y sus agentes siguen en ejecución en la bandeja del sistema. Para salir, usa el menú de la bandeja",
+      },
       pluginExecutionBypass: {
         label: "Ejecutar plugins sin preguntar",
         description:

@@ -3084,6 +3084,11 @@ export const ar: TranslationResources = {
         description: "أعد تشغيل دليل الترحيب",
         action: "عرض",
       },
+      keepRunningOnClose: {
+        label: "متابعة التشغيل بعد إغلاق النافذة",
+        description:
+          "عند إغلاق آخر نافذة، يستمر D:GPT ووكلاؤه في العمل في علبة النظام. للإنهاء، استخدم قائمة علبة النظام",
+      },
       pluginExecutionBypass: {
         label: "تشغيل الإضافات دون سؤال",
         description:
