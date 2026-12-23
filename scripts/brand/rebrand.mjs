@@ -2,7 +2,8 @@
 // Comments and identifiers are left alone. Run it after merging `vendor/paseo`.
 //
 //   node scripts/brand/rebrand.mjs             rewrite the product's sources in place
-//   node scripts/brand/rebrand.mjs --check     list what is still unbranded and exit 1
+//   node scripts/brand/rebrand.mjs --check     list what is still unbranded and exit 1. Also finds
+//                                              Paseo's logo drawn in code, to replace by hand
 //   node scripts/brand/rebrand.mjs <file>...   rewrite these files only, for tests that quote us
 //
 // Tests are left out by default: most say "Paseo" as a plain fixture, and touching them would
@@ -19,6 +20,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const PACKAGES = ["app", "cli", "client", "desktop", "plugin", "protocol", "server"];
 const CODE_FILE = /\.(?:[cm]?[jt]s|tsx)$/;
 const TRANSLATIONS = "packages/app/src/i18n/resources/";
+// Where the outline of Paseo's logo starts: the current logo, the one with the name, the old logo.
+const PASEO_LOGO_PATHS = ["M456.84 526.11", "M98.68 115.98", "M291.495 91.399"];
 const TEST_FILE = /\.test\.|\/(?:test|tests|test-utils|test-fixtures|fixtures|daemon-e2e)\//;
 
 function productFiles() {
@@ -40,6 +43,10 @@ function isText(node) {
     ts.isTemplateMiddleOrTemplateTail(node) ||
     ts.isJsxText(node)
   );
+}
+
+export function hasPaseoLogo(source) {
+  return PASEO_LOGO_PATHS.some((outline) => source.includes(outline));
 }
 
 export function rebrandSource(fileName, source) {
@@ -68,14 +75,20 @@ function main() {
   const check = process.argv.includes("--check");
   const named = process.argv.slice(2).filter((argument) => argument !== "--check");
   const changed = [];
+  const logos = [];
   for (const file of named.length > 0 ? named : productFiles()) {
     const absolute = path.resolve(ROOT, file);
     const source = readFileSync(absolute, "utf8");
+    if (hasPaseoLogo(source)) logos.push(file);
     if (!/paseo/i.test(source)) continue;
     const result = CODE_FILE.test(file) ? rebrandSource(file, source) : rebrandSkill(source);
     if (result === source) continue;
     changed.push(file);
     if (!check) writeFileSync(absolute, result);
+  }
+  if (logos.length > 0) {
+    console.error(`Paseo's logo in ${logos.length} files:\n${logos.join("\n")}`);
+    process.exitCode = 1;
   }
   if (check && changed.length > 0) {
     console.error(`Unbranded text in ${changed.length} files:\n${changed.join("\n")}`);

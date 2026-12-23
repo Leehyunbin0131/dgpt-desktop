@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
-import { rebrandSource } from "./rebrand.mjs";
+import { hasPaseoLogo, rebrandSource } from "./rebrand.mjs";
 import { rebrandSkill, rebrandText } from "./rules.mjs";
 
 test("names the product", () => {
@@ -52,6 +53,13 @@ test("rewrites text but not comments or identifiers", () => {
     'import { x } from "@getpaseo/cli";\n// Paseo\nconst Paseo = "D:GPT Studio";\n',
   );
   assert.equal(rebrandSource("a.tsx", "<Text>Open Paseo</Text>"), "<Text>Open D:GPT Studio</Text>");
+});
+
+test("recognizes Paseo's logo", () => {
+  const read = (file) => readFileSync(new URL(`../../${file}`, import.meta.url), "utf8");
+  assert.equal(hasPaseoLogo(read("assets/brand/marks/paseo-black.svg")), true);
+  assert.equal(hasPaseoLogo(read("assets/brand/lockups/paseo-black.svg")), true);
+  assert.equal(hasPaseoLogo(read("packages/app/src/components/icons/paseo-logo.tsx")), false);
 });
 
 test("is stable when run twice", () => {
