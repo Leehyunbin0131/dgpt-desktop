@@ -3,11 +3,7 @@ name: Android APK Release
 run-name: ${{ github.event.inputs.nightly_version && format('Android Nightly {0}', github.event.inputs.nightly_version) || github.event_name == 'workflow_dispatch' && format('Android APK Release {0}', github.event.inputs.tag) || format('Android APK Release {0}', github.ref_name) }}
 
 on:
-  push:
-    tags:
-      - "v*"
-      - "!v*-nightly.*"
-      - "android-v*"
+  # Automatic triggers disabled in D:GPT Studio.
   workflow_dispatch:
     inputs:
       tag:

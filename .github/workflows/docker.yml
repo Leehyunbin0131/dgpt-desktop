@@ -1,11 +1,7 @@
 name: Docker
 
 on:
-  push:
-    branches: [main]
-    tags:
-      - "v*"
-      - "!v*-nightly.*"
+  # Automatic triggers disabled in D:GPT Studio.
   workflow_dispatch:
     inputs:
       paseo_version:

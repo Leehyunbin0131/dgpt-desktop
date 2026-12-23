@@ -3,10 +3,7 @@ name: NPM Release
 run-name: ${{ inputs.nightly_version && format('NPM Nightly {0}', inputs.nightly_version) || github.event_name == 'workflow_dispatch' && 'NPM Canary' || format('NPM Release {0}', github.ref_name) }}
 
 on:
-  push:
-    tags:
-      - "v*"
-      - "!v*-nightly.*"
+  # Automatic triggers disabled in D:GPT Studio.
   workflow_dispatch:
     inputs:
       package:

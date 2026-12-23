@@ -9,7 +9,14 @@ function isNotFoundError(error) {
   return String(error?.stderr ?? "").includes("HTTP 404");
 }
 
-export function getGitHubRelease(repo, tag, execFileSync = nodeExecFileSync) {
+const DEFAULT_TITLE_PREFIX = "Paseo";
+
+export function getGitHubRelease(
+  repo,
+  tag,
+  execFileSync = nodeExecFileSync,
+  { titlePrefix = DEFAULT_TITLE_PREFIX } = {},
+) {
   try {
     return parseJson(
       execFileSync("gh", ["api", `repos/${repo}/releases/tags/${tag}`], {
@@ -21,7 +28,7 @@ export function getGitHubRelease(repo, tag, execFileSync = nodeExecFileSync) {
     if (!isNotFoundError(error)) {
       throw error;
     }
-    const expectedName = `Paseo ${tag}`;
+    const expectedName = `${titlePrefix} ${tag}`;
     const output = execFileSync(
       "gh",
       [
@@ -48,6 +55,7 @@ export function getReleaseLookupTag(release) {
 function parseArgs(argv) {
   let repo = "";
   let tag = "";
+  let titlePrefix = DEFAULT_TITLE_PREFIX;
   let cleanupDuplicates = false;
   for (let index = 0; index < argv.length; index += 1) {
     if (argv[index] === "--repo") {
@@ -56,23 +64,28 @@ function parseArgs(argv) {
     } else if (argv[index] === "--tag") {
       tag = argv[index + 1] ?? "";
       index += 1;
+    } else if (argv[index] === "--title-prefix") {
+      titlePrefix = argv[index + 1] ?? "";
+      index += 1;
     } else if (argv[index] === "--cleanup-duplicates") {
       cleanupDuplicates = true;
     } else {
       throw new Error(`Unknown argument: ${argv[index]}`);
     }
   }
-  if (!repo || !tag) {
-    throw new Error("Usage: node scripts/github-release.mjs --repo <owner/repo> --tag <tag>");
+  if (!repo || !tag || !titlePrefix) {
+    throw new Error(
+      "Usage: node scripts/github-release.mjs --repo <owner/repo> --tag <tag> [--title-prefix <prefix>]",
+    );
   }
-  return { cleanupDuplicates, repo, tag };
+  return { cleanupDuplicates, repo, tag, titlePrefix };
 }
 
 if (isMainModule(import.meta.url)) {
-  const { cleanupDuplicates, repo, tag } = parseArgs(process.argv.slice(2));
+  const { cleanupDuplicates, repo, tag, titlePrefix } = parseArgs(process.argv.slice(2));
   let release = null;
   for (let attempt = 0; attempt < 5 && !release; attempt += 1) {
-    release = getGitHubRelease(repo, tag);
+    release = getGitHubRelease(repo, tag, nodeExecFileSync, { titlePrefix });
     if (!release && attempt < 4) {
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1_000);
     }
@@ -81,7 +94,7 @@ if (isMainModule(import.meta.url)) {
     process.exitCode = 1;
   } else {
     if (cleanupDuplicates && release.draft === true) {
-      const expectedName = `Paseo ${tag}`;
+      const expectedName = `${titlePrefix} ${tag}`;
       const duplicateIds = nodeExecFileSync(
         "gh",
         [
