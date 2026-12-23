@@ -600,9 +600,61 @@ function readIfExists(filePath) {
   return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : null;
 }
 
+function captureWindowsProcessList() {
+  const script = [
+    "$procs = Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'DGPT|dgpt|paseo|node|electron' }",
+    "Write-Output 'PID PPID NAME CMDLINE'",
+    "foreach ($p in $procs) { Write-Output ($p.ProcessId.ToString() + ' ' + $p.ParentProcessId + ' ' + $p.Name + ' ' + $p.CommandLine) }",
+    "Add-Type @'",
+    "using System;",
+    "using System.Collections.Generic;",
+    "using System.Runtime.InteropServices;",
+    "using System.Text;",
+    "public static class WinDiag {",
+    "  public delegate bool EnumProc(IntPtr hWnd, IntPtr lParam);",
+    '  [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc lpEnumFunc, IntPtr lParam);',
+    '  [DllImport("user32.dll")] public static extern bool EnumChildWindows(IntPtr hWndParent, EnumProc lpEnumFunc, IntPtr lParam);',
+    '  [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr hWnd, StringBuilder lpString, int nMaxCount);',
+    '  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);',
+    "  public static string DumpWindows(HashSet<uint> pids) {",
+    "    var sb = new StringBuilder();",
+    "    EnumWindows((h, _) => {",
+    "      uint pid; GetWindowThreadProcessId(h, out pid);",
+    "      if (!pids.Contains(pid)) return true;",
+    "      var title = new StringBuilder(1024); GetWindowText(h, title, title.Capacity);",
+    '      if (title.Length > 0) sb.AppendLine("WINDOW pid=" + pid + ": " + title);',
+    "      EnumChildWindows(h, (ch, __) => {",
+    "        var ct = new StringBuilder(4096); GetWindowText(ch, ct, ct.Capacity);",
+    '        if (ct.Length > 0) sb.AppendLine("  CHILD pid=" + pid + ": " + ct);',
+    "        return true;",
+    "      }, IntPtr.Zero);",
+    "      return true;",
+    "    }, IntPtr.Zero);",
+    "    return sb.ToString();",
+    "  }",
+    "}",
+    "'@",
+    "$pidSet = [System.Collections.Generic.HashSet[uint32]]::new()",
+    "foreach ($p in $procs) { [void]$pidSet.Add([uint32]$p.ProcessId) }",
+    "$winText = [WinDiag]::DumpWindows($pidSet)",
+    "if ($winText) { Write-Output '--- WINDOWS ---'; Write-Output $winText }",
+  ].join("\n");
+  const encoded = Buffer.from(script, "utf16le").toString("base64");
+  const result = spawnSync(
+    "powershell.exe",
+    ["-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
+    { encoding: "utf8", timeout: 10_000 },
+  );
+  if (result.error) {
+    return `<powershell error: ${result.error.message}>`;
+  }
+  const output = [result.stdout?.trim(), result.stderr?.trim()].filter(Boolean).join("\n");
+  return output || `<powershell exited ${result.status}>`;
+}
+
 function captureProcessList() {
   if (process.platform === "win32") {
-    return null;
+    return captureWindowsProcessList();
   }
 
   const result = spawnSync("ps", ["-axo", "pid,ppid,%cpu,%mem,rss,state,comm,args"], {
@@ -674,6 +726,9 @@ function captureDarwinSamples(artifactDir, processList) {
 function filterRelevantProcesses(processList) {
   if (!processList) {
     return null;
+  }
+  if (process.platform === "win32") {
+    return processList;
   }
 
   const lines = processList.split(/\r?\n/);
