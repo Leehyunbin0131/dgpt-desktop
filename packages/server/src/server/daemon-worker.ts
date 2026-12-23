@@ -9,7 +9,7 @@ import type { DaemonLifecycleIntent } from "./bootstrap.js";
 import { getProcessDiagnostics } from "./process-diagnostics.js";
 import { publishWorkerOwnerEndpoint } from "./worker-owner-endpoint.js";
 
-process.title = "D:GPT Studio Daemon";
+process.title = "D:GPT Daemon";
 
 type SupervisorLifecycleMessage =
   | {

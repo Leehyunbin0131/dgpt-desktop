@@ -1730,7 +1730,7 @@ export class TerminalKeepUnsupportedError extends Error {
 
   constructor(target: string, version: string | null) {
     super(
-      `The daemon at ${target}${version ? ` (v${version})` : ""} closes terminals when it stops. Update it first, or run \`dgpt-studio daemon stop\` to stop it and close them.`,
+      `The daemon at ${target}${version ? ` (v${version})` : ""} closes terminals when it stops. Update it first, or run \`dgpt-desktop daemon stop\` to stop it and close them.`,
     );
     this.name = "TerminalKeepUnsupportedError";
     this.version = version;
@@ -5055,15 +5055,13 @@ export class DaemonClientCore {
       options.sourceAgentId &&
       this.lastServerInfoMessage?.features?.agentMessageProvenance !== true
     ) {
-      throw new Error("Update the D:GPT Studio host to send messages with agent provenance.");
+      throw new Error("Update the D:GPT host to send messages with agent provenance.");
     }
     if (
       options.sourceAgentServerId &&
       this.lastServerInfoMessage?.features?.agentMessageBatching !== true
     ) {
-      throw new Error(
-        "Update the D:GPT Studio host to send messages with a qualified agent address.",
-      );
+      throw new Error("Update the D:GPT host to send messages with a qualified agent address.");
     }
     const activeTurnBehavior = this.activeTurnBehaviorForHost(options);
     const requestId = this.createRequestId();
@@ -5112,7 +5110,7 @@ export class DaemonClientCore {
     options: SwitchAgentProviderOptions,
   ): Promise<SwitchAgentProviderResult> {
     if (this.lastServerInfoMessage?.features?.providerSwitching !== true) {
-      throw new Error("Update the D:GPT Studio host to switch providers in an existing chat.");
+      throw new Error("Update the D:GPT host to switch providers in an existing chat.");
     }
     // An older host drops the field and switches right away, so require the queue.
     if (options.activeTurnBehavior === "queue") this.assertAgentMessageQueueSupported();
@@ -5176,7 +5174,7 @@ export class DaemonClientCore {
         this.lastServerInfoMessage?.features?.nonAgentMessageQueue !== true
       ) {
         throw new Error(
-          "Update the D:GPT Studio host to queue a message behind a running turn without an agent sender.",
+          "Update the D:GPT host to queue a message behind a running turn without an agent sender.",
         );
       }
       return requested;
@@ -5187,7 +5185,7 @@ export class DaemonClientCore {
     // goes out as the host's own agent default and a real steer needs an update.
     if (requested === "steer")
       throw new Error(
-        "Update the D:GPT Studio host to steer a running turn from an agent. Leave the behavior out to queue the message, or use interrupt.",
+        "Update the D:GPT host to steer a running turn from an agent. Leave the behavior out to queue the message, or use interrupt.",
       );
     return requested === "interrupt" ? "interrupt" : undefined;
   }

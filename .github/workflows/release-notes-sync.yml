@@ -1,7 +1,7 @@
 name: Release Notes Sync
 
 on:
-  # Automatic triggers disabled in D:GPT Studio.
+  # Automatic triggers disabled in D:GPT for Desktop.
   workflow_dispatch:
     inputs:
       tag:

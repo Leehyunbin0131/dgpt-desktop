@@ -115,7 +115,7 @@ describe("desktop-updates helpers", () => {
     const { buildMacAppleSiliconDownloadUrl } = await loadModuleForPlatform("web");
 
     expect(buildMacAppleSiliconDownloadUrl("v0.1.64")).toBe(
-      "https://github.com/Leehyunbin0131/dgpt-studio/releases/download/v0.1.64/DGPT-Studio-0.1.64-arm64.dmg",
+      "https://github.com/Leehyunbin0131/dgpt-desktop/releases/download/v0.1.64/DGPT-for-Desktop-0.1.64-arm64.dmg",
     );
     expect(buildMacAppleSiliconDownloadUrl(null)).toBeNull();
   });
@@ -131,16 +131,16 @@ describe("desktop-updates helpers", () => {
     const { buildNightlyChangesUrl } = await loadModuleForPlatform("web");
 
     expect(buildNightlyChangesUrl("0.21.8-nightly.20261218.1")).toBe(
-      "https://github.com/Leehyunbin0131/dgpt-studio/releases/tag/v0.21.8-nightly.20261218.1",
+      "https://github.com/Leehyunbin0131/dgpt-desktop/releases/tag/v0.21.8-nightly.20261218.1",
     );
     expect(buildNightlyChangesUrl("v0.21.8-nightly.20261218.1")).toBe(
-      "https://github.com/Leehyunbin0131/dgpt-studio/releases/tag/v0.21.8-nightly.20261218.1",
+      "https://github.com/Leehyunbin0131/dgpt-desktop/releases/tag/v0.21.8-nightly.20261218.1",
     );
     expect(buildNightlyChangesUrl("0.21.7")).toBe(
-      "https://github.com/Leehyunbin0131/dgpt-studio/releases",
+      "https://github.com/Leehyunbin0131/dgpt-desktop/releases",
     );
     expect(buildNightlyChangesUrl(null)).toBe(
-      "https://github.com/Leehyunbin0131/dgpt-studio/releases",
+      "https://github.com/Leehyunbin0131/dgpt-desktop/releases",
     );
   });
 

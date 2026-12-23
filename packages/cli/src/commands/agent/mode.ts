@@ -40,7 +40,7 @@ export interface AgentModeOptions extends CommandOptions {
 const missingModeError = (): CommandError => ({
   code: "MISSING_ARGUMENT",
   message: "Mode argument required unless --list is specified",
-  details: "Usage: dgpt-studio agent mode <id> <mode> | dgpt-studio agent mode --list <id>",
+  details: "Usage: dgpt-desktop agent mode <id> <mode> | dgpt-desktop agent mode --list <id>",
 });
 
 // This command returns two different data shapes (set result vs mode list).
@@ -70,7 +70,7 @@ export async function runModeCommand(
       const error: CommandError = {
         code: "AGENT_NOT_FOUND",
         message: `No agent found matching: ${id}`,
-        details: "Use `dgpt-studio ls` to list available agents",
+        details: "Use `dgpt-desktop ls` to list available agents",
       };
       throw error;
     }
@@ -120,7 +120,7 @@ export async function runModeCommand(
       const error: CommandError = {
         code: "DAEMON_NOT_RUNNING",
         message: `Cannot connect to daemon at ${host}: ${message}`,
-        details: "Start the daemon with: dgpt-studio daemon start",
+        details: "Start the daemon with: dgpt-desktop daemon start",
       };
       throw error;
     }

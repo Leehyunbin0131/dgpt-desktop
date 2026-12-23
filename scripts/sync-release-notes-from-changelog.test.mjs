@@ -292,28 +292,28 @@ test("keeps the sections in view when an entry has no highlights", () => {
 test("matches draft releases using a custom title prefix", () => {
   const calls = [];
   const release = getGitHubRelease(
-    "Leehyunbin0131/dgpt-studio",
+    "Leehyunbin0131/dgpt-desktop",
     "v0.22.3",
     (command, args) => {
       calls.push({ command, args });
-      if (args[1] === "repos/Leehyunbin0131/dgpt-studio/releases/tags/v0.22.3") {
+      if (args[1] === "repos/Leehyunbin0131/dgpt-desktop/releases/tags/v0.22.3") {
         throw notFoundError();
       }
-      if (args[1] === "repos/Leehyunbin0131/dgpt-studio/releases?per_page=100") {
-        assert.match(args[3], /"D:GPT Studio v0\.22\.3"/);
+      if (args[1] === "repos/Leehyunbin0131/dgpt-desktop/releases?per_page=100") {
+        assert.match(args[3], /"D:GPT for Desktop v0\.22\.3"/);
         return JSON.stringify([
           {
             id: 42,
             draft: true,
-            name: "D:GPT Studio v0.22.3",
+            name: "D:GPT for Desktop v0.22.3",
             tag_name: "v0.22.3",
-            html_url: "https://github.com/Leehyunbin0131/dgpt-studio/releases/tag/untagged-dgpt",
+            html_url: "https://github.com/Leehyunbin0131/dgpt-desktop/releases/tag/untagged-dgpt",
           },
         ]);
       }
       throw new Error(`Unexpected gh call: ${command} ${args.join(" ")}`);
     },
-    { titlePrefix: "D:GPT Studio" },
+    { titlePrefix: "D:GPT for Desktop" },
   );
 
   assert.equal(release?.id, 42);

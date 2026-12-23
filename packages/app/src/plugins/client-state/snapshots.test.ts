@@ -22,7 +22,7 @@ describe("plugin context snapshots", () => {
     expect(snapshot).toMatchObject({
       id: "workspace-1",
       projectId: "project-1",
-      projectDisplayName: "D:GPT Studio",
+      projectDisplayName: "D:GPT",
       projectRootPath: "/repo/paseo",
       directory: "/repo/paseo/review",
       projectKind: "git",
@@ -174,7 +174,7 @@ describe("sidebar entity snapshots", () => {
     const normalized = normalizeWorkspaceDescriptor({
       id: "workspace-meta",
       projectId: "project-1",
-      projectDisplayName: "D:GPT Studio",
+      projectDisplayName: "D:GPT",
       projectRootPath: "/repo/paseo",
       workspaceDirectory: "/repo/paseo/review",
       projectKind: "git",

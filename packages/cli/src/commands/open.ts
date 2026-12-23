@@ -25,7 +25,7 @@ function findDesktopApp(): string | null {
     const candidates = [
       `/opt/${PRODUCT_FILE_NAME}/${PRODUCT_SLUG}`,
       `/usr/bin/${PRODUCT_SLUG}`,
-      path.join(homedir(), "Applications", "DGPT-Studio.AppImage"),
+      path.join(homedir(), "Applications", "DGPT-for-Desktop.AppImage"),
     ];
 
     for (const candidate of candidates) {
@@ -76,14 +76,12 @@ function spawnDetached(command: string, args: string[]): void {
 
 function launchDesktop(args: string[]): void {
   if (process.env.PASEO_DESKTOP_CLI === "1") {
-    throw new Error("Cannot open D:GPT Studio while running in desktop CLI passthrough mode.");
+    throw new Error("Cannot open D:GPT while running in desktop CLI passthrough mode.");
   }
 
   const desktopApp = findDesktopApp();
   if (!desktopApp) {
-    throw new Error(
-      `D:GPT Studio desktop app not found. Install it from ${REPOSITORY_URL}/releases`,
-    );
+    throw new Error(`D:GPT app not found. Install it from ${REPOSITORY_URL}/releases`);
   }
 
   if (process.platform === "darwin") {

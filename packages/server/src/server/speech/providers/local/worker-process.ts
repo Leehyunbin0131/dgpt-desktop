@@ -6,7 +6,7 @@ import type {
 } from "./worker-protocol.js";
 import { LocalSpeechWorkerRuntime } from "./worker-runtime.js";
 
-process.title = "D:GPT Studio Voice";
+process.title = "D:GPT Voice";
 
 const logger = pino({
   level: process.env.PASEO_LOG_LEVEL ?? "info",

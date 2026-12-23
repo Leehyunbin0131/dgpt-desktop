@@ -70,7 +70,7 @@ function bundle(platform, options) {
 
 describe("bundleDgptIntoResources", () => {
   test.each([
-    ["darwin", ["DGPT Studio.app", "Contents", "Resources"], "dgpt", "dgpt"],
+    ["darwin", ["DGPT for Desktop.app", "Contents", "Resources"], "dgpt", "dgpt"],
     ["linux", ["resources"], "dgpt", "dgpt"],
     ["win32", ["resources"], "dgpt.exe", "dgpt.cmd"],
   ])("fills the %s resources", async (platform, resources, executable, shim) => {

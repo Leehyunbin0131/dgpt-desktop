@@ -910,7 +910,7 @@ describe("uninstallSkills", () => {
   it("leaves the skill folders of an installed Paseo alone", async () => {
     const retired = (LEGACY_SKILL_NAMES as string[]).splice(0);
     try {
-      await writeBundleSkill(sandbox.targets.sourceDir, "dgpt-studio", { "SKILL.md": "v1" });
+      await writeBundleSkill(sandbox.targets.sourceDir, "dgpt-desktop", { "SKILL.md": "v1" });
       for (const name of ["paseo", "paseo-loop"]) {
         await writeOnDiskSkillToAllTargets(sandbox.targets, name, { "SKILL.md": "from-paseo" });
       }

@@ -21,10 +21,10 @@ describe("collectAgentWorkingDirectorySuggestions", () => {
     expect(results).toEqual(["/Users/me/project-alpha", "/Users/me/project-beta"]);
   });
 
-  it("excludes D:GPT Studio-owned worktree paths", () => {
+  it("excludes D:GPT-owned worktree paths", () => {
     const results = collectAgentWorkingDirectorySuggestions([
       {
-        cwd: "/Users/me/repo/.dgpt-studio/worktrees/feature-a",
+        cwd: "/Users/me/repo/.dgpt-desktop/worktrees/feature-a",
         createdAt: new Date("2026-02-12T10:00:00.000Z"),
       },
       {
@@ -32,7 +32,7 @@ describe("collectAgentWorkingDirectorySuggestions", () => {
         createdAt: new Date("2026-02-10T10:00:00.000Z"),
       },
       {
-        cwd: "C:\\Users\\me\\repo\\.dgpt-studio\\worktrees\\feature-b",
+        cwd: "C:\\Users\\me\\repo\\.dgpt-desktop\\worktrees\\feature-b",
         createdAt: new Date("2026-02-11T10:00:00.000Z"),
       },
     ]);

@@ -728,7 +728,7 @@ export function createWorkerTerminalManager(
     // A v7 worker cannot retain manual titles or answer this request. Its other operations stay usable.
     if (worker.protocolVersion < 8) {
       throw new TerminalRenameUnsupportedError(
-        "This terminal was started by an older D:GPT Studio worker. Open a new terminal to rename it.",
+        "This terminal was started by an older D:GPT worker. Open a new terminal to rename it.",
       );
     }
     const renamed = await sendRequest({ type: "setTitle", terminalId: id, title: manualTitle });

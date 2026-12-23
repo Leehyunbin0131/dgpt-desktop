@@ -1532,7 +1532,9 @@ if (require.main === module) {
   const appIndex = process.argv.indexOf("--app");
   const appPath = appIndex >= 0 ? process.argv[appIndex + 1] : null;
   if (!appPath) {
-    process.stderr.write("Usage: node smoke-packaged-desktop-app.js --app <DGPT Studio.app>\n");
+    process.stderr.write(
+      "Usage: node smoke-packaged-desktop-app.js --app <DGPT for Desktop.app>\n",
+    );
     process.exit(2);
   }
 

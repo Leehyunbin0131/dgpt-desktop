@@ -76,7 +76,7 @@ function terminalPasswordPrompt(): PromptPassword {
   if (!process.stdin.isTTY) {
     throw createCommandError(
       "PASSWORD_TTY_REQUIRED",
-      "dgpt-studio daemon set-password needs a terminal to read the password",
+      "dgpt-desktop daemon set-password needs a terminal to read the password",
       "Run it in an interactive terminal, or set PASEO_PASSWORD in the daemon's environment instead.",
     );
   }
@@ -152,7 +152,7 @@ export async function setDaemonPasswordInConfig(
     paseoHome,
     newPassword === null ? null : hashDaemonPassword(newPassword),
   );
-  const restartCommand = `dgpt-studio daemon restart --home ${JSON.stringify(paseoHome)}`;
+  const restartCommand = `dgpt-desktop daemon restart --home ${JSON.stringify(paseoHome)}`;
   const isRemove = newPassword === null;
   const baseLine = isRemove
     ? `Password removed from ${configPath}`
@@ -286,7 +286,7 @@ export async function runSetPasswordCommand(
         throw createCommandError(
           "DAEMON_UPDATE_REQUIRED",
           "Remote daemon does not support live password updates",
-          "Update the remote daemon or run dgpt-studio daemon set-password directly on that host.",
+          "Update the remote daemon or run dgpt-desktop daemon set-password directly on that host.",
         );
       }
       // Older running daemon does not support live password management; write config.json and advise restart.

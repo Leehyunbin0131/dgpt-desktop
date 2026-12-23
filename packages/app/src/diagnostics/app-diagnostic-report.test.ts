@@ -73,7 +73,7 @@ function makeSnapshot(host: HostProfile): HostRuntimeSnapshot {
 }
 
 describe("app diagnostics report", () => {
-  test("reports whether the connected daemon is managed by D:GPT Studio", () => {
+  test("reports whether the connected daemon is managed by D:GPT", () => {
     const report = formatServerInfoSection({
       status: "server_info",
       serverId: "srv-desktop-managed",
@@ -177,7 +177,7 @@ describe("app diagnostics report", () => {
         "/tmp/paseo-secret.sock",
         "\\\\.\\pipe\\paseo-secret",
         "password=tcp-password",
-        "dgpt-studio://pairing-secret",
+        "dgpt-desktop://pairing-secret",
         `route=${otherRouteId}`,
         `route: directTcp`,
         `routeId: ${otherRouteId}`,

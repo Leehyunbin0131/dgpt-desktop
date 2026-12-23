@@ -795,7 +795,7 @@ export function createPaseoApi(
   const workspaceListeners = new Set<PaseoWorkspaceUpdateHandler>();
   const lifetime = new AbortController();
   const own = <T extends { release(): Promise<void> }>(create: () => T): T => {
-    if (lifetime.signal.aborted) throw new Error("D:GPT Studio API is disposed");
+    if (lifetime.signal.aborted) throw new Error("D:GPT API is disposed");
     const handle = create();
     handles.add(handle);
     const release = handle.release.bind(handle);
@@ -806,14 +806,14 @@ export function createPaseoApi(
     return handle;
   };
   const listenAgents = (handler: PaseoAgentUpdateHandler) => {
-    if (lifetime.signal.aborted) throw new Error("D:GPT Studio API is disposed");
+    if (lifetime.signal.aborted) throw new Error("D:GPT API is disposed");
     agentListeners.add(handler);
     return () => {
       agentListeners.delete(handler);
     };
   };
   const listenWorkspaces = (handler: PaseoWorkspaceUpdateHandler) => {
-    if (lifetime.signal.aborted) throw new Error("D:GPT Studio API is disposed");
+    if (lifetime.signal.aborted) throw new Error("D:GPT API is disposed");
     workspaceListeners.add(handler);
     return () => {
       workspaceListeners.delete(handler);
@@ -1490,7 +1490,7 @@ async function waitForProvidersReady(
 
   try {
     await observation.ready;
-    if (signal.aborted) throw new Error("D:GPT Studio API is disposed");
+    if (signal.aborted) throw new Error("D:GPT API is disposed");
     return await new Promise<PaseoProviderSnapshotResult>((resolve, reject) => {
       let settled = false;
       let requestId: string | null = null;
@@ -1532,7 +1532,7 @@ async function waitForProvidersReady(
           finish({ ...update, requestId });
         },
       });
-      const abort = () => fail(new Error("D:GPT Studio API is disposed"));
+      const abort = () => fail(new Error("D:GPT API is disposed"));
       signal.addEventListener("abort", abort, { once: true });
 
       const timeout = setTimeout(() => {

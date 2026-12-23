@@ -27,7 +27,7 @@ export const pluginSettings = {
     clientExecution: {
       promptTitle: "السماح للإضافة بالعمل في هذا التطبيق؟",
       promptDescription:
-        "تشغّل هذه الإضافة تعليمات برمجية غير معزولة داخل D:GPT Studio ويمكنها الوصول إلى المضيفين المتصلين. اسمح فقط بالإضافات التي تثق بها.",
+        "تشغّل هذه الإضافة تعليمات برمجية غير معزولة داخل D:GPT ويمكنها الوصول إلى المضيفين المتصلين. اسمح فقط بالإضافات التي تثق بها.",
       pluginLabel: "الإضافة",
       hostLabel: "المضيف",
       queueProgress: "{{step}} من {{total}}",
@@ -110,7 +110,7 @@ export const pluginSettings = {
     clientExecution: {
       promptTitle: "¿Permitir este plugin en la app?",
       promptDescription:
-        "Este plugin ejecuta código sin aislamiento en D:GPT Studio y puede acceder a tus hosts conectados. Permite solo plugins de confianza.",
+        "Este plugin ejecuta código sin aislamiento en D:GPT y puede acceder a tus hosts conectados. Permite solo plugins de confianza.",
       pluginLabel: "Plugin",
       hostLabel: "Host",
       queueProgress: "{{step}} de {{total}}",
@@ -208,7 +208,7 @@ export const pluginSettings = {
     clientExecution: {
       promptTitle: "Autoriser ce plugin dans l’app ?",
       promptDescription:
-        "Ce plugin exécute du code sans isolation dans D:GPT Studio et peut atteindre vos hôtes connectés. N’autorisez que les plugins fiables.",
+        "Ce plugin exécute du code sans isolation dans D:GPT et peut atteindre vos hôtes connectés. N’autorisez que les plugins fiables.",
       pluginLabel: "Plugin",
       hostLabel: "Hôte",
       queueProgress: "{{step}} sur {{total}}",
@@ -292,7 +292,7 @@ export const pluginSettings = {
     clientExecution: {
       promptTitle: "このアプリでプラグインを許可しますか？",
       promptDescription:
-        "このプラグインは D:GPT Studio 内で分離されずにコードを実行し、接続中のホストにアクセスできます。信頼できるプラグインのみ許可してください。",
+        "このプラグインは D:GPT 内で分離されずにコードを実行し、接続中のホストにアクセスできます。信頼できるプラグインのみ許可してください。",
       pluginLabel: "プラグイン",
       hostLabel: "ホスト",
       queueProgress: "{{step}} / {{total}}",
@@ -376,7 +376,7 @@ export const pluginSettings = {
     clientExecution: {
       promptTitle: "이 앱에서 플러그인 실행을 허용할까요?",
       promptDescription:
-        "이 플러그인은 D:GPT Studio 내에서 격리 없이 코드를 실행하며 연결된 호스트에 접근할 수 있습니다. 신뢰하는 플러그인만 허용하세요.",
+        "이 플러그인은 D:GPT 내에서 격리 없이 코드를 실행하며 연결된 호스트에 접근할 수 있습니다. 신뢰하는 플러그인만 허용하세요.",
       pluginLabel: "플러그인",
       hostLabel: "호스트",
       queueProgress: "{{step}} / {{total}}",
@@ -459,7 +459,7 @@ export const pluginSettings = {
     clientExecution: {
       promptTitle: "Permitir plugin neste app?",
       promptDescription:
-        "Este plugin executa código sem isolamento no D:GPT Studio e pode acessar seus hosts conectados. Permita apenas plugins confiáveis.",
+        "Este plugin executa código sem isolamento no D:GPT e pode acessar seus hosts conectados. Permita apenas plugins confiáveis.",
       pluginLabel: "Plugin",
       hostLabel: "Host",
       queueProgress: "{{step}} de {{total}}",
@@ -547,7 +547,7 @@ export const pluginSettings = {
     clientExecution: {
       promptTitle: "Разрешить плагин в этом приложении?",
       promptDescription:
-        "Этот плагин выполняет код в D:GPT Studio без изоляции и может обращаться к подключённым хостам. Разрешайте только доверенные плагины.",
+        "Этот плагин выполняет код в D:GPT без изоляции и может обращаться к подключённым хостам. Разрешайте только доверенные плагины.",
       pluginLabel: "Плагин",
       hostLabel: "Хост",
       queueProgress: "{{step}} из {{total}}",
@@ -644,7 +644,7 @@ export const pluginSettings = {
     clientExecution: {
       promptTitle: "允许在此应用中运行此插件？",
       promptDescription:
-        "此插件会在 D:GPT Studio 中以无隔离方式运行代码，并可访问你已连接的主机。仅允许你信任的插件。",
+        "此插件会在 D:GPT 中以无隔离方式运行代码，并可访问你已连接的主机。仅允许你信任的插件。",
       pluginLabel: "插件",
       hostLabel: "主机",
       queueProgress: "{{step}} / {{total}}",

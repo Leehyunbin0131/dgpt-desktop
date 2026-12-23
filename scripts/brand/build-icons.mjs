@@ -1,4 +1,4 @@
-// Draws every D:GPT Studio icon from the D:GPT logo. It takes the place of Paseo's
+// Draws every D:GPT for Desktop icon from the D:GPT logo. It takes the place of Paseo's
 // assets/brand/build-app-icons.mjs, whose container encoders and tile sizes it follows.
 //
 //   node scripts/brand/build-icons.mjs

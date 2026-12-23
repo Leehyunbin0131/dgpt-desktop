@@ -173,7 +173,7 @@ function buildWorkerExitMessage(params: {
     process.platform === "darwin" ? "daemon.log and macOS DiagnosticReports" : "daemon.log";
   const stderr = params.stderrTail
     ? ` Last stderr: ${truncateStart(params.stderrTail, USER_ERROR_STDERR_MAX_CHARS)}`
-    : ` Check ${crashLogs} for D:GPT Studio Voice crash details.`;
+    : ` Check ${crashLogs} for D:GPT Voice crash details.`;
   return `Local speech worker exited (${formatExitStatus(params.code, params.signal)})${pending}.${stderr}`;
 }
 

@@ -36,7 +36,7 @@ const heartbeatDeleteSchema: OutputSchema<HeartbeatDeleteRow> = {
 function requireCallerAgentId(): string {
   const agentId = process.env.PASEO_AGENT_ID?.trim();
   if (!agentId) {
-    throw new Error("Heartbeat commands must run inside a D:GPT Studio agent");
+    throw new Error("Heartbeat commands must run inside a D:GPT agent");
   }
   return agentId;
 }

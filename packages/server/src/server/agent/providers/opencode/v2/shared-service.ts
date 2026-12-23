@@ -145,7 +145,7 @@ function validateBridgeAddress(
   const hostname = new URL(selection.server.url).hostname;
   if (bridge && selection.kind === "explicit" && !advertised && !isLocalOpenCodeHost(hostname))
     throw new Error(
-      "Remote OpenCode requires PASEO_OPENCODE_BRIDGE_URL pointing to a reachable D:GPT Studio bridge tunnel and the D:GPT Studio plugin installed on the server",
+      "Remote OpenCode requires PASEO_OPENCODE_BRIDGE_URL pointing to a reachable D:GPT bridge tunnel and the D:GPT plugin installed on the server",
     );
 }
 
@@ -175,7 +175,7 @@ export function bridgeBindings(
         });
       } catch (error) {
         throw new Error(
-          `Cannot connect the D:GPT Studio tool bridge to OpenCode. Install the plugin from ${pluginDirectory ?? "D:GPT Studio's runtime directory"} and configure a reachable bridge URL: ${error instanceof Error ? error.message : String(error)}`,
+          `Cannot connect the D:GPT tool bridge to OpenCode. Install the plugin from ${pluginDirectory ?? "D:GPT's runtime directory"} and configure a reachable bridge URL: ${error instanceof Error ? error.message : String(error)}`,
           { cause: error },
         );
       }
@@ -184,7 +184,7 @@ export function bridgeBindings(
       // An OpenCode older than 2.0.29, or a plugin from an older Paseo, ignores MCP tools.
       if (bridge.hasMcpTools(sessionId) && output?.features?.mcpTools !== true)
         throw new Error(
-          `This OpenCode server cannot run the agent's MCP servers. Update OpenCode to 2.0.29 or newer${pluginDirectory ? `, install the D:GPT Studio plugin from ${pluginDirectory}, and restart the server` : ""}.`,
+          `This OpenCode server cannot run the agent's MCP servers. Update OpenCode to 2.0.29 or newer${pluginDirectory ? `, install the D:GPT plugin from ${pluginDirectory}, and restart the server` : ""}.`,
         );
     },
     unbindSession: async (sessionId, cwd) => {

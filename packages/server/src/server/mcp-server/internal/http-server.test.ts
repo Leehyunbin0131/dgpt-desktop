@@ -284,7 +284,7 @@ describe("MCP Server routes", () => {
       `Bearer resource_metadata="${ORIGIN}/.well-known/oauth-protected-resource"`,
     );
     expect(await missing.json()).toMatchObject({
-      error_description: "Sign in to D:GPT Studio first.",
+      error_description: "Sign in to D:GPT first.",
     });
 
     const refused = await fetch(`${base}/mcp`, { method: "POST", headers: bearer(token.token) });
@@ -332,7 +332,7 @@ describe("MCP Server routes", () => {
       resource: `${ORIGIN}/mcp`,
       authorization_servers: [ORIGIN],
       bearer_methods_supported: ["header"],
-      resource_name: "D:GPT Studio",
+      resource_name: "D:GPT",
     });
     const resourceForPath = await fetch(`${base}/.well-known/oauth-protected-resource/mcp`);
     expect(await resourceForPath.json()).toMatchObject({ resource: `${ORIGIN}/mcp` });

@@ -874,7 +874,7 @@ function judgeRewindEvidence(
   }
   const isPrefix = providerPromptIds.every((id, index) => keys[index] === id);
   if (!isPrefix) {
-    return { kind: "unknown", reason: "The provider history differs from D:GPT Studio's" };
+    return { kind: "unknown", reason: "The provider history differs from D:GPT's" };
   }
   if (providerPromptIds.length === keys.length) return { kind: "unchanged" };
   const target = known.findIndex((prompt) => prompt.messageId === intent.messageId);

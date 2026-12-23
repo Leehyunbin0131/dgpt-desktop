@@ -41,7 +41,7 @@ describe("resolveDgptBinary", () => {
   });
 
   test("finds the binary from PASEO_CLI, in the resources folder before its own folder", () => {
-    const env = { PASEO_CLI: "/opt/app/resources/bin/dgpt-studio" };
+    const env = { PASEO_CLI: "/opt/app/resources/bin/dgpt-desktop" };
     const inResources = "/opt/app/resources/dgpt/dgpt";
     const sibling = "/opt/app/resources/bin/dgpt";
 
@@ -55,7 +55,7 @@ describe("resolveDgptBinary", () => {
   });
 
   test("ignores a relative PASEO_CLI, which would depend on the working directory", () => {
-    expect(resolve(["dgpt/dgpt", "dgpt"], { env: { PASEO_CLI: "dgpt-studio" } })).toBe("dgpt");
+    expect(resolve(["dgpt/dgpt", "dgpt"], { env: { PASEO_CLI: "dgpt-desktop" } })).toBe("dgpt");
   });
 
   test("looks for dgpt.exe on Windows", () => {
@@ -72,7 +72,7 @@ describe("resolveDgptBinary", () => {
     expect(
       resolve([shipped], {
         ...windows,
-        env: { PASEO_CLI: "C:\\D GPT\\resources\\bin\\dgpt-studio.cmd" },
+        env: { PASEO_CLI: "C:\\D GPT\\resources\\bin\\dgpt-desktop.cmd" },
       }),
     ).toBe(shipped);
     expect(resolve([], windows)).toBe("dgpt");

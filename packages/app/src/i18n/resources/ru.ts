@@ -312,8 +312,7 @@ export const ru: TranslationResources = {
     errors: {
       removePluginCommandAttachments: "Чтобы выполнить /{{command}}, удалите вложения.",
       failedToSend: "Не удалось отправить сообщение",
-      sendConnectionLost:
-        "Соединение прервано. D:GPT Studio не удалось подтвердить отправку сообщения.",
+      sendConnectionLost: "Соединение прервано. D:GPT не удалось подтвердить отправку сообщения.",
       failedToCreateAgent: "Не удалось создать агента.",
       noHostSelected: "Хост не выбран",
       initialPromptRequired: "Необходим инициализирующий промпт",
@@ -486,8 +485,7 @@ export const ru: TranslationResources = {
       details: "Подробности",
     },
     dictation: {
-      insecureContext:
-        "Чтобы использовать микрофон, откройте D:GPT Studio по HTTPS или на localhost.",
+      insecureContext: "Чтобы использовать микрофон, откройте D:GPT по HTTPS или на localhost.",
       unsupported: "Диктовка недоступна в этом браузере.",
       noMicrophone: "Подключите микрофон и попробуйте снова.",
       permissionDenied: "Разрешите доступ к микрофону и попробуйте снова.",
@@ -635,7 +633,7 @@ export const ru: TranslationResources = {
       copied: "Скопировано",
     },
     linkActions: {
-      openInPaseo: "Открыть в D:GPT Studio",
+      openInPaseo: "Открыть в D:GPT",
       openInDefaultBrowser: "Открыть в браузере по умолчанию",
       openInExternalApp: "Открыть во внешнем приложении",
       copyLink: "Копировать ссылку",
@@ -1135,7 +1133,7 @@ export const ru: TranslationResources = {
           updateCurrent: "Обновление недоступно: эта ветка уже синхронизирована с {{baseRef}}.",
           mergePrNoGithub: "Слияние PR сейчас недоступно: GitHub не подключён.",
           archiveNotWorktree:
-            "Архивирование недоступно: это рабочее пространство не было создано как worktree D:GPT Studio.",
+            "Архивирование недоступно: это рабочее пространство не было создано как worktree D:GPT.",
           mergePrNoForge: "Слияние {{noun}} сейчас недоступно: {{brand}} не подключён.",
           mergePrMissing: "Слияние PR недоступно: PR ещё не создан.",
           mergePrDraft: "Слияние PR недоступно: PR всё ещё является черновиком.",
@@ -1547,7 +1545,7 @@ export const ru: TranslationResources = {
       discord: "Discord",
       github: "Создать issue на GitHub",
       whatsNew: "Что нового",
-      appName: "D:GPT Studio",
+      appName: "D:GPT",
     },
     sections: {
       search: "Поиск",
@@ -1573,7 +1571,7 @@ export const ru: TranslationResources = {
       confirmations: {
         removeTitle: "Удалить проект?",
         removeMessage:
-          "Удалить проект «{{projectName}}»?\n\nПроект будет удалён из D:GPT Studio. Файлы на диске не будут изменены.",
+          "Удалить проект «{{projectName}}»?\n\nПроект будет удалён из D:GPT. Файлы на диске не будут изменены.",
         removeMessageWithWorkspaces:
           "Удалить проект «{{projectName}}»?\n\nБудут архивированы {{workspaces}} и закрыты терминалы. Файлы на диске не будут изменены.",
         removeMessageWithAgents:
@@ -1581,9 +1579,9 @@ export const ru: TranslationResources = {
         removeMessageWithRunningAgents:
           "Удалить проект «{{projectName}}»?\n\nБудут архивированы {{workspaces}} и остановлено: {{runningAgents}} (с архивацией {{agents}} и закрытием терминалов). Файлы на диске не будут изменены.",
         removeMessageDisposingWorktrees:
-          "Удалить проект «{{projectName}}»?\n\nБудут архивированы {{workspaces}}, закрыты терминалы и удалены worktree D:GPT Studio. Папка проекта не будет изменена.",
+          "Удалить проект «{{projectName}}»?\n\nБудут архивированы {{workspaces}}, закрыты терминалы и удалены worktree D:GPT. Папка проекта не будет изменена.",
         removeMessageDisposingWorktreesWithAgents:
-          "Удалить проект «{{projectName}}»?\n\nБудут архивированы {{workspaces}} и {{agents}}, закрыты терминалы и удалены worktree D:GPT Studio. Папка проекта не будет изменена.",
+          "Удалить проект «{{projectName}}»?\n\nБудут архивированы {{workspaces}} и {{agents}}, закрыты терминалы и удалены worktree D:GPT. Папка проекта не будет изменена.",
         removeMessageWithWarnings: "Удалить проект «{{projectName}}»?\n\n{{warnings}}",
         workspaceCount_one: "{{count}} рабочее пространство",
         workspaceCount_few: "{{count}} рабочих пространства",
@@ -1765,7 +1763,7 @@ export const ru: TranslationResources = {
       close: "Закрыть окно",
     },
     quitting: {
-      title: "Завершение работы D:GPT Studio...",
+      title: "Завершение работы D:GPT...",
       detail: "Остановка локального демона.",
     },
     daemon: {
@@ -1780,20 +1778,20 @@ export const ru: TranslationResources = {
       },
       management: {
         title: "Управление встроенным демоном",
-        hint: "Разрешить D:GPT Studio запускать и останавливать встроенный демон",
+        hint: "Разрешить D:GPT запускать и останавливать встроенный демон",
         pauseTitle: "Приостановить встроенный демон",
         pauseMessage:
           "Это немедленно остановит встроенный демон. Запущенные агенты и терминалы, подключенные к встроенному демону, будут остановлены.",
         pauseAndStop: "Приостановить управление и остановить демон",
         registrationFailed:
-          "Встроенный демон запущен, но D:GPT Studio не удалось сохранить подключение к localhost. Выключите и снова включите управление демоном или добавьте localhost вручную.",
+          "Встроенный демон запущен, но D:GPT не удалось сохранить подключение к localhost. Выключите и снова включите управление демоном или добавьте localhost вручную.",
         pausedStopFailed:
-          "Встроенное управление демоном было приостановлено, но D:GPT Studio не смог остановить демон.",
+          "Встроенное управление демоном было приостановлено, но D:GPT не смог остановить демон.",
         updateFailed: "Не удалось изменить настройки управления встроенным демоном.",
       },
       keepRunning: {
         title: "Продолжать работу демона после выхода",
-        hint: "Демон продолжит работать после выхода из D:GPT Studio",
+        hint: "Демон продолжит работать после выхода из D:GPT",
       },
       logs: {
         title: "Файл журнала",
@@ -1808,7 +1806,7 @@ export const ru: TranslationResources = {
       fullStatus: {
         title: "Полный статус",
         modalTitle: "Статус демона",
-        hint: "Выполняет команду `dgpt-studio daemon status` и показывает результат",
+        hint: "Выполняет команду `dgpt-desktop daemon status` и показывает результат",
         view: "Посмотреть статус",
         copied: "Статус скопирован в буфер обмена.",
         fetchFailed: "Не удалось получить статус демона: {{message}}",
@@ -1882,7 +1880,7 @@ export const ru: TranslationResources = {
     },
     rosetta: {
       title: "Загрузите сборку Apple Silicon",
-      runningIntel: "Вы используете сборку D:GPT Studio для Intel через Rosetta на Apple Silicon.",
+      runningIntel: "Вы используете сборку D:GPT для Intel через Rosetta на Apple Silicon.",
       highCpu:
         "Из-за этого процессор сильно загружен. Чтобы устранить проблему, скачайте сборку для Apple Silicon.",
       download: "Скачать",
@@ -1927,7 +1925,7 @@ export const ru: TranslationResources = {
         microphone: "Состояние микрофона ещё не проверялось.",
       },
       testNotification: {
-        title: "Тест уведомлений D:GPT Studio",
+        title: "Тест уведомлений D:GPT",
         body: "Если вы это видите, уведомления на рабочем столе работают.",
         notDelivered:
           "Уведомление не доставлено. Проверьте раздел «Уведомления» в системных настройках.",
@@ -1937,15 +1935,15 @@ export const ru: TranslationResources = {
     integrations: {
       cli: {
         statusFailed: "Не удалось проверить состояние установки CLI.",
-        installFailed: "Не удалось установить D:GPT Studio CLI.",
-        uninstallFailed: "Не удалось удалить D:GPT Studio CLI.",
+        installFailed: "Не удалось установить D:GPT for Desktop CLI.",
+        uninstallFailed: "Не удалось удалить D:GPT for Desktop CLI.",
         keptForeign:
-          "Команда dgpt-studio, установленная не D:GPT Studio, оставлена. Чтобы удалить её, сделайте это вручную.",
+          "Команда dgpt-desktop, установленная не D:GPT, оставлена. Чтобы удалить её, сделайте это вручную.",
       },
     },
   },
   rootError: {
-    title: "В D:GPT Studio возникла проблема.",
+    title: "В D:GPT возникла проблема.",
     body: "Попробуйте перезагрузить приложение. Если ошибка повторится, приложите приведённые ниже сведения к отчёту.",
     details: "Подробности",
   },
@@ -2029,7 +2027,7 @@ export const ru: TranslationResources = {
   },
   onboarding: {
     setup: {
-      title: "D:GPT Studio",
+      title: "D:GPT",
       stepCounter: "Шаг {{current}} из {{total}}",
       skip: "Пропустить настройку",
       continue: "Продолжить",
@@ -2037,7 +2035,7 @@ export const ru: TranslationResources = {
       steps: {
         appearance: {
           label: "Оформление",
-          title: "Добро пожаловать в D:GPT Studio",
+          title: "Добро пожаловать в D:GPT",
           description: "Начнём с выбора оформления",
         },
         providers: {
@@ -2066,7 +2064,7 @@ export const ru: TranslationResources = {
         },
         orchestration: {
           label: "Оркестрация",
-          title: "Дайте агентам доступ к D:GPT Studio",
+          title: "Дайте агентам доступ к D:GPT",
           description:
             "Разрешите агентам создавать рабочие пространства и общаться с другими агентами",
         },
@@ -2074,13 +2072,13 @@ export const ru: TranslationResources = {
           label: "Мобильный",
           title: "Агенты всегда под рукой",
           description:
-            "Полнофункциональное нативное мобильное приложение позволяет управлять любым компьютером с D:GPT Studio с телефона",
+            "Полнофункциональное нативное мобильное приложение позволяет управлять любым компьютером с D:GPT с телефона",
           appStore: "App Store",
           googlePlay: "Google Play",
         },
       },
     },
-    title: "Добро пожаловать в D:GPT Studio",
+    title: "Добро пожаловать в D:GPT",
     subtitle: "Подключите компьютер, чтобы начать",
     actions: {
       settings: "Настройки",
@@ -2329,10 +2327,10 @@ export const ru: TranslationResources = {
       description: "Сохранённый пароль был отклонён этим хостом.",
     },
     updateRequired: {
-      title: "Обновите D:GPT Studio для подключения",
-      incompatibleDescription: "Для этого хоста требуется более новая версия D:GPT Studio.",
+      title: "Обновите D:GPT для подключения",
+      incompatibleDescription: "Для этого хоста требуется более новая версия D:GPT.",
       unsupportedAuthDescription:
-        "Этот хост требует способ входа, который не поддерживается этой версией D:GPT Studio.",
+        "Этот хост требует способ входа, который не поддерживается этой версией D:GPT.",
     },
     pairingRequired: {
       title: "Требуется сопряжение",
@@ -2383,7 +2381,7 @@ export const ru: TranslationResources = {
       keyChanged: {
         title: "Идентификатор хоста изменился",
         description:
-          "Эта ссылка использует тот же ID хоста, что и «{{label}}», но другой ключ шифрования. Так бывает, если вы сбросили D:GPT Studio на этой машине, или если кто-то пытается выдать себя за ваш хост.",
+          "Эта ссылка использует тот же ID хоста, что и «{{label}}», но другой ключ шифрования. Так бывает, если вы сбросили D:GPT на этой машине, или если кто-то пытается выдать себя за ваш хост.",
         passwordNote:
           "Замена удалит сохранённый пароль этого хоста. Продолжайте, только если вы сами сбросили этот хост.",
         savedKeyLabel: "Сохранённый ключ",
@@ -2454,7 +2452,7 @@ export const ru: TranslationResources = {
     },
     remoteSsh: {
       title: "Удалённый SSH",
-      helper: "Подключитесь к демону D:GPT Studio на удалённом хосте.",
+      helper: "Подключитесь к демону D:GPT на удалённом хосте.",
       fields: {
         target: "Хост SSH",
         password: "Пароль демона",
@@ -2518,7 +2516,7 @@ export const ru: TranslationResources = {
       enableDescription:
         "Ретранслятор позволяет этому устройству подключаться откуда угодно. Трафик сопряжения защищён сквозным шифрованием.",
       relayDocs: "Как работает ретранслятор",
-      relayDocsAccessibility: "Узнать, как работает ретранслятор D:GPT Studio",
+      relayDocsAccessibility: "Узнать, как работает ретранслятор D:GPT",
       enableRelay: "Включить ретранслятор",
       enablingRelay: "Включение ретранслятора...",
       notNow: "Не сейчас",
@@ -2526,9 +2524,9 @@ export const ru: TranslationResources = {
         "Без ретранслятора подключайтесь напрямую через TCP, Tailscale или другую VPN. QR-код создаваться не будет.",
       tailscaleDocs: "Настроить Tailscale",
       tailscaleDocsAccessibility: "Узнать, как подключиться через Tailscale",
-      updateRequired: "Обновите хост, чтобы включить ретранслятор из D:GPT Studio.",
+      updateRequired: "Обновите хост, чтобы включить ретранслятор из D:GPT.",
       unavailable: "Данные для сопряжения недоступны.",
-      hint: "Отсканируйте этот QR-код с помощью D:GPT Studio на телефоне или скопируйте ссылку ниже.",
+      hint: "Отсканируйте этот QR-код с помощью D:GPT на телефоне или скопируйте ссылку ниже.",
       securityWarning:
         "Обращайтесь с этой ссылкой для сопряжения как с паролем. Любой, у кого она есть, может получить доступ к этому демону.",
       passwordProtected:
@@ -2566,7 +2564,7 @@ export const ru: TranslationResources = {
   serviceUrl: {
     title: "Открыть URL сервиса",
     message: "Открыть {{url}}?",
-    inPaseo: "В D:GPT Studio",
+    inPaseo: "В D:GPT",
     externalBrowser: "Внешний браузер",
     dontAskAgain: "Больше не спрашивать",
   },
@@ -2624,7 +2622,7 @@ export const ru: TranslationResources = {
         alwaysUseFilename: "Всегда использовать для {{filename}}",
         option: "{{title}} — {{owner}}",
         builtin: {
-          owner: "D:GPT Studio",
+          owner: "D:GPT",
           markdown: "Markdown",
           html: "HTML",
           image: "Изображение",
@@ -2722,8 +2720,8 @@ export const ru: TranslationResources = {
       other: "использованы другие инструменты ({{count}})",
     },
     paseoCalls: {
-      one: "выполнен {{count}} вызов D:GPT Studio",
-      other: "выполнены вызовы D:GPT Studio ({{count}})",
+      one: "выполнен {{count}} вызов D:GPT",
+      other: "выполнены вызовы D:GPT ({{count}})",
     },
     and: "и",
   },
@@ -2897,7 +2895,7 @@ export const ru: TranslationResources = {
       backToHosts: "Назад к хостам",
       routesTitle: "Как подключается это устройство",
       routesInfo:
-        "Сохранённые маршруты, по которым это устройство подключается к хосту. D:GPT Studio выбирает самый быстрый.",
+        "Сохранённые маршруты, по которым это устройство подключается к хосту. D:GPT выбирает самый быстрый.",
       addRoute: "Добавить маршрут",
       activeRoute: "Активный",
     },
@@ -3008,7 +3006,7 @@ export const ru: TranslationResources = {
       send: "Отправить",
       sending: "Отправка...",
       sentTitle: "Тестовое уведомление отправлено",
-      sentDescription: "D:GPT Studio передал уведомление операционной системе.",
+      sentDescription: "D:GPT передал уведомление операционной системе.",
       sendFailedTitle: "Не удалось отправить тестовое уведомление",
     },
     hostSections: {
@@ -3031,15 +3029,15 @@ export const ru: TranslationResources = {
     metadataGeneration: {
       title: "Генерация метаданных",
       description:
-        "Выберите модель и инструкции, которые D:GPT Studio будет использовать для названий рабочих пространств и веток, сообщений коммитов и черновиков PR",
+        "Выберите модель и инструкции, которые D:GPT будет использовать для названий рабочих пространств и веток, сообщений коммитов и черновиков PR",
       selection: "Выбор модели",
       automatic: "Автоматически",
       preferred: "Вручную",
-      automaticHint: "D:GPT Studio выбирает быструю доступную модель",
-      preferredHint: "Выберите модель, которую использует D:GPT Studio",
+      automaticHint: "D:GPT выбирает быструю доступную модель",
+      preferredHint: "Выберите модель, которую использует D:GPT",
       model: "Модель",
       modelHint:
-        "Используется только эта модель. Если она не сработает, D:GPT Studio не будет пробовать другую модель",
+        "Используется только эта модель. Если она не сработает, D:GPT не будет пробовать другую модель",
       instructions: "Инструкции",
       instructionsHint: "Применяются ко всем метаданным, создаваемым на этом хосте",
       instructionsPlaceholder:
@@ -3122,10 +3120,10 @@ export const ru: TranslationResources = {
       pluginExecutionBypass: {
         label: "Запускать плагины без запроса",
         description:
-          "Любой подключённый хост может выполнять код плагинов в D:GPT Studio и обращаться к другим вашим хостам",
+          "Любой подключённый хост может выполнять код плагинов в D:GPT и обращаться к другим вашим хостам",
         confirmTitle: "Запускать плагины без запроса?",
         confirmMessage:
-          "Любой подключённый хост может выполнять код плагинов в D:GPT Studio и обращаться к другим подключённым хостам. Включайте эту настройку, только если доверяете каждому хосту, к которому подключаетесь.",
+          "Любой подключённый хост может выполнять код плагинов в D:GPT и обращаться к другим подключённым хостам. Включайте эту настройку, только если доверяете каждому хосту, к которому подключаетесь.",
         confirmAction: "Включить",
       },
       externalAppLinks: {
@@ -3204,7 +3202,7 @@ export const ru: TranslationResources = {
       serviceUrls: {
         options: {
           ask: "Спрашивать",
-          inApp: "В D:GPT Studio",
+          inApp: "В D:GPT",
           external: "Внешний браузер",
         },
       },
@@ -3287,7 +3285,7 @@ export const ru: TranslationResources = {
         viewChanges: "Посмотреть изменения",
         confirmTitle: "Переключиться на Nightly?",
         confirmMessage:
-          "Новая сборка Nightly собирается из main в дни, когда он меняется. Что-то может сломаться. Выберите стабильный канал, если вы используете D:GPT Studio в повседневной работе.",
+          "Новая сборка Nightly собирается из main в дни, когда он меняется. Что-то может сломаться. Выберите стабильный канал, если вы используете D:GPT в повседневной работе.",
         confirmLabel: "Использовать Nightly",
       },
       autoUpdate: {
@@ -3307,13 +3305,13 @@ export const ru: TranslationResources = {
         label: "Обновления приложения",
         readyToInstall: "Версия {{version}} готова к установке",
         downloadTitle: "Загрузить обновление настольного приложения",
-        downloadMessage: "Это загрузит и установит обновление D:GPT Studio на этом компьютере.",
+        downloadMessage: "Это загрузит и установит обновление D:GPT на этом компьютере.",
         downloadConfirm: "Загрузить и установить",
         download: "Загрузить",
         downloadTo: "Загрузить {{version}}",
         downloading: "Загрузка...",
         installTitle: "Установить обновление настольного приложения",
-        installMessage: "Это обновит D:GPT Studio на этом компьютере.",
+        installMessage: "Это обновит D:GPT на этом компьютере.",
         installConfirm: "Установить обновление",
         update: "Обновить",
         updateTo: "Обновить до {{version}}",
@@ -3503,7 +3501,7 @@ export const ru: TranslationResources = {
       commandLine: {
         title: "Командная строка",
         description: "Управляйте агентами и автоматизируйте их работу из терминала",
-        accessibilityLabel: "Установить D:GPT Studio CLI",
+        accessibilityLabel: "Установить D:GPT for Desktop CLI",
       },
     },
     permissions: {
@@ -3607,17 +3605,17 @@ export const ru: TranslationResources = {
       },
       skills: {
         sectionTitle: "Навыки",
-        title: "Навыки D:GPT Studio",
+        title: "Навыки D:GPT",
         description: "Установить встроенные навыки справки, плагинов и оркестрации",
         docs: "Навыки",
         openDocs: "Открыть документацию по навыкам",
         unavailable: "Подключитесь к этому хосту, чтобы управлять навыками оркестрации",
         unsupported: "Обновите этот хост, чтобы управлять навыками оркестрации",
         updateAvailable: "Доступно обновление",
-        updateTitle: "Обновить навыки D:GPT Studio?",
-        uninstallTitle: "Удалить навыки D:GPT Studio?",
+        updateTitle: "Обновить навыки D:GPT?",
+        uninstallTitle: "Удалить навыки D:GPT?",
         uninstallMessage:
-          "Удаляет все навыки оркестрации D:GPT Studio из ~/.agents, ~/.claude, ~/.codex и ~/.gemini/config на этом хосте.",
+          "Удаляет все навыки оркестрации D:GPT из ~/.agents, ~/.claude, ~/.codex и ~/.gemini/config на этом хосте.",
         choose: "Выбрать навыки",
         chooseAll: "Все навыки",
         chooseAllHint: "Устанавливать все встроенные навыки, включая добавленные позже.",
@@ -3666,7 +3664,7 @@ export const ru: TranslationResources = {
           },
           browser: {
             title: "Браузер",
-            hint: "Управление вкладками браузера D:GPT Studio, включая авторизованные сессии. Включайте только для доверенных агентов.",
+            hint: "Управление вкладками браузера D:GPT, включая авторизованные сессии. Включайте только для доверенных агентов.",
           },
         },
       },
@@ -3675,7 +3673,7 @@ export const ru: TranslationResources = {
         unavailable: "Подключитесь к этому хосту, чтобы управлять оркестрацией.",
         enableTools: {
           title: "Включить инструменты",
-          hint: "Позволяет D:GPT Studio и плагинам предоставлять агентам инструменты.",
+          hint: "Позволяет D:GPT и плагинам предоставлять агентам инструменты.",
           accessibilityLabel: "Включить инструменты",
           updateFailed: "Не удалось обновить инструменты.",
         },
@@ -3711,7 +3709,7 @@ export const ru: TranslationResources = {
         archiveAfterMerge: {
           label: "Архивировать рабочие пространства после слияния PR",
           description:
-            "Автоматически архивировать рабочие пространства D:GPT Studio без незафиксированных изменений после слияния их pull request",
+            "Автоматически архивировать рабочие пространства D:GPT без незафиксированных изменений после слияния их pull request",
         },
         unavailable: "Подключитесь к этому хосту, чтобы управлять рабочими пространствами",
       },
@@ -3839,10 +3837,10 @@ export const ru: TranslationResources = {
             "Этот хост не подключён. Дождитесь его появления в сети перед перезапуском.",
           offlineTitle: "Хост не в сети",
           offlineMessage:
-            "Этот хост не в сети. D:GPT Studio переподключится автоматически. Дождитесь подключения перед перезапуском.",
+            "Этот хост не в сети. D:GPT переподключится автоматически. Дождитесь подключения перед перезапуском.",
           requestFailedTitle: "Ошибка",
           requestFailedMessage:
-            "Не удалось отправить запрос на перезапуск. D:GPT Studio переподключается автоматически. Повторите попытку, когда хост появится в сети.",
+            "Не удалось отправить запрос на перезапуск. D:GPT переподключается автоматически. Повторите попытку, когда хост появится в сети.",
           closeTerminals: "Перезапустить и закрыть терминалы",
           closeTerminalsHint: "Перезапускает демон и закрывает все терминалы на этом хосте.",
           closeTerminalsConfirmMessage:
@@ -3850,8 +3848,7 @@ export const ru: TranslationResources = {
           dialogFailedMessage: "Не удалось открыть диалог подтверждения перезапуска.",
         },
         update: {
-          desktopManagedHint:
-            "Этот демон управляется D:GPT Studio. Обновите D:GPT Studio на хосте.",
+          desktopManagedHint: "Этот демон управляется D:GPT. Обновите D:GPT на хосте.",
           title: "Обновить демон",
           hint: "Обновить демон до последней версии и перезапустить его",
           confirm: "Обновить",
@@ -4060,8 +4057,7 @@ export const ru: TranslationResources = {
         newScript: "Новый скрипт",
         editScript: "Изменить {{name}}",
         runAsService: "Запускать как сервис",
-        serviceHint:
-          "D:GPT Studio управляет процессом и назначает порт через переменную $PASEO_PORT.",
+        serviceHint: "D:GPT управляет процессом и назначает порт через переменную $PASEO_PORT.",
         actions: {
           add: "Добавить скрипт",
           edit: "Редактировать",
@@ -4070,7 +4066,7 @@ export const ru: TranslationResources = {
       },
       metadata: {
         title: "Генерация метаданных",
-        info: "Инструкции для этого проекта, добавляемые в промпты ИИ, с помощью которых D:GPT Studio генерирует метаданные. Используйте их, чтобы соблюдать принятые в команде правила именования веток, оформления коммитов и формата PR.",
+        info: "Инструкции для этого проекта, добавляемые в промпты ИИ, с помощью которых D:GPT генерирует метаданные. Используйте их, чтобы соблюдать принятые в команде правила именования веток, оформления коммитов и формата PR.",
         branchName: "Названия веток",
         branchNamePlaceholder:
           "Добавляйте к веткам префиксы feat/ или fix/, а к личным веткам — mb/",
@@ -4095,7 +4091,7 @@ export const ru: TranslationResources = {
         cancel: "Отмена",
       },
       dangerZone: "Опасная зона",
-      removeHint: "Удаляет проект из D:GPT Studio, не затрагивая файлы на диске",
+      removeHint: "Удаляет проект из D:GPT, не затрагивая файлы на диске",
     },
   },
   externalProtocolPrompt: {

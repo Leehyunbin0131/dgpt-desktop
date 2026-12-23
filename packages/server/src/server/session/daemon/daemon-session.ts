@@ -491,7 +491,7 @@ export class DaemonSession {
         type: "diagnostics.response",
         payload: {
           requestId: msg.requestId,
-          diagnostic: `D:GPT Studio diagnostics\n  Error: ${
+          diagnostic: `D:GPT diagnostics\n  Error: ${
             error instanceof Error ? error.message : String(error)
           }`,
         },

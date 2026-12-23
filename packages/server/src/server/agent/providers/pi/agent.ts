@@ -878,7 +878,7 @@ function createPiPaseoExtensionFile({
 	  });
 
 	  pi.registerCommand("${PASEO_PI_CAPTURE_EXTENSION_COMMAND}", {
-	    description: "Internal D:GPT Studio entry capture bridge",
+	    description: "Internal D:GPT entry capture bridge",
 	    handler: async (args, ctx) => {
 	      const payload = decodePayload(args.trim());
 	      emitEntryCapture(ctx, "command", payload.requestId);
@@ -886,7 +886,7 @@ function createPiPaseoExtensionFile({
 	  });
 
 	  pi.registerCommand("${PASEO_PI_TREE_EXTENSION_COMMAND}", {
-	    description: "Internal D:GPT Studio tree navigation bridge",
+	    description: "Internal D:GPT tree navigation bridge",
 	    handler: async (args, ctx) => {
 	      const payload = decodePayload(args.trim());
 	      try {

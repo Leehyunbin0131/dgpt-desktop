@@ -60,10 +60,7 @@ export function renderPromptAttachmentAsText(attachment: RenderableAttachment): 
       return attachment.text;
     }
     case "review": {
-      const lines = [
-        `D:GPT Studio review attachment (${attachment.mode})`,
-        `CWD: ${attachment.cwd}`,
-      ];
+      const lines = [`D:GPT review attachment (${attachment.mode})`, `CWD: ${attachment.cwd}`];
       if (attachment.baseRef) {
         lines.push(`Base: ${attachment.baseRef}`);
       }

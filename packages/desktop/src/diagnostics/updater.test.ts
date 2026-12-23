@@ -17,8 +17,11 @@ afterEach(() => {
 describe("desktop updater diagnostics", () => {
   it("collects the staged version and existing ShipIt evidence", () => {
     testDirectory = mkdtempSync(path.join(tmpdir(), "paseo-updater-diagnostics-"));
-    const shipItDirectory = path.join(testDirectory, "io.github.leehyunbin0131.dgpt-studio.ShipIt");
-    const updateBundlePath = path.join(shipItDirectory, "update.test", "DGPT Studio.app");
+    const shipItDirectory = path.join(
+      testDirectory,
+      "io.github.leehyunbin0131.dgpt-desktop.ShipIt",
+    );
+    const updateBundlePath = path.join(shipItDirectory, "update.test", "DGPT for Desktop.app");
     mkdirSync(shipItDirectory, { recursive: true });
     writeFileSync(
       path.join(shipItDirectory, "ShipItState.plist"),
@@ -55,7 +58,10 @@ describe("desktop updater diagnostics", () => {
 
   it("reports malformed ShipIt state without hiding other evidence", () => {
     testDirectory = mkdtempSync(path.join(tmpdir(), "paseo-updater-diagnostics-"));
-    const shipItDirectory = path.join(testDirectory, "io.github.leehyunbin0131.dgpt-studio.ShipIt");
+    const shipItDirectory = path.join(
+      testDirectory,
+      "io.github.leehyunbin0131.dgpt-desktop.ShipIt",
+    );
     mkdirSync(shipItDirectory, { recursive: true });
     writeFileSync(path.join(shipItDirectory, "ShipItState.plist"), "not JSON");
     writeFileSync(path.join(shipItDirectory, "ShipIt_stderr.log"), "installer evidence\n");
@@ -74,12 +80,15 @@ describe("desktop updater diagnostics", () => {
 
   it("reports bundle version lookup failures", () => {
     testDirectory = mkdtempSync(path.join(tmpdir(), "paseo-updater-diagnostics-"));
-    const shipItDirectory = path.join(testDirectory, "io.github.leehyunbin0131.dgpt-studio.ShipIt");
+    const shipItDirectory = path.join(
+      testDirectory,
+      "io.github.leehyunbin0131.dgpt-desktop.ShipIt",
+    );
     mkdirSync(shipItDirectory, { recursive: true });
     writeFileSync(
       path.join(shipItDirectory, "ShipItState.plist"),
       JSON.stringify({
-        updateBundleURL: pathToFileURL(path.join(shipItDirectory, "DGPT Studio.app")),
+        updateBundleURL: pathToFileURL(path.join(shipItDirectory, "DGPT for Desktop.app")),
       }),
     );
 
@@ -98,7 +107,10 @@ describe("desktop updater diagnostics", () => {
 
   it("keeps readable ShipIt evidence when another file cannot be read", () => {
     testDirectory = mkdtempSync(path.join(tmpdir(), "paseo-updater-diagnostics-"));
-    const shipItDirectory = path.join(testDirectory, "io.github.leehyunbin0131.dgpt-studio.ShipIt");
+    const shipItDirectory = path.join(
+      testDirectory,
+      "io.github.leehyunbin0131.dgpt-desktop.ShipIt",
+    );
     mkdirSync(path.join(shipItDirectory, "ShipIt_stdout.log"), { recursive: true });
     writeFileSync(path.join(shipItDirectory, "ShipIt_stderr.log"), "installer evidence\n");
 

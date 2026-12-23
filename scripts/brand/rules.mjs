@@ -1,11 +1,13 @@
-// The text rules that turn Paseo's user-visible wording into D:GPT Studio's.
+// The text rules that turn Paseo's user-visible wording into D:GPT for Desktop's.
 //
 // Internal identifiers stay as they are so new Paseo releases keep merging: `@getpaseo/*`
 // packages, `PASEO_*` variables, `paseo.json`, `paseo-plugin.json`, the `.paseo/` project folder,
 // the `paseo` MCP server name, IPC channels and headers.
 
-export const PRODUCT_NAME = "D:GPT Studio";
-export const PRODUCT_SLUG = "dgpt-studio";
+/** The name the app shows. */
+export const PRODUCT_NAME = "D:GPT";
+const FULL_NAME = "D:GPT for Desktop";
+export const PRODUCT_SLUG = "dgpt-desktop";
 
 const CLI_COMMANDS = [
   "agent",
@@ -47,6 +49,8 @@ const CLI_COMMANDS = [
 export const RULES = [
   // "Paseo Desktop" is the app itself, as opposed to the daemon it manages.
   { pattern: /\bPaseo Desktop\b/g, replacement: PRODUCT_NAME },
+  // "D:GPT CLI" is another product, the `dgpt` command.
+  { pattern: /\bPaseo(?= CLI\b)|(?<=\bCLI (?:d[eo] )?)Paseo\b/g, replacement: FULL_NAME },
   // "Paseo Hub" is Paseo's own hosted service, "Paseo Helper" and "Paseo.app" are bundle paths in
   // fixtures, and "X-Paseo-*" is a header. The text is raw source, so `\\n` may touch the name.
   // Our own text writes "upstream Paseo" where it does mean Paseo.
@@ -82,8 +86,10 @@ const TRANSLATION_RULES = [
   { pattern: /(?<![\w./@-])paseo\b(?![./-]\w)/g, replacement: PRODUCT_SLUG },
 ];
 
+// Agents read the skills, and "D:GPT" alone could also mean the D:GPT CLI there.
 // The main skill is called plain "paseo", which only its own Markdown refers to.
 const SKILL_RULES = [
+  { pattern: /(?<![\w:])D:GPT\b(?! (?:for Desktop|CLI)\b)/g, replacement: FULL_NAME },
   { pattern: /^name: paseo$/gm, replacement: `name: ${PRODUCT_SLUG}` },
   { pattern: /\*\*paseo\*\*/g, replacement: `**${PRODUCT_SLUG}**` },
 ];

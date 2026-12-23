@@ -111,7 +111,7 @@ async function resolveDaemonPairingOffer(
   try {
     const serverInfo = client.getLastServerInfoMessage();
     if (serverInfo?.features?.daemonStatusRpc !== true) {
-      throw new Error("Update the D:GPT Studio daemon before pairing from this command.");
+      throw new Error("Update the D:GPT daemon before pairing from this command.");
     }
 
     let offer = await client.getDaemonPairingOffer({
@@ -171,7 +171,7 @@ export async function runPairCommand(options: PairOptions): Promise<void> {
 
   if (offline)
     output.writeStderr(
-      `Offline pairing offer. Start with: dgpt-studio daemon start --home ${JSON.stringify(target.kind === "instance" ? target.home : "")}\n`,
+      `Offline pairing offer. Start with: dgpt-desktop daemon start --home ${JSON.stringify(target.kind === "instance" ? target.home : "")}\n`,
     );
 
   outputPairingResult(pairing, options, output);
@@ -188,13 +188,13 @@ function outputPairingResult(
         `${JSON.stringify({
           code: "RELAY_DISABLED",
           message: "Relay pairing is disabled for this daemon.",
-          action: `${RELAY_SETUP_HINT}, then run dgpt-studio daemon pair --relay --json.`,
+          action: `${RELAY_SETUP_HINT}, then run dgpt-desktop daemon pair --relay --json.`,
         })}\n`,
       );
     } else {
       output.writeStderr(`${chalk.red("Relay pairing is disabled for this daemon.")}\n`);
       output.writeStderr(
-        `${chalk.yellow(`${RELAY_SETUP_HINT}, then run dgpt-studio daemon pair --relay.`)}\n`,
+        `${chalk.yellow(`${RELAY_SETUP_HINT}, then run dgpt-desktop daemon pair --relay.`)}\n`,
       );
     }
     output.setExitCode(1);

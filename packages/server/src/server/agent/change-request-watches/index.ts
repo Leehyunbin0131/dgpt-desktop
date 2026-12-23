@@ -86,7 +86,7 @@ function digestMessageId(input: { digestId: string; recipientId: string }): stri
 }
 
 function formatDigestText(input: { url: string; events: readonly string[] }): string {
-  return [`D:GPT Studio change request update for ${input.url}`, ...input.events].join("\n");
+  return [`D:GPT change request update for ${input.url}`, ...input.events].join("\n");
 }
 
 function serializeDigest(input: {

@@ -229,7 +229,7 @@ describe("resolveWorkspaceRouteState", () => {
     ).toEqual({
       kind: "recoveryUnavailable",
       hostName: "Laptop",
-      message: "Update D:GPT Studio to unarchive this workspace.",
+      message: "Update D:GPT to unarchive this workspace.",
     });
   });
 

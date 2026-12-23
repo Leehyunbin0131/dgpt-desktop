@@ -79,7 +79,7 @@ describe("PaseoLogo", () => {
     `);
 
     expect(result.status, result.stderr).toBe(0);
-    expect(result.stdout).toContain("D:GPT Studio");
+    expect(result.stdout).toContain("D:GPT");
     expect(result.stdout).toContain('height="22"');
   });
 });

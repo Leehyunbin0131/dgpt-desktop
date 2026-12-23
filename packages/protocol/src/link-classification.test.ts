@@ -15,36 +15,36 @@ describe("link classification", () => {
     });
   });
 
-  it("classifies navigable dgpt-studio:// URLs as internal", () => {
-    expect(classifyLink("dgpt-studio://h/server-1/agent/agent-2")).toEqual({
+  it("classifies navigable dgpt-desktop:// URLs as internal", () => {
+    expect(classifyLink("dgpt-desktop://h/server-1/agent/agent-2")).toEqual({
       kind: "internal",
-      url: "dgpt-studio://h/server-1/agent/agent-2",
+      url: "dgpt-desktop://h/server-1/agent/agent-2",
       target: { kind: "agent", serverId: "server-1", agentId: "agent-2" },
     });
-    expect(classifyLink("dgpt-studio://h/server-1/workspace/ws-9")).toEqual({
+    expect(classifyLink("dgpt-desktop://h/server-1/workspace/ws-9")).toEqual({
       kind: "internal",
-      url: "dgpt-studio://h/server-1/workspace/ws-9",
+      url: "dgpt-desktop://h/server-1/workspace/ws-9",
       target: { kind: "workspace", serverId: "server-1", workspaceId: "ws-9" },
     });
-    expect(classifyLink("dgpt-studio://settings/general")).toEqual({
+    expect(classifyLink("dgpt-desktop://settings/general")).toEqual({
       kind: "internal",
-      url: "dgpt-studio://settings/general",
+      url: "dgpt-desktop://settings/general",
       target: { kind: "route", route: "/settings/general" },
     });
   });
 
-  it("blocks unroutable or sensitive dgpt-studio:// URLs without falling through to external-protocol", () => {
+  it("blocks unroutable or sensitive dgpt-desktop:// URLs without falling through to external-protocol", () => {
     for (const candidate of [
-      "dgpt-studio://app/chat",
-      "dgpt-studio://pair#offer=secret",
-      "dgpt-studio://pair#connect=secret",
-      "dgpt-studio://agent/abc",
-      "dgpt-studio://unknown",
-      "DGPT-STUDIO://settings/not-a-section",
+      "dgpt-desktop://app/chat",
+      "dgpt-desktop://pair#offer=secret",
+      "dgpt-desktop://pair#connect=secret",
+      "dgpt-desktop://agent/abc",
+      "dgpt-desktop://unknown",
+      "DGPT-DESKTOP://settings/not-a-section",
     ]) {
       expect(classifyLink(candidate), `expected unroutable-internal for ${candidate}`).toEqual({
         kind: "block",
-        protocol: "dgpt-studio:",
+        protocol: "dgpt-desktop:",
         reason: "unroutable-internal",
       });
     }
@@ -122,7 +122,7 @@ describe("link classification", () => {
     for (const invalid of [
       "http:",
       "https:",
-      "dgpt-studio:",
+      "dgpt-desktop:",
       "file:",
       "javascript:",
       "ms-msdt:",

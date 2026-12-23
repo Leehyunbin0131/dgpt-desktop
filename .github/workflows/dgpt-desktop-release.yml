@@ -1,5 +1,5 @@
-name: D:GPT Studio Desktop Release
-run-name: ${{ github.event_name == 'workflow_dispatch' && format('D:GPT Studio Release {0}', github.event.inputs.tag) || format('D:GPT Studio Release {0}', github.ref_name) }}
+name: D:GPT for Desktop Release
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('D:GPT for Desktop Release {0}', github.event.inputs.tag) || format('D:GPT for Desktop Release {0}', github.ref_name) }}
 
 on:
   push:
@@ -50,7 +50,7 @@ env:
   SHOULD_PUBLISH: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.publish != 'false' }}
   ROLLOUT_HOURS: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.rollout_hours || '0' }}
   DESKTOP_PACKAGE_PATH: "packages/desktop"
-  RELEASE_TITLE_PREFIX: "D:GPT Studio"
+  RELEASE_TITLE_PREFIX: "D:GPT for Desktop"
   ONNXRUNTIME_NODE_INSTALL: skip
   NPM_CONFIG_AUDIT: "false"
   NPM_CONFIG_FUND: "false"
@@ -64,7 +64,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          sparse-checkout: scripts
+          sparse-checkout: |
+            docs
+            scripts
           ref: ${{ env.CHECKOUT_REF }}
 
       - name: Resolve release metadata
@@ -86,17 +88,27 @@ jobs:
             exit 0
           fi
 
+          # The app's "What's new" reads the same entries.
+          highlights="$(node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            import { parseChangelogEntries } from "./scripts/changelog-utils.mjs";
+            const version = process.env.RELEASE_VERSION;
+            const entry = parseChangelogEntries(readFileSync("docs/releases.md", "utf8")).find(
+              (candidate) => candidate.version === version,
+            );
+            if (!entry) throw new Error("docs/releases.md has no entry for " + version);
+            console.log(entry.bodyLines.join("\n"));
+          ')"
+
           cat <<EOF > "$RUNNER_TEMP/release-notes.md"
-          D:GPT Studio ${RELEASE_TAG} 데스크톱 릴리즈입니다.
+          D:GPT for Desktop ${RELEASE_TAG} 릴리즈입니다.
 
           ### 주요 내용
-          - D:GPT 기본 에이전트 연결 및 타사 프로바이더 숨김
-          - 첫 실행 안내 및 설정 화면에서 D:GPT API 키(\`sk-dgpt-...\`) 검증·저장·삭제
-          - [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli) \`v2.0.0\` 자동 동봉 및 내장 터미널 연동
+          ${highlights}
 
           ### 다운로드
-          - **Windows**: \`DGPT-Studio-Setup-${RELEASE_VERSION}-x64.exe\` (일반 PC) / \`DGPT-Studio-Setup-${RELEASE_VERSION}-arm64.exe\` (ARM PC), 포터블 \`.zip\`
-          - **Linux (x64)**: \`DGPT-Studio-x86_64.AppImage\`, \`.deb\`, \`.rpm\`, \`.tar.gz\`
+          - **Windows**: \`DGPT-for-Desktop-Setup-${RELEASE_VERSION}-x64.exe\` (일반 PC) / \`DGPT-for-Desktop-Setup-${RELEASE_VERSION}-arm64.exe\` (ARM PC), 포터블 \`.zip\`
+          - **Linux (x64)**: \`DGPT-for-Desktop-x86_64.AppImage\`, \`.deb\`, \`.rpm\`, \`.tar.gz\`
 
           > [!NOTE]
           > Windows 설치 파일은 코드 서명이 되어 있지 않아 최초 실행 시 SmartScreen 경고가 표시될 수 있습니다. **추가 정보** → **실행**으로 설치할 수 있습니다.

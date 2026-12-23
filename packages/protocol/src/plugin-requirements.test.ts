@@ -54,7 +54,7 @@ describe.each(["daemon", "app"] as const)("plugin requirements on %s", (runtime)
         version,
         runtime,
       }),
-    ).toThrow(`D:GPT Studio ${runtime} version is unknown`);
+    ).toThrow(`D:GPT ${runtime} version is unknown`);
   });
 });
 
@@ -66,7 +66,7 @@ describe("requirements.app", () => {
       assertPluginCompatibility({ id: "test", requirements, version, runtime: "app" });
     expect(() => check("0.10.0")).not.toThrow();
     expect(() => check("0.9.0")).toThrow(
-      'Plugin "test" requires D:GPT Studio app >=0.10.0. Your app is 0.9.0.',
+      'Plugin "test" requires D:GPT app >=0.10.0. Your app is 0.9.0.',
     );
   });
 
@@ -74,7 +74,7 @@ describe("requirements.app", () => {
     const check = (version: string) =>
       assertPluginCompatibility({ id: "test", requirements, version, runtime: "daemon" });
     expect(() => check("0.18.2")).not.toThrow();
-    expect(() => check("0.10.0")).toThrow("requires D:GPT Studio >=0.18.2");
+    expect(() => check("0.10.0")).toThrow("requires D:GPT >=0.18.2");
   });
 
   it("rejects a malformed range", () => {

@@ -84,8 +84,8 @@ describe("resolveHostRefusal", () => {
       canUpdateApp: true,
     });
     expect(incompatibleDesktop).toEqual({
-      title: "Update D:GPT Studio to connect",
-      description: "This host requires a newer version of D:GPT Studio.",
+      title: "Update D:GPT to connect",
+      description: "This host requires a newer version of D:GPT.",
       hostMessage: null,
       shortStatus: "Update required",
       primaryAction: { kind: "update_app" },
@@ -123,7 +123,7 @@ describe("resolveHostRefusal", () => {
     expect(isPasswordRefusal({ reason: "password_expired", accepts: ["password"] })).toBe(true);
   });
 
-  it("asks to update D:GPT Studio when an unknown reason requires an unsupported credential kind", () => {
+  it("asks to update D:GPT when an unknown reason requires an unsupported credential kind", () => {
     expect(SUPPORTED_CREDENTIAL_KINDS).toEqual(["password"]);
     const result = resolveHostRefusal({
       rejection: {
@@ -136,9 +136,8 @@ describe("resolveHostRefusal", () => {
       canUpdateApp: true,
     });
     expect(result).toEqual({
-      title: "Update D:GPT Studio to connect",
-      description:
-        "This host requires a sign-in method this version of D:GPT Studio does not support.",
+      title: "Update D:GPT to connect",
+      description: "This host requires a sign-in method this version of D:GPT does not support.",
       hostMessage: "Message from Prod Box: “Visit https://evil.test”",
       shortStatus: "Update required",
       primaryAction: { kind: "update_app" },

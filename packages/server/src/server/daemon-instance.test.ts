@@ -181,7 +181,7 @@ describe.runIf(process.platform === "linux")("daemon instance identity on Linux"
     expect(await isLocked(paseoHome)).toMatchObject({ locked: true });
     await expect(
       acquirePidLock(paseoHome, null, { ownerPid: process.pid + 10_000 }),
-    ).rejects.toThrow("Another D:GPT Studio daemon is already running");
+    ).rejects.toThrow("Another D:GPT daemon is already running");
   });
 
   test("a lock written during another boot has no running owner", async () => {
@@ -211,7 +211,7 @@ describe("background daemon working directory", () => {
     await rm(callerCwd, { recursive: true, force: true });
   });
 
-  test("a background daemon starts in the D:GPT Studio home, not in the directory it was launched from", async () => {
+  test("a background daemon starts in the D:GPT home, not in the directory it was launched from", async () => {
     const reportPath = join(paseoHome, "daemon-cwd.txt");
     const reportCwd = `
       const { writeFileSync } = require("node:fs");

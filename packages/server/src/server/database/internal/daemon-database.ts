@@ -63,7 +63,9 @@ export class DatabaseOpenError extends Error {
     readonly path: string,
     cause: unknown,
   ) {
-    super(`Cannot open the D:GPT Studio database at ${path}: ${describeError(cause)}`, { cause });
+    super(`Cannot open the D:GPT database at ${path}: ${describeError(cause)}`, {
+      cause,
+    });
     this.name = "DatabaseOpenError";
   }
 }
@@ -77,9 +79,9 @@ export class DatabaseSchemaTooNewError extends Error {
     readonly knownVersion: number,
   ) {
     super(
-      `The D:GPT Studio database at ${path} was changed by a newer D:GPT Studio: store '${module}' needs ` +
+      `The D:GPT database at ${path} was changed by a newer D:GPT: store '${module}' needs ` +
         `schema version ${minReaderVersion}, this daemon knows version ${knownVersion}. ` +
-        "Update D:GPT Studio to use it.",
+        "Update D:GPT to use it.",
     );
     this.name = "DatabaseSchemaTooNewError";
   }

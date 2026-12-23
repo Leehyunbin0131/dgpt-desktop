@@ -64,7 +64,7 @@ export async function archiveAgent(
     const error: CommandError = {
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
-      details: "Usage: dgpt-studio agent archive <id-or-name>",
+      details: "Usage: dgpt-desktop agent archive <id-or-name>",
     };
     throw error;
   }
@@ -77,7 +77,7 @@ export async function archiveAgent(
       const error: CommandError = {
         code: "AGENT_NOT_FOUND",
         message: `Agent not found: ${agentIdArg}`,
-        details: 'Use "dgpt-studio ls" to list available agents',
+        details: 'Use "dgpt-desktop ls" to list available agents',
       };
       throw error;
     }
@@ -99,7 +99,7 @@ export async function archiveAgent(
         code: "AGENT_RUNNING",
         message: `Agent ${agentId.slice(0, 7)} is currently running`,
         details:
-          "Use --force to archive a running agent (it will interrupt the active run), or stop it first with: dgpt-studio agent stop. Use dgpt-studio agent delete to hard-delete it.",
+          "Use --force to archive a running agent (it will interrupt the active run), or stop it first with: dgpt-desktop agent stop. Use dgpt-desktop agent delete to hard-delete it.",
       };
       throw error;
     }

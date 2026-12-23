@@ -104,14 +104,14 @@ function buildDetailRows({
     rows.push({
       key: "compat",
       label: t("settings.plugins.gallery.details.compatibility"),
-      value: `D:GPT Studio ${compatibility}`,
+      value: `D:GPT ${compatibility}`,
       mono: true,
     });
   if (appCompatibility)
     rows.push({
       key: "compat-app",
       label: t("settings.plugins.gallery.details.appCompatibility"),
-      value: `D:GPT Studio ${appCompatibility}`,
+      value: `D:GPT ${appCompatibility}`,
       mono: true,
     });
   if (listing?.license)

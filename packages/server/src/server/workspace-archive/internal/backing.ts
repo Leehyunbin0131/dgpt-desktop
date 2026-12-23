@@ -99,7 +99,7 @@ export interface ResolvedWorkspaceBacking {
 }
 
 const UNPROVEN_OWNERSHIP_REASON =
-  "no ownership proof (not under the D:GPT Studio worktrees root, no paseo/worktree.json marker, no registry record)";
+  "no ownership proof (not under the D:GPT worktrees root, no paseo/worktree.json marker, no registry record)";
 
 class ExternalDirectoryBacking implements WorkspaceBacking {
   readonly key: string;
@@ -135,7 +135,7 @@ class ExternalDirectoryBacking implements WorkspaceBacking {
   }
 
   async dispose(): Promise<WorkspaceBackingDisposeResult> {
-    return { status: "retained", reason: "External directory is not owned by D:GPT Studio." };
+    return { status: "retained", reason: "External directory is not owned by D:GPT." };
   }
 }
 
@@ -187,7 +187,10 @@ class ManagedDirectoryBacking implements WorkspaceBacking {
     try {
       // Checked again here, not only when the backing was resolved: this is the call that deletes.
       if (!(await resolveOwnedManagedWorkspaceRoot(this.path, this.dependencies.paseoHome))) {
-        return { status: "retained", reason: "Not a D:GPT Studio managed workspace directory." };
+        return {
+          status: "retained",
+          reason: "Not a D:GPT managed workspace directory.",
+        };
       }
       if (options.force) {
         await rm(this.path, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });

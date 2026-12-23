@@ -96,7 +96,7 @@ it("marks pre-0.8 plugins failed on startup and recovers after migration and rel
   await writePlugin(root, ">=0.8.0");
   await expect(service.reloadPlugin("example")).resolves.toMatchObject({ status: "running" });
   await writePlugin(root, ">=0.9.0");
-  await expect(service.reloadPlugin("example")).rejects.toThrow("requires D:GPT Studio >=0.9.0");
+  await expect(service.reloadPlugin("example")).rejects.toThrow("requires D:GPT >=0.9.0");
   expect(service.catalog()).toEqual([]);
 });
 
@@ -114,7 +114,7 @@ it("still requires entry migration when an old plugin adds a compatible requirem
 it("rejects Git install and update before build commands, preserving the running revision", async () => {
   const repository = await directory();
   await runGitCommand(["init", "-b", "main"], { cwd: repository });
-  await runGitCommand(["config", "user.name", "D:GPT Studio Tests"], { cwd: repository });
+  await runGitCommand(["config", "user.name", "D:GPT Tests"], { cwd: repository });
   await runGitCommand(["config", "user.email", "tests@example.test"], { cwd: repository });
   const commit = async () => {
     await runGitCommand(["add", "-A"], { cwd: repository });
@@ -136,7 +136,7 @@ it("rejects Git install and update before build commands, preserving the running
     {
       id: "example",
       outcome: "error",
-      error: expect.stringContaining("requires D:GPT Studio >=0.9.0"),
+      error: expect.stringContaining("requires D:GPT >=0.9.0"),
     },
   ]);
   expect(await service.listPlugins()).toEqual([installed]);
@@ -144,7 +144,7 @@ it("rejects Git install and update before build commands, preserving the running
   expect(await readdir(path.join(home, "plugins", ".staging"))).toEqual([]);
   await expect(readFile(marker)).rejects.toMatchObject({ code: "ENOENT" });
   await expect(service.installSource({ source, id: "second" })).rejects.toThrow(
-    "requires D:GPT Studio >=0.9.0",
+    "requires D:GPT >=0.9.0",
   );
   await expect(readFile(marker)).rejects.toMatchObject({ code: "ENOENT" });
   expect(await service.listPlugins()).toEqual([installed]);

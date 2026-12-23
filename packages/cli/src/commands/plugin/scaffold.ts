@@ -9,7 +9,7 @@ OVERVIEW.md is required to list your plugin in the registry. Keep it beside
 paseo-plugin.json in your repository at the pinned commit and in your npm package.
 Replace this comment with useful facts before publishing.
 
-This overview is for people choosing a plugin in D:GPT Studio, on the plugin page under
+This overview is for people choosing a plugin in D:GPT, on the plugin page under
 its install command. README assumes a GitHub audience and includes technical
 details, installation instructions, and badges. Long, AI-generated READMEs leave
 people reading past that material to understand what the plugin does.
@@ -184,13 +184,13 @@ export function GreetingScreen({ theme, layout }: PluginScreenProps) {
         accessibilityRole="button"
         accessibilityLabel="Create greeting"
         style={styles.button}
-        onPress={() => greeting.mutate({ name: "D:GPT Studio" })}
+        onPress={() => greeting.mutate({ name: "D:GPT" })}
       >
         <Text style={styles.buttonText}>Create greeting</Text>
       </Pressable>
       <Pressable
         accessibilityRole="link"
-        accessibilityLabel="Open the D:GPT Studio website"
+        accessibilityLabel="Open the D:GPT website"
         style={styles.button}
         onPress={() => openExternal("${REPOSITORY_URL}")}
       >

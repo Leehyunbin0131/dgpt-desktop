@@ -1416,7 +1416,7 @@ describe("skills controller", () => {
       path.join(transactionDir, "transaction.json"),
       `${JSON.stringify(
         {
-          owner: "dgpt-studio-skills-transaction",
+          owner: "dgpt-desktop-skills-transaction",
           version: 1,
           phase: "converging",
           previousSelection: previous,

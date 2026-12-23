@@ -410,7 +410,7 @@ export async function runLogsCommand(
 ): Promise<AgentLogsResult> {
   if (!id) {
     console.error("Error: Agent ID required");
-    console.error("Usage: dgpt-studio agent logs <id>");
+    console.error("Usage: dgpt-desktop agent logs <id>");
     process.exit(1);
   }
 
@@ -421,7 +421,7 @@ export async function runLogsCommand(
     const fetchResult = await client.fetchAgent({ agentId: id });
     if (!fetchResult) {
       console.error(`Error: No agent found matching: ${id}`);
-      console.error("Use `dgpt-studio ls` to list available agents");
+      console.error("Use `dgpt-desktop ls` to list available agents");
       await client.close();
       process.exit(1);
     }

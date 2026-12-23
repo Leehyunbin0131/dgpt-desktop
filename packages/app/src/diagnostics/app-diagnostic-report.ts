@@ -23,7 +23,7 @@ export function formatAppDiagnosticHeader(input: {
   isDesktopApp: boolean;
   hostCount: number;
 }): string {
-  return formatDiagnosticSection("D:GPT Studio app diagnostics", [
+  return formatDiagnosticSection("D:GPT app diagnostics", [
     { label: "Collected at", value: new Date().toISOString() },
     { label: "App version", value: input.appVersion ?? "unknown" },
     { label: "Platform", value: input.platform },
@@ -115,7 +115,7 @@ const RELAY_ROUTE_ID_GLOBAL_PATTERN = new RegExp(
 
 export function redactAppDiagnosticReport(report: string, hosts: HostProfile[]): string {
   let redacted = report
-    .replace(/dgpt-studio:\/\/\S+/gi, "dgpt-studio://[redacted]")
+    .replace(/dgpt-desktop:\/\/\S+/gi, "dgpt-desktop://[redacted]")
     .replace(RELAY_ROUTE_ID_GLOBAL_PATTERN, "rt-[redacted]")
     .replace(/\b(?:preimage|grant)\.v1\.[^\s"']+/gi, "[redacted]");
   for (const value of collectSensitiveHostValues(hosts)) {

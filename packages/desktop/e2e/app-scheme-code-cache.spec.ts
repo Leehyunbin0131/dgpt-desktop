@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 
 const execFileAsync = promisify(execFile);
 
-test("dgpt-studio://app persists V8 bytecode cache and invalidates stale bundles across upgrades", async () => {
+test("dgpt-desktop://app persists V8 bytecode cache and invalidates stale bundles across upgrades", async () => {
   test.setTimeout(90_000);
   const scriptPath = path.resolve(__dirname, "app-scheme-code-cache.e2e.mjs");
   const { stdout } = await execFileAsync(process.execPath, [scriptPath], {
@@ -13,6 +13,6 @@ test("dgpt-studio://app persists V8 bytecode cache and invalidates stale bundles
     timeout: 65_000,
   });
   expect(stdout).toContain(
-    "Verified dgpt-studio://app V8 bytecode caching and bundle invalidation",
+    "Verified dgpt-desktop://app V8 bytecode caching and bundle invalidation",
   );
 });

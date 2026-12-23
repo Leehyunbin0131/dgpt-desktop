@@ -1,4 +1,4 @@
-// Rewrites Paseo's name to D:GPT Studio in string literals, template text, JSX text and skills.
+// Rewrites Paseo's name to D:GPT for Desktop in string literals, template text, JSX text and skills.
 // Comments and identifiers are left alone. Run it after merging `vendor/paseo`.
 //
 //   node scripts/brand/rebrand.mjs             rewrite the product's sources in place

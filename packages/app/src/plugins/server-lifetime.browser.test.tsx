@@ -526,9 +526,7 @@ describe("mounted plugin UI surfaces stay mounted across C1 -> null -> C2", () =
     });
 
     await vi.waitFor(() => {
-      expect(document.body.textContent).toContain(
-        `D:GPT Studio host is disconnected: ${SERVER_ID}`,
-      );
+      expect(document.body.textContent).toContain(`D:GPT host is disconnected: ${SERVER_ID}`);
     });
 
     act(() => {

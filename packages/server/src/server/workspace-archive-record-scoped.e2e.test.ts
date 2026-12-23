@@ -275,7 +275,7 @@ test("a local checkout rejects a base change without creating worktree metadata"
   const id = await createLocalWorkspace(repo, "Local");
   await expect(
     ctx.client.setWorkspaceBaseBranch({ workspaceId: id, baseRef: "refs/heads/main" }),
-  ).rejects.toThrow("not a D:GPT Studio worktree");
+  ).rejects.toThrow("not a D:GPT worktree");
   expect(await readPaseoWorktreeMetadata(repo)).toBeNull();
 });
 

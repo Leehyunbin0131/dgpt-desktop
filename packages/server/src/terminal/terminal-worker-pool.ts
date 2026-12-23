@@ -24,7 +24,7 @@ export class TerminalWorkerIncompatibleError extends Error {
 
   constructor(input: { paseoVersion: string; protocolVersion: unknown }) {
     super(
-      `Terminals are held by a newer D:GPT Studio (v${input.paseoVersion}, worker protocol ${String(input.protocolVersion)}). Update D:GPT Studio to v${input.paseoVersion} or later to use them, or run \`dgpt-studio daemon stop\` to close them.`,
+      `Terminals are held by a newer D:GPT (v${input.paseoVersion}, worker protocol ${String(input.protocolVersion)}). Update D:GPT to v${input.paseoVersion} or later to use them, or run \`dgpt-desktop daemon stop\` to close them.`,
     );
     this.name = "TerminalWorkerIncompatibleError";
     this.paseoVersion = input.paseoVersion;

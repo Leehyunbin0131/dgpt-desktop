@@ -9,10 +9,10 @@ describe("cli-install-path", () => {
       resolveCliInstallSourcePath({
         platform: "darwin",
         isPackaged: true,
-        executablePath: "/Applications/DGPT Studio.app/Contents/MacOS/DGPT Studio",
-        shimPath: "/Applications/DGPT Studio.app/Contents/Resources/bin/dgpt-studio",
+        executablePath: "/Applications/DGPT for Desktop.app/Contents/MacOS/DGPT for Desktop",
+        shimPath: "/Applications/DGPT for Desktop.app/Contents/Resources/bin/dgpt-desktop",
       }),
-    ).toBe("/Applications/DGPT Studio.app/Contents/Resources/bin/dgpt-studio");
+    ).toBe("/Applications/DGPT for Desktop.app/Contents/Resources/bin/dgpt-desktop");
   });
 
   it("prefers the original AppImage path on linux", () => {
@@ -21,10 +21,10 @@ describe("cli-install-path", () => {
         platform: "linux",
         isPackaged: true,
         executablePath: "/tmp/.mount_paseo123/paseo",
-        shimPath: "/tmp/.mount_paseo123/resources/bin/dgpt-studio",
-        appImagePath: "/home/user/Applications/DGPT-Studio.AppImage",
+        shimPath: "/tmp/.mount_paseo123/resources/bin/dgpt-desktop",
+        appImagePath: "/home/user/Applications/DGPT-for-Desktop.AppImage",
       }),
-    ).toBe("/home/user/Applications/DGPT-Studio.AppImage");
+    ).toBe("/home/user/Applications/DGPT-for-Desktop.AppImage");
   });
 
   it("uses the bundled shim for packaged linux installs outside an AppImage", () => {
@@ -32,10 +32,10 @@ describe("cli-install-path", () => {
       resolveCliInstallSourcePath({
         platform: "linux",
         isPackaged: true,
-        executablePath: "/opt/DGPT Studio/dgpt-studio",
-        shimPath: "/opt/DGPT Studio/resources/bin/dgpt-studio",
+        executablePath: "/opt/DGPT for Desktop/dgpt-desktop",
+        shimPath: "/opt/DGPT for Desktop/resources/bin/dgpt-desktop",
       }),
-    ).toBe("/opt/DGPT Studio/resources/bin/dgpt-studio");
+    ).toBe("/opt/DGPT for Desktop/resources/bin/dgpt-desktop");
   });
 
   it("falls back to the shim on windows and in development", () => {
@@ -43,22 +43,23 @@ describe("cli-install-path", () => {
       resolveCliInstallSourcePath({
         platform: "win32",
         isPackaged: true,
-        executablePath: "C:\\Users\\user\\AppData\\Local\\Programs\\DGPT Studio\\DGPT Studio.exe",
+        executablePath:
+          "C:\\Users\\user\\AppData\\Local\\Programs\\DGPT for Desktop\\DGPT for Desktop.exe",
         shimPath:
-          "C:\\Users\\user\\AppData\\Local\\Programs\\DGPT Studio\\resources\\bin\\dgpt-studio.cmd",
+          "C:\\Users\\user\\AppData\\Local\\Programs\\DGPT for Desktop\\resources\\bin\\dgpt-desktop.cmd",
       }),
     ).toBe(
-      "C:\\Users\\user\\AppData\\Local\\Programs\\DGPT Studio\\resources\\bin\\dgpt-studio.cmd",
+      "C:\\Users\\user\\AppData\\Local\\Programs\\DGPT for Desktop\\resources\\bin\\dgpt-desktop.cmd",
     );
 
     expect(
       resolveCliInstallSourcePath({
         platform: "linux",
         isPackaged: false,
-        executablePath: "/opt/DGPT Studio/dgpt-studio",
-        shimPath: "/opt/DGPT Studio/resources/bin/dgpt-studio",
+        executablePath: "/opt/DGPT for Desktop/dgpt-desktop",
+        shimPath: "/opt/DGPT for Desktop/resources/bin/dgpt-desktop",
       }),
-    ).toBe("/opt/DGPT Studio/resources/bin/dgpt-studio");
+    ).toBe("/opt/DGPT for Desktop/resources/bin/dgpt-desktop");
   });
 });
 
@@ -82,19 +83,25 @@ describe("CLI executable selection", () => {
       resolveCliShimPath({
         platform: "linux",
         isPackaged: true,
-        executablePath: "/opt/DGPT Studio/dgpt-studio",
+        executablePath: "/opt/DGPT for Desktop/dgpt-desktop",
         resolveWorkspaceCli,
       }),
-    ).toBe(path.join("/opt/DGPT Studio", "resources", "bin", "dgpt-studio"));
+    ).toBe(path.join("/opt/DGPT for Desktop", "resources", "bin", "dgpt-desktop"));
     expect(
       resolveCliShimPath({
         platform: "darwin",
         isPackaged: true,
-        executablePath: "/Applications/DGPT Studio.app/Contents/MacOS/DGPT Studio",
+        executablePath: "/Applications/DGPT for Desktop.app/Contents/MacOS/DGPT for Desktop",
         resolveWorkspaceCli,
       }),
     ).toBe(
-      path.join("/Applications/DGPT Studio.app", "Contents", "Resources", "bin", "dgpt-studio"),
+      path.join(
+        "/Applications/DGPT for Desktop.app",
+        "Contents",
+        "Resources",
+        "bin",
+        "dgpt-desktop",
+      ),
     );
   });
 });

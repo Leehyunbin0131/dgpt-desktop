@@ -40,7 +40,7 @@ export function resolveSelectedAgentForNewAgent(input: {
 
 function inferMainRepoRootFromPaseoWorktreePath(cwd: string): string | null {
   const normalizedPath = cwd.replace(/\\/g, "/");
-  const marker = "/.dgpt-studio/worktrees";
+  const marker = "/.dgpt-desktop/worktrees";
   const markerIndex = normalizedPath.indexOf(marker);
   if (markerIndex <= 0) {
     return null;

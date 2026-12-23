@@ -41,7 +41,7 @@ function homeOf(options: CommandOptions) {
 }
 
 async function applySaved(home: string, options: CommandOptions) {
-  const nextCommand = `dgpt-studio daemon start --home ${JSON.stringify(home)}`;
+  const nextCommand = `dgpt-desktop daemon start --home ${JSON.stringify(home)}`;
   const instance = await readDaemonInstance(home);
   if (!instance?.listen)
     return result({
@@ -58,7 +58,7 @@ async function applySaved(home: string, options: CommandOptions) {
       action: "saved",
       applied: false,
       message: "Saved; not applied to a running daemon",
-      nextCommand: `dgpt-studio daemon reload --home ${JSON.stringify(home)}`,
+      nextCommand: `dgpt-desktop daemon reload --home ${JSON.stringify(home)}`,
     });
   }
   try {

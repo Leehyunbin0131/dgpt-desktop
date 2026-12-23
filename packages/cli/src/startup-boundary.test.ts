@@ -100,7 +100,7 @@ describe("CLI startup import boundary", () => {
       });
 
       expect(run.status, run.stderr).toBe(0);
-      expect(run.stdout).toContain("Usage: dgpt-studio");
+      expect(run.stdout).toContain("Usage: dgpt-desktop");
     },
   );
 

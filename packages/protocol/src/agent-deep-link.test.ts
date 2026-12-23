@@ -11,15 +11,15 @@ describe("agent deep links", () => {
 
     const link = buildAgentDeepLink(target);
 
-    expect(link).toBe("dgpt-studio://h/server%2Fmain/agent/agent%20123");
+    expect(link).toBe("dgpt-desktop://h/server%2Fmain/agent/agent%20123");
     expect(buildAgentDeepLinkRoute(target)).toBe("/h/server%2Fmain/agent/agent%20123");
     expect(parseAgentDeepLink(link)).toEqual(target);
   });
 
   it("rejects links outside the exact agent route", () => {
     expect(parseAgentDeepLink("https://h/server/agent/agent-1")).toBeNull();
-    expect(parseAgentDeepLink("dgpt-studio://app/h/server/agent/agent-1")).toBeNull();
-    expect(parseAgentDeepLink("dgpt-studio://h/server/agent/agent-1?message=hello")).toBeNull();
-    expect(parseAgentDeepLink("dgpt-studio://h/server/agent/agent-1/extra")).toBeNull();
+    expect(parseAgentDeepLink("dgpt-desktop://app/h/server/agent/agent-1")).toBeNull();
+    expect(parseAgentDeepLink("dgpt-desktop://h/server/agent/agent-1?message=hello")).toBeNull();
+    expect(parseAgentDeepLink("dgpt-desktop://h/server/agent/agent-1/extra")).toBeNull();
   });
 });

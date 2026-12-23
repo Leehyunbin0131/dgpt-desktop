@@ -51,30 +51,30 @@ function renderDetails(listing: PluginListing, locale: "en" | "zh-CN" = "en"): s
 }
 
 describe("DetailsCard requirements", () => {
-  it("renders D:GPT Studio compatibility and omits app compatibility when requirements.app is absent", () => {
+  it("renders D:GPT compatibility and omits app compatibility when requirements.app is absent", () => {
     const html = renderDetails(makeListing({ paseo: ">=0.18.2" }));
     expect(html).toContain("Compatibility");
-    expect(html).toContain("D:GPT Studio &gt;=0.18.2");
+    expect(html).toContain("D:GPT &gt;=0.18.2");
     expect(html).not.toContain("App compatibility");
   });
 
   it("displays requirements.app alongside requirements.paseo when present", () => {
     const enHtml = renderDetails(makeListing({ paseo: ">=0.18.2", app: ">=0.12.0" }), "en");
     expect(enHtml).toContain("Compatibility");
-    expect(enHtml).toContain("D:GPT Studio &gt;=0.18.2");
+    expect(enHtml).toContain("D:GPT &gt;=0.18.2");
     expect(enHtml).toContain("App compatibility");
-    expect(enHtml).toContain("D:GPT Studio &gt;=0.12.0");
+    expect(enHtml).toContain("D:GPT &gt;=0.12.0");
 
     const zhHtml = renderDetails(makeListing({ paseo: ">=0.18.2", app: ">=0.12.0" }), "zh-CN");
     expect(zhHtml).toContain("兼容性");
     expect(zhHtml).toContain("应用兼容性");
-    expect(zhHtml).toContain("D:GPT Studio &gt;=0.12.0");
+    expect(zhHtml).toContain("D:GPT &gt;=0.12.0");
   });
 
   it("displays requirements.app even when requirements.paseo is absent", () => {
     const html = renderDetails(makeListing({ app: ">=0.12.0" }));
     expect(html).not.toContain(">Compatibility<");
     expect(html).toContain("App compatibility");
-    expect(html).toContain("D:GPT Studio &gt;=0.12.0");
+    expect(html).toContain("D:GPT &gt;=0.12.0");
   });
 });

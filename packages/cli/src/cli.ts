@@ -53,7 +53,7 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "import",
     args: ["<id>"],
-    description: "Import an existing provider session as a D:GPT Studio agent",
+    description: "Import an existing provider session as a D:GPT agent",
     load: async () => {
       const { addImportOptions, runImportCommand } = await import("./commands/agent/import.js");
       return addJsonAndDaemonHostOptions(addImportOptions(new Command("import"))).action(
@@ -64,12 +64,12 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "clone",
     args: ["<repo>"],
-    description: "Clone a GitHub repo and register it as a D:GPT Studio workspace",
+    description: "Clone a GitHub repo and register it as a D:GPT workspace",
     load: async () => {
       const { runCloneCommand } = await import("./commands/clone.js");
       return addJsonAndDaemonHostOptions(
         new Command("clone")
-          .description("Clone a GitHub repo and register it as a D:GPT Studio workspace")
+          .description("Clone a GitHub repo and register it as a D:GPT workspace")
           .argument("<repo>", "GitHub repo in owner/repo format or a full git remote URL")
           .requiredOption(
             "--dir <path>",
@@ -224,7 +224,7 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "daemon",
     args: [],
-    description: "Manage the D:GPT Studio daemon",
+    description: "Manage the D:GPT daemon",
     load: async (subArgv) => {
       const mod = await import("./commands/daemon/index.js");
       return subArgv ? mod.createDaemonCommandForArgv(subArgv) : mod.createDaemonCommand();
@@ -308,7 +308,7 @@ const COMMAND_MANIFEST: readonly CommandManifestEntry[] = [
   {
     name: "worktree",
     args: [],
-    description: "Manage D:GPT Studio-managed git worktrees",
+    description: "Manage D:GPT-managed git worktrees",
     hidden: true,
     load: async () => (await import("./commands/worktree/index.js")).createWorktreeCommand(),
   },
@@ -323,7 +323,7 @@ function createRootProgram(): Command {
 
   program
     .name(PRODUCT_SLUG)
-    .description("D:GPT Studio CLI - control your AI coding agents from the command line")
+    .description("D:GPT for Desktop CLI - control your AI coding agents from the command line")
     .version(VERSION, "-v, --version", "output the version number");
   return addGlobalCliOptions(program);
 }

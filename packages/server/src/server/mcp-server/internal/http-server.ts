@@ -127,9 +127,9 @@ function resolveAccess(req: IncomingMessage, deps: McpServerHttpDependencies): R
 }
 
 function deniedDescription(auth: McpServerAuth): string {
-  if (!auth.oauth) return "Provide a valid MCP Server token from D:GPT Studio Settings.";
-  if (!auth.bearerTokens) return "Sign in to D:GPT Studio first.";
-  return "Sign in to D:GPT Studio, or provide a valid MCP Server token from D:GPT Studio Settings.";
+  if (!auth.oauth) return "Provide a valid MCP Server token from D:GPT Settings.";
+  if (!auth.bearerTokens) return "Sign in to D:GPT first.";
+  return "Sign in to D:GPT, or provide a valid MCP Server token from D:GPT Settings.";
 }
 
 /**
@@ -266,7 +266,7 @@ export function createMcpServerRoutes(
       sendJson(res, 421, {
         error: "misdirected_request",
         error_description:
-          "This address is not one D:GPT Studio knows. Add it as a custom URL in D:GPT Studio's MCP Server settings.",
+          "This address is not one D:GPT knows. Add it as a custom URL in D:GPT's MCP Server settings.",
       });
       return;
     }
@@ -363,7 +363,7 @@ export function createMcpServerRoutes(
       // Anyone who reaches the server can fill the waiting slots. An approval code still works.
       renderCodePage(res, request, {
         status: 200,
-        notice: "Too many sign-ins are waiting in D:GPT Studio. Use an approval code instead.",
+        notice: "Too many sign-ins are waiting in D:GPT. Use an approval code instead.",
         error: null,
       });
     }

@@ -451,7 +451,7 @@ async function resolveEntryPaths(directory: string): Promise<{
   const legacyEntry = await findEntry(directory, ["index.ts", "index.tsx"]);
   if (legacyEntry) {
     throw new Error(
-      "This plugin was made for an older version of D:GPT Studio and cannot run on D:GPT Studio v0.8. Ask its author to update it.",
+      "This plugin was made for an older version of D:GPT and cannot run on D:GPT v0.8. Ask its author to update it.",
     );
   }
   throw new Error(

@@ -349,7 +349,7 @@ function resolveRelayConfig(input: ResolveRelayInput): ResolvedRelay {
     input.persisted.daemon?.relay?.enabled ??
     input.enabledFallback;
   const { endpoint, publicEndpoint } = resolveRelayEndpoints(input);
-  // D:GPT Studio runs no relay of its own, so relay stays off until an endpoint is configured.
+  // D:GPT runs no relay of its own, so relay stays off until an endpoint is configured.
   const configured = endpoint !== "";
   const useTls =
     input.cliRelayUseTls ??

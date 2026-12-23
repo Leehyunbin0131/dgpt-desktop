@@ -117,7 +117,7 @@ describe("OpenCodeBridge", () => {
       });
       const missing = {
         status: 404,
-        body: { error: "OpenCode session is not bound to a D:GPT Studio agent" },
+        body: { error: "OpenCode session is not bound to a D:GPT agent" },
       };
       expect(await discover("?sessionID=unknown")).toEqual(missing);
       expect(await discover("?sessionID=")).toEqual(missing);
@@ -213,10 +213,10 @@ describe("OpenCodeBridge", () => {
           submit.execute({ value: "child revision" }, { sessionID: "child" }),
         ).resolves.toMatchObject({ content: [{ type: "text", text: "Plugin action complete" }] });
         await expect(submit.execute({}, { sessionID: "other" })).rejects.toThrow(
-          "D:GPT Studio tool not found",
+          "D:GPT tool not found",
         );
         await expect(submit.execute({}, { sessionID: "disabled" })).rejects.toThrow(
-          "D:GPT Studio tools are disabled",
+          "D:GPT tools are disabled",
         );
         await expect(submit.execute({}, { sessionID: "unrelated" })).rejects.toThrow("not bound");
         expect(calls).toEqual([{ value: "revision" }, { value: "child revision" }]);
@@ -651,7 +651,7 @@ describe("OpenCodeBridge", () => {
       await expect(
         tools.get("paseo_echo_context")!.execute({ value: "blocked" }, { sessionID: "disabled" }),
       ).rejects.toMatchObject({
-        message: "D:GPT Studio tools are disabled for this session",
+        message: "D:GPT tools are disabled for this session",
         status: 403,
       });
       await dispose();
@@ -1050,7 +1050,9 @@ describe("OpenCodeBridge", () => {
         { method: "POST", headers, body: "{}" },
       );
       expect(unknownTool.status).toBe(404);
-      expect(await unknownTool.json()).toEqual({ error: "D:GPT Studio tool not found: missing" });
+      expect(await unknownTool.json()).toEqual({
+        error: "D:GPT tool not found: missing",
+      });
 
       const malformedBody = await fetch(
         `${plugin.baseUrl}/_internal/opencode/sessions/ses_errors/tools/echo_context`,

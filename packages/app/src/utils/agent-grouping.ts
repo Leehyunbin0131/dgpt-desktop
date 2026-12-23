@@ -7,7 +7,7 @@ import { isSidebarActiveAgent } from "@/utils/sidebar-agent-state";
  * For regular repos/directories, returns the cwd.
  */
 export function deriveProjectKey(cwd: string): string {
-  const worktreeMarker = ".dgpt-studio/worktrees/";
+  const worktreeMarker = ".dgpt-desktop/worktrees/";
   const idx = cwd.indexOf(worktreeMarker);
   if (idx !== -1) {
     // Return parent repo path (before .paseo/worktrees/)

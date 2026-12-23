@@ -35,7 +35,7 @@ export async function connectScheduleClient(
     throw {
       code: "DAEMON_NOT_RUNNING",
       message: `Cannot connect to daemon at ${resolvedHost}: ${message}`,
-      details: "Start the daemon with: dgpt-studio daemon start",
+      details: "Start the daemon with: dgpt-desktop daemon start",
     } satisfies CommandError;
   }
 }
@@ -130,7 +130,7 @@ function resolveScheduleTarget(args: {
     if (!currentAgentId) {
       throw {
         code: "INVALID_TARGET",
-        message: "--target self requires running inside a D:GPT Studio agent",
+        message: "--target self requires running inside a D:GPT agent",
       } satisfies CommandError;
     }
     return { type: "self", agentId: currentAgentId };

@@ -6,9 +6,9 @@ import { APP_PRIVILEGED_SCHEME, APP_SCHEME, createAppProtocolHandler } from "./a
 
 describe("app-scheme", () => {
   it("registers the product scheme with standard, secure, fetch, and codeCache privileges", () => {
-    expect(APP_SCHEME).toBe("dgpt-studio");
+    expect(APP_SCHEME).toBe("dgpt-desktop");
     expect(APP_PRIVILEGED_SCHEME).toEqual({
-      scheme: "dgpt-studio",
+      scheme: "dgpt-desktop",
       privileges: {
         standard: true,
         secure: true,
@@ -29,29 +29,31 @@ describe("app-scheme", () => {
       },
     });
 
-    const wrongHost = await handler({ url: "dgpt-studio://settings/general" });
+    const wrongHost = await handler({ url: "dgpt-desktop://settings/general" });
     expect(wrongHost.status).toBe(404);
 
     const rootIndexRedirect = await handler({
-      url: "dgpt-studio://app/index.html?serverId=s1#top",
+      url: "dgpt-desktop://app/index.html?serverId=s1#top",
     });
     expect(rootIndexRedirect.status).toBe(307);
-    expect(rootIndexRedirect.headers.get("location")).toBe("dgpt-studio://app/?serverId=s1#top");
+    expect(rootIndexRedirect.headers.get("location")).toBe("dgpt-desktop://app/?serverId=s1#top");
 
-    const nestedIndexRedirect = await handler({ url: "dgpt-studio://app/chat/index.html" });
+    const nestedIndexRedirect = await handler({ url: "dgpt-desktop://app/chat/index.html" });
     expect(nestedIndexRedirect.status).toBe(307);
-    expect(nestedIndexRedirect.headers.get("location")).toBe("dgpt-studio://app/chat");
+    expect(nestedIndexRedirect.headers.get("location")).toBe("dgpt-desktop://app/chat");
 
-    const traversal = await handler({ url: "dgpt-studio://app/..%2Fsecret.js" });
+    const traversal = await handler({ url: "dgpt-desktop://app/..%2Fsecret.js" });
     expect(traversal.status).toBe(404);
 
-    const encodedTraversal = await handler({ url: "dgpt-studio://app/%2e%2e%2fsecret.js" });
+    const encodedTraversal = await handler({ url: "dgpt-desktop://app/%2e%2e%2fsecret.js" });
     expect(encodedTraversal.status).toBe(404);
 
-    const spaRoute = await handler({ url: "dgpt-studio://app/new?serverId=srv-1" });
+    const spaRoute = await handler({ url: "dgpt-desktop://app/new?serverId=srv-1" });
     expect(spaRoute.status).toBe(200);
 
-    const jsAsset = await handler({ url: "dgpt-studio://app/_expo/static/js/web/entry-abc123.js" });
+    const jsAsset = await handler({
+      url: "dgpt-desktop://app/_expo/static/js/web/entry-abc123.js",
+    });
     expect(jsAsset.status).toBe(200);
 
     expect(fetchedUrls).toEqual([

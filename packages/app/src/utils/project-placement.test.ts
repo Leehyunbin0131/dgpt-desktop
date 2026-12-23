@@ -11,14 +11,14 @@ describe("project-placement", () => {
     expect(placement.checkout.isGit).toBe(false);
   });
 
-  it("normalizes dgpt-studio worktree paths into the parent repo key", () => {
+  it("normalizes dgpt-desktop worktree paths into the parent repo key", () => {
     const placement = deriveProjectPlacementFromCwd(
-      "/Users/test/repo/.dgpt-studio/worktrees/feature-x",
+      "/Users/test/repo/.dgpt-desktop/worktrees/feature-x",
     );
 
     expect(placement.projectKey).toBe("/Users/test/repo");
     expect(placement.projectName).toBe("repo");
-    expect(placement.checkout.cwd).toBe("/Users/test/repo/.dgpt-studio/worktrees/feature-x");
+    expect(placement.checkout.cwd).toBe("/Users/test/repo/.dgpt-desktop/worktrees/feature-x");
   });
 
   it("prefers an existing placement when present", () => {

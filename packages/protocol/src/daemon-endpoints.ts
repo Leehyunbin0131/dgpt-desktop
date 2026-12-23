@@ -141,11 +141,11 @@ export function parseHostPort(input: string): HostPortParts {
     throw new Error("Host is required");
   }
 
-  // IPv6: [::1]:4787
+  // IPv6: [::1]:4783
   if (trimmed.startsWith("[")) {
     const match = trimmed.match(/^\[([^\]]+)\]:(\d{1,5})$/);
     if (!match) {
-      throw new Error("Invalid host:port (expected [::1]:4787)");
+      throw new Error("Invalid host:port (expected [::1]:4783)");
     }
     const host = match[1].trim();
     if (!host) throw new Error("Host is required");
@@ -155,7 +155,7 @@ export function parseHostPort(input: string): HostPortParts {
 
   const match = trimmed.match(/^(.+):(\d{1,5})$/);
   if (!match) {
-    throw new Error("Invalid host:port (expected localhost:4787)");
+    throw new Error("Invalid host:port (expected localhost:4783)");
   }
   const host = match[1].trim();
   if (!host) throw new Error("Host is required");

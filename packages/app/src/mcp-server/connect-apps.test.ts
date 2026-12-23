@@ -112,13 +112,13 @@ describe("setup snippets", () => {
   it("sends a token only while tokens are on, with a placeholder until one is created", () => {
     const claudeCode = app("claude-code");
     expect(snippetText(claudeCode, { url, mode: tokensOn, token: null })).toBe(
-      "claude mcp add --transport http dgpt-studio http://127.0.0.1:6767/mcp --header 'Authorization: Bearer <token>'",
+      "claude mcp add --transport http dgpt-desktop http://127.0.0.1:6767/mcp --header 'Authorization: Bearer <token>'",
     );
     expect(snippetText(claudeCode, { url, mode: tokensOn, token: "pmcp_x" })).toBe(
-      "claude mcp add --transport http dgpt-studio http://127.0.0.1:6767/mcp --header 'Authorization: Bearer pmcp_x'",
+      "claude mcp add --transport http dgpt-desktop http://127.0.0.1:6767/mcp --header 'Authorization: Bearer pmcp_x'",
     );
     expect(snippetText(claudeCode, { url, mode: tokensOff, token: "pmcp_x" })).toBe(
-      "claude mcp add --transport http dgpt-studio http://127.0.0.1:6767/mcp",
+      "claude mcp add --transport http dgpt-desktop http://127.0.0.1:6767/mcp",
     );
   });
 
@@ -130,16 +130,16 @@ describe("setup snippets", () => {
     expect(snippetText(app("codex"), { url, mode: tokensOn, token: "pmcp_x" })).toBe(
       [
         "export PASEO_MCP_TOKEN=pmcp_x",
-        "codex mcp add dgpt-studio --url http://127.0.0.1:6767/mcp --bearer-token-env-var PASEO_MCP_TOKEN",
+        "codex mcp add dgpt-desktop --url http://127.0.0.1:6767/mcp --bearer-token-env-var PASEO_MCP_TOKEN",
       ].join("\n"),
     );
     expect(snippetText(app("codex"), { url, mode: tokensOff, token: null })).toBe(
-      "codex mcp add dgpt-studio --url http://127.0.0.1:6767/mcp",
+      "codex mcp add dgpt-desktop --url http://127.0.0.1:6767/mcp",
     );
     expect(snippetText(app("codex"), { url, mode: signIn, token: null })).toBe(
       [
-        "codex mcp add dgpt-studio --url http://127.0.0.1:6767/mcp",
-        "codex mcp login dgpt-studio",
+        "codex mcp add dgpt-desktop --url http://127.0.0.1:6767/mcp",
+        "codex mcp login dgpt-desktop",
       ].join("\n"),
     );
   });
@@ -147,23 +147,23 @@ describe("setup snippets", () => {
   it("writes an mcpServers entry for Cursor", () => {
     const cursor = app("cursor");
     expect(JSON.parse(snippetText(cursor, { url, mode: tokensOff, token: null }) ?? "")).toEqual({
-      mcpServers: { "dgpt-studio": { url } },
+      mcpServers: { "dgpt-desktop": { url } },
     });
     expect(JSON.parse(snippetText(cursor, { url, mode: tokensOn, token: "pmcp_x" }) ?? "")).toEqual(
-      { mcpServers: { "dgpt-studio": { url, headers: { Authorization: "Bearer pmcp_x" } } } },
+      { mcpServers: { "dgpt-desktop": { url, headers: { Authorization: "Bearer pmcp_x" } } } },
     );
   });
 
   it("saves OpenClaw's entry as one quoted shell word", () => {
     const openclaw = app("openclaw");
     expect(snippetText(openclaw, { url, mode: tokensOn, token: "pmcp_x" })).toBe(
-      `openclaw mcp set dgpt-studio '{"url":"${url}","transport":"streamable-http","headers":{"Authorization":"Bearer pmcp_x"}}'`,
+      `openclaw mcp set dgpt-desktop '{"url":"${url}","transport":"streamable-http","headers":{"Authorization":"Bearer pmcp_x"}}'`,
     );
     expect(snippetText(openclaw, { url, mode: tokensOff, token: null })).toBe(
-      `openclaw mcp set dgpt-studio '{"url":"${url}","transport":"streamable-http"}'`,
+      `openclaw mcp set dgpt-desktop '{"url":"${url}","transport":"streamable-http"}'`,
     );
     expect(snippetText(openclaw, { url, mode: signIn, token: null })).toContain(
-      `openclaw mcp add dgpt-studio --url ${url} --transport streamable-http --auth oauth`,
+      `openclaw mcp add dgpt-desktop --url ${url} --transport streamable-http --auth oauth`,
     );
   });
 
@@ -172,17 +172,17 @@ describe("setup snippets", () => {
     expect(snippetText(hermes, { url, mode: tokensOn, token: "pmcp_x" })).toBe(
       [
         "mcp_servers:",
-        "  dgpt-studio:",
+        "  dgpt-desktop:",
         `    url: "${url}"`,
         "    headers:",
         '      Authorization: "Bearer pmcp_x"',
       ].join("\n"),
     );
     expect(snippetText(hermes, { url, mode: tokensOff, token: null })).toBe(
-      ["mcp_servers:", "  dgpt-studio:", `    url: "${url}"`].join("\n"),
+      ["mcp_servers:", "  dgpt-desktop:", `    url: "${url}"`].join("\n"),
     );
     expect(snippetText(hermes, { url, mode: signIn, token: null })).toBe(
-      ["mcp_servers:", "  dgpt-studio:", `    url: "${url}"`, "    auth: oauth"].join("\n"),
+      ["mcp_servers:", "  dgpt-desktop:", `    url: "${url}"`, "    auth: oauth"].join("\n"),
     );
     // A YAML comment marker or quote in the URL stays inside the value.
     expect(
@@ -198,13 +198,13 @@ describe("setup snippets", () => {
     expect(app("other").docsUrl).toBeUndefined();
   });
 
-  it("opens Claude and Poke with D:GPT Studio filled in, and gives Grok a message to send", () => {
+  it("opens Claude and Poke with D:GPT filled in, and gives Grok a message to send", () => {
     const tunnelUrl = "https://abc.tunnel.example/mcp";
     expect(app("claude").open?.(tunnelUrl)).toBe(
-      "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=D%3AGPT%20Studio&connectorUrl=https%3A%2F%2Fabc.tunnel.example%2Fmcp",
+      "https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=D%3AGPT&connectorUrl=https%3A%2F%2Fabc.tunnel.example%2Fmcp",
     );
     expect(app("poke").open?.(tunnelUrl)).toBe(
-      "https://poke.com/integrations/new?name=D%3AGPT%20Studio&url=https%3A%2F%2Fabc.tunnel.example%2Fmcp",
+      "https://poke.com/integrations/new?name=D%3AGPT&url=https%3A%2F%2Fabc.tunnel.example%2Fmcp",
     );
     expect(snippetText(app("grok"), { url: tunnelUrl, mode: signIn, token: null })).toBe(
       `Add the MCP server ${tunnelUrl} and connect it.`,

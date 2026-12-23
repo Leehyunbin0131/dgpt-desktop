@@ -76,7 +76,7 @@ describe("renderPromptAttachmentAsText", () => {
       }),
     ).toBe(
       [
-        `D:GPT Studio review attachment (${mode})`,
+        `D:GPT review attachment (${mode})`,
         "CWD: /tmp/repo",
         "Base: main",
         "",

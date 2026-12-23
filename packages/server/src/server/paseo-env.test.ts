@@ -67,17 +67,14 @@ describe("paseo env contract", () => {
     expect(env.PATH).toBe("/custom/bin");
   });
 
-  test.runIf(process.platform === "linux")(
-    "strips D:GPT Studio desktop metadata after overlays",
-    () => {
-      const env = createExternalProcessEnv(baseEnv, {
-        CHROME_DESKTOP: "dgpt-studio.desktop",
-        PASEO_DESKTOP_SANDBOX_REASON: "user namespaces available",
-      });
-      expect(env.CHROME_DESKTOP).toBeUndefined();
-      expect(env.PASEO_DESKTOP_SANDBOX_REASON).toBeUndefined();
-    },
-  );
+  test.runIf(process.platform === "linux")("strips D:GPT metadata after overlays", () => {
+    const env = createExternalProcessEnv(baseEnv, {
+      CHROME_DESKTOP: "dgpt-desktop.desktop",
+      PASEO_DESKTOP_SANDBOX_REASON: "user namespaces available",
+    });
+    expect(env.CHROME_DESKTOP).toBeUndefined();
+    expect(env.PASEO_DESKTOP_SANDBOX_REASON).toBeUndefined();
+  });
 
   test("applies non-control overlays to external process env", () => {
     const env = createExternalProcessEnv(baseEnv, { PATH: "/custom/bin" }, { CUSTOM: "value" });
@@ -165,7 +162,7 @@ describe("paseo env contract", () => {
     expect(linuxEnv.NoDefaultCurrentDirectoryInExePath).toBeUndefined();
   });
 
-  test("does not use user NODE_ENV as D:GPT Studio runtime mode", () => {
+  test("does not use user NODE_ENV as D:GPT runtime mode", () => {
     expect(resolvePaseoNodeEnv({ NODE_ENV: "development" })).toBeUndefined();
     expect(resolvePaseoNodeEnv({ NODE_ENV: "development", PASEO_NODE_ENV: "production" })).toBe(
       "production",

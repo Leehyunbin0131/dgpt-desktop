@@ -59,13 +59,13 @@ describe("mobile external protocol consent runtime", () => {
     expect(await fourth).toBe(false);
   });
 
-  it("refuses blocked and internal dgpt-studio:// URLs without creating a prompt", async () => {
+  it("refuses blocked and internal dgpt-desktop:// URLs without creating a prompt", async () => {
     const runtime = createMobileExternalProtocolRuntime(createFakeStorage());
 
     expect(await runtime.policy.authorize("intent://scan")).toBe(false);
     expect(await runtime.policy.authorize("content://com.android.contacts/1")).toBe(false);
-    expect(await runtime.policy.authorize("dgpt-studio://h/s1/agent/a1")).toBe(false);
-    expect(await runtime.policy.authorize("dgpt-studio://pair#offer=abc")).toBe(false);
+    expect(await runtime.policy.authorize("dgpt-desktop://h/s1/agent/a1")).toBe(false);
+    expect(await runtime.policy.authorize("dgpt-desktop://pair#offer=abc")).toBe(false);
     expect(runtime.prompts.getPending()).toBeNull();
   });
 });

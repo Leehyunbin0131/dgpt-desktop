@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "D:GPT Studio",
-  "short_name": "D:GPT Studio",
+  "name": "D:GPT for Desktop",
+  "short_name": "D:GPT",
   "description": "Monitor and control local AI coding agents from anywhere.",
   "start_url": "/",
   "scope": "/",

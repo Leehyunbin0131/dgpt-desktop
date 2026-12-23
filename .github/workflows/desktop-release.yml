@@ -3,7 +3,7 @@ name: Desktop Release
 run-name: ${{ github.event.inputs.nightly_version && format('Desktop Nightly {0}', github.event.inputs.nightly_version) || github.event_name == 'workflow_dispatch' && format('Desktop Release {0}', github.event.inputs.tag) || format('Desktop Release {0}', github.ref_name) }}
 
 on:
-  # Automatic triggers disabled in D:GPT Studio; dgpt-desktop-release.yml owns releases.
+  # Automatic triggers disabled in D:GPT for Desktop; dgpt-desktop-release.yml owns releases.
   workflow_dispatch:
     inputs:
       tag:

@@ -268,7 +268,7 @@ describe("AgentManager conversation rewind", () => {
     await harness.prompt("B");
     session.nextRewind = { kind: "unknown", applied: true };
 
-    const unknown = "D:GPT Studio could not confirm whether the conversation was rewound.";
+    const unknown = "D:GPT could not confirm whether the conversation was rewound.";
     await expect(manager.rewind(agentId, "B", "conversation")).rejects.toThrow(unknown);
     await expect(harness.prompt("C")).rejects.toThrow(unknown);
     await expect(manager.rewind(agentId, "A", "conversation")).rejects.toThrow(unknown);
@@ -423,7 +423,7 @@ describe("AgentManager conversation rewind", () => {
     // The provider's history still holds the rewound child; importing it must not bring it back.
     session.history.push(
       { type: "user_message", text: "C", messageId: "C" },
-      { type: "assistant_message", text: "continued outside D:GPT Studio" },
+      { type: "assistant_message", text: "continued outside D:GPT" },
     );
     session.historySubagentEvents = [
       {
@@ -444,7 +444,7 @@ describe("AgentManager conversation rewind", () => {
     expect(await reloadAgent(restarted, agentId)).toEqual({ kind: "appended" });
     expect((await restarted.getTimeline(agentId)).slice(-2)).toMatchObject([
       { type: "user_message", text: "C" },
-      { type: "assistant_message", text: "continued outside D:GPT Studio" },
+      { type: "assistant_message", text: "continued outside D:GPT" },
     ]);
 
     expect(await listed()).toEqual(["child-of-A"]);
@@ -495,7 +495,7 @@ describe("AgentManager conversation rewind", () => {
     await reloadAgent(manager, agentId);
 
     await expect(harness.prompt("C")).rejects.toThrow(
-      "D:GPT Studio could not confirm whether the conversation was rewound.",
+      "D:GPT could not confirm whether the conversation was rewound.",
     );
     // The reload did not wipe the conversation.
     expect((await harness.activeTexts()).slice(0, 5)).toEqual([
@@ -544,7 +544,7 @@ describe("AgentManager conversation rewind", () => {
       "B",
       "reply to B",
       "C",
-      expect.stringContaining("[System Error] D:GPT Studio could not confirm"),
+      expect.stringContaining("[System Error] D:GPT could not confirm"),
       "D",
       "reply to D",
     ]);
@@ -646,7 +646,7 @@ describe("AgentManager conversation rewind", () => {
     session.nextRewind = { kind: "unreported", applied: true };
 
     // Rewinding the only prompt leaves an empty history, which may also mean no replay.
-    const unknown = "D:GPT Studio could not confirm whether the conversation was rewound.";
+    const unknown = "D:GPT could not confirm whether the conversation was rewound.";
     await expect(manager.rewind(agentId, "A", "conversation")).rejects.toThrow(unknown);
     await expect(harness.prompt("B")).rejects.toThrow(unknown);
 

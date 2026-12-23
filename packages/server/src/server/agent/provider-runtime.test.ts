@@ -62,7 +62,7 @@ describe("agent provider runtime", () => {
     const start = vi.spyOn(OpenCodeBridge.prototype, "start");
     try {
       const runtime = await createAgentProviderRuntime({
-        paseoHome: join(home, ".dgpt-studio"),
+        paseoHome: join(home, ".dgpt-desktop"),
         logger: createTestLogger(),
         snapshotManager: {},
       });

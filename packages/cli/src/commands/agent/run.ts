@@ -353,7 +353,7 @@ function validateRunWorkspaceOptions(options: AgentRunOptions): void {
     throw {
       code: "INVALID_OPTIONS",
       message: "Worktree options require --new-workspace worktree",
-      details: "Usage: dgpt-studio run --new-workspace worktree [worktree options] <prompt>",
+      details: "Usage: dgpt-desktop run --new-workspace worktree [worktree options] <prompt>",
     } satisfies CommandError;
   }
 
@@ -392,7 +392,7 @@ function validateRunOptions(prompt: string, options: AgentRunOptions, outputSche
     throw {
       code: "MISSING_PROMPT",
       message: "A prompt is required",
-      details: "Usage: dgpt-studio agent run [options] <prompt>",
+      details: "Usage: dgpt-desktop agent run [options] <prompt>",
     } satisfies CommandError;
   }
 
@@ -616,7 +616,7 @@ export async function runRunCommand(
         code: "INVALID_THINKING_OPTION",
         message: "--thinking cannot be empty",
         details:
-          'Provide a thinking option ID. Use "dgpt-studio provider models <provider> --thinking" to list valid IDs.',
+          'Provide a thinking option ID. Use "dgpt-desktop provider models <provider> --thinking" to list valid IDs.',
       };
       throw error;
     }

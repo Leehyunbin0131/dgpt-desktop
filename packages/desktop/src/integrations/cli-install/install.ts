@@ -36,7 +36,7 @@ function buildCmdTrampoline(shimPath: string): string {
     "@echo off",
     `set "BUNDLED_CLI=${shimPath}"`,
     `if not exist "%BUNDLED_CLI%" (`,
-    `  echo D:GPT Studio CLI not found at %BUNDLED_CLI% — is D:GPT Studio installed? 1>&2`,
+    `  echo D:GPT for Desktop CLI not found at %BUNDLED_CLI% — is D:GPT installed? 1>&2`,
     `  exit /b 1`,
     `)`,
     `call "%BUNDLED_CLI%" %*`,

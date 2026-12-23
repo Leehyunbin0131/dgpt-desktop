@@ -309,7 +309,7 @@ export const es: TranslationResources = {
       removePluginCommandAttachments: "Quita los archivos adjuntos para ejecutar /{{command}}.",
       failedToSend: "No se pudo enviar el mensaje",
       sendConnectionLost:
-        "Se perdió la conexión. D:GPT Studio no pudo confirmar que se enviara tu mensaje.",
+        "Se perdió la conexión. D:GPT no pudo confirmar que se enviara tu mensaje.",
       failedToCreateAgent: "No se pudo crear el agente",
       noHostSelected: "Ningún anfitrión seleccionado",
       initialPromptRequired: "Se requiere aviso inicial",
@@ -483,7 +483,7 @@ export const es: TranslationResources = {
       details: "Detalles",
     },
     dictation: {
-      insecureContext: "Abre D:GPT Studio por HTTPS o en localhost para usar el micrófono.",
+      insecureContext: "Abre D:GPT por HTTPS o en localhost para usar el micrófono.",
       unsupported: "El dictado no está disponible en este navegador.",
       noMicrophone: "Conecta un micrófono e inténtalo de nuevo.",
       permissionDenied: "Permite el acceso al micrófono e inténtalo de nuevo.",
@@ -631,7 +631,7 @@ export const es: TranslationResources = {
       copied: "Copiado",
     },
     linkActions: {
-      openInPaseo: "Abrir en D:GPT Studio",
+      openInPaseo: "Abrir en D:GPT",
       openInDefaultBrowser: "Abrir en el navegador predeterminado",
       openInExternalApp: "Abrir en una aplicación externa",
       copyLink: "Copiar enlace",
@@ -1557,7 +1557,7 @@ export const es: TranslationResources = {
       discord: "Discord",
       github: "Crear incidencia en GitHub",
       whatsNew: "Novedades",
-      appName: "D:GPT Studio",
+      appName: "D:GPT",
     },
     sections: {
       search: "Buscar",
@@ -1583,7 +1583,7 @@ export const es: TranslationResources = {
       confirmations: {
         removeTitle: "¿Quitar proyecto?",
         removeMessage:
-          '¿Quitar "{{projectName}}"?\n\nEsto quitará el proyecto de D:GPT Studio. Los archivos en el disco no se cambiarán.',
+          '¿Quitar "{{projectName}}"?\n\nEsto quitará el proyecto de D:GPT. Los archivos en el disco no se cambiarán.',
         removeMessageWithWorkspaces:
           '¿Quitar "{{projectName}}"?\n\nEsto archivará {{workspaces}} y cerrará las terminales. Los archivos en el disco no se cambiarán.',
         removeMessageWithAgents:
@@ -1591,9 +1591,9 @@ export const es: TranslationResources = {
         removeMessageWithRunningAgents:
           '¿Quitar "{{projectName}}"?\n\nEsto archivará {{workspaces}} y detendrá {{runningAgents}} (archivando {{agents}} y cerrando las terminales). Los archivos en el disco no se cambiarán.',
         removeMessageDisposingWorktrees:
-          '¿Quitar "{{projectName}}"?\n\nEsto archivará {{workspaces}}, cerrará las terminales y eliminará los worktrees de D:GPT Studio. Tu carpeta del proyecto no se cambiará.',
+          '¿Quitar "{{projectName}}"?\n\nEsto archivará {{workspaces}}, cerrará las terminales y eliminará los worktrees de D:GPT. Tu carpeta del proyecto no se cambiará.',
         removeMessageDisposingWorktreesWithAgents:
-          '¿Quitar "{{projectName}}"?\n\nEsto archivará {{workspaces}} y {{agents}}, cerrará las terminales y eliminará los worktrees de D:GPT Studio. Tu carpeta del proyecto no se cambiará.',
+          '¿Quitar "{{projectName}}"?\n\nEsto archivará {{workspaces}} y {{agents}}, cerrará las terminales y eliminará los worktrees de D:GPT. Tu carpeta del proyecto no se cambiará.',
         removeMessageWithWarnings: '¿Quitar "{{projectName}}"?\n\n{{warnings}}',
         workspaceCount_one: "{{count}} espacio de trabajo",
         workspaceCount_other: "{{count}} espacios de trabajo",
@@ -1789,7 +1789,7 @@ export const es: TranslationResources = {
           "Esto detendrá el demonio incorporado inmediatamente. Se detendrán los agentes en ejecución y los terminales conectados al demonio integrado.",
         pauseAndStop: "Pausa y para",
         registrationFailed:
-          "Built-in daemon started, but D:GPT Studio could not save the localhost connection. Toggle daemon management off and on again, or add localhost manually.",
+          "Built-in daemon started, but D:GPT could not save the localhost connection. Toggle daemon management off and on again, or add localhost manually.",
         pausedStopFailed:
           "La gestión del demonio integrado se pausó, peroPaseono pudo detener el demonio.",
         updateFailed: "No se puede actualizar la gestión de demonios integrada.",
@@ -1811,7 +1811,7 @@ export const es: TranslationResources = {
       fullStatus: {
         title: "Estado completo",
         modalTitle: "EstadoDaemon",
-        hint: "Ejecuta`dgpt-studio daemon status`y muestra la salida.",
+        hint: "Ejecuta`dgpt-desktop daemon status`y muestra la salida.",
         view: "Ver estado",
         copied: "Estado copiado al portapapeles.",
         fetchFailed: "No se pudo recuperar el estado del demonio:{{message}}",
@@ -1943,14 +1943,14 @@ export const es: TranslationResources = {
       cli: {
         statusFailed: "No se puede verificar el estado de instalación deCLI.",
         installFailed: "No se puede instalar elPaseoCLI.",
-        uninstallFailed: "No se pudo desinstalar la CLI de D:GPT Studio.",
+        uninstallFailed: "No se pudo desinstalar la CLI de D:GPT for Desktop.",
         keptForeign:
-          "Se conservó un comando dgpt-studio que D:GPT Studio no instaló. Elimínalo tú mismo para desinstalarlo.",
+          "Se conservó un comando dgpt-desktop que D:GPT no instaló. Elimínalo tú mismo para desinstalarlo.",
       },
     },
   },
   rootError: {
-    title: "D:GPT Studio tuvo un problema.",
+    title: "D:GPT tuvo un problema.",
     body: "Vuelve a intentarlo para recargar la app. Si sigue ocurriendo, incluye los detalles de abajo al reportarlo.",
     details: "Detalles",
   },
@@ -2033,7 +2033,7 @@ export const es: TranslationResources = {
   },
   onboarding: {
     setup: {
-      title: "D:GPT Studio",
+      title: "D:GPT",
       stepCounter: "Paso {{current}} de {{total}}",
       skip: "Omitir configuración",
       continue: "Continuar",
@@ -2041,7 +2041,7 @@ export const es: TranslationResources = {
       steps: {
         appearance: {
           label: "Apariencia",
-          title: "Te damos la bienvenida a D:GPT Studio",
+          title: "Te damos la bienvenida a D:GPT",
           description: "Empecemos por elegir una apariencia",
         },
         providers: {
@@ -2068,14 +2068,14 @@ export const es: TranslationResources = {
         },
         orchestration: {
           label: "Orquestación",
-          title: "Deja que los agentes usen D:GPT Studio",
+          title: "Deja que los agentes usen D:GPT",
           description: "Deja que tus agentes creen espacios de trabajo y hablen con otros agentes",
         },
         phone: {
           label: "Móvil",
           title: "Lleva tus agentes contigo",
           description:
-            "La app móvil nativa completa te permite controlar cualquier ordenador con D:GPT Studio desde tu teléfono",
+            "La app móvil nativa completa te permite controlar cualquier ordenador con D:GPT desde tu teléfono",
           appStore: "App Store",
           googlePlay: "Google Play",
         },
@@ -2333,10 +2333,10 @@ export const es: TranslationResources = {
       description: "Este host rechazó la contraseña guardada.",
     },
     updateRequired: {
-      title: "Actualiza D:GPT Studio para conectar",
-      incompatibleDescription: "Este host requiere una versión más reciente de D:GPT Studio.",
+      title: "Actualiza D:GPT para conectar",
+      incompatibleDescription: "Este host requiere una versión más reciente de D:GPT.",
       unsupportedAuthDescription:
-        "Este host requiere un método de inicio de sesión que esta versión de D:GPT Studio no admite.",
+        "Este host requiere un método de inicio de sesión que esta versión de D:GPT no admite.",
     },
     pairingRequired: {
       title: "Emparejamiento requerido",
@@ -2387,7 +2387,7 @@ export const es: TranslationResources = {
       keyChanged: {
         title: "La identidad del host cambió",
         description:
-          "Este enlace usa el mismo ID de host que «{{label}}», pero una clave de cifrado distinta. Esto ocurre si restableciste D:GPT Studio en esa máquina, o si alguien intenta suplantar tu host.",
+          "Este enlace usa el mismo ID de host que «{{label}}», pero una clave de cifrado distinta. Esto ocurre si restableciste D:GPT en esa máquina, o si alguien intenta suplantar tu host.",
         passwordNote:
           "Reemplazar la identidad borra la contraseña guardada para este host. Continúa solo si restableciste este host tú mismo.",
         savedKeyLabel: "Clave guardada",
@@ -2458,7 +2458,7 @@ export const es: TranslationResources = {
     },
     remoteSsh: {
       title: "SSH remoto",
-      helper: "Conéctate a un daemon de D:GPT Studio en el host remoto.",
+      helper: "Conéctate a un daemon de D:GPT en el host remoto.",
       fields: {
         target: "Host SSH",
         password: "Contraseña del daemon",
@@ -2521,7 +2521,7 @@ export const es: TranslationResources = {
       enableDescription:
         "El relé permite conectar este dispositivo desde cualquier lugar. El tráfico de emparejamiento está cifrado de extremo a extremo.",
       relayDocs: "Cómo funciona el relé",
-      relayDocsAccessibility: "Leer cómo funciona el relé de D:GPT Studio",
+      relayDocsAccessibility: "Leer cómo funciona el relé de D:GPT",
       enableRelay: "Habilitar relé",
       enablingRelay: "Habilitando...",
       notNow: "Ahora no",
@@ -2529,7 +2529,7 @@ export const es: TranslationResources = {
         "Sin relé, conéctese directamente por TCP, Tailscale u otra VPN. No se crea ningún código QR.",
       tailscaleDocs: "Configurar Tailscale",
       tailscaleDocsAccessibility: "Leer cómo conectarse con Tailscale",
-      updateRequired: "Actualice el host para habilitar el relé desde D:GPT Studio.",
+      updateRequired: "Actualice el host para habilitar el relé desde D:GPT.",
       unavailable: "Oferta de maridaje no disponible.",
       hint: "Escanee este códigoQRconPaseoen su teléfono o copie el enlace a continuación.",
       securityWarning:
@@ -2627,7 +2627,7 @@ export const es: TranslationResources = {
         alwaysUseFilename: "Usar siempre para {{filename}}",
         option: "{{title}} — {{owner}}",
         builtin: {
-          owner: "D:GPT Studio",
+          owner: "D:GPT",
           markdown: "Markdown",
           html: "HTML",
           image: "Imagen",
@@ -2724,8 +2724,8 @@ export const es: TranslationResources = {
       other: "usó {{count}} herramientas adicionales",
     },
     paseoCalls: {
-      one: "llamó a D:GPT Studio {{count}} vez",
-      other: "llamó a D:GPT Studio {{count}} veces",
+      one: "llamó a D:GPT {{count}} vez",
+      other: "llamó a D:GPT {{count}} veces",
     },
     and: "y",
   },
@@ -2898,7 +2898,7 @@ export const es: TranslationResources = {
       backToHosts: "Volver a hosts",
       routesTitle: "Cómo se conecta este dispositivo",
       routesInfo:
-        "Rutas guardadas que usa este dispositivo para llegar a este host. D:GPT Studio elige la más rápida disponible.",
+        "Rutas guardadas que usa este dispositivo para llegar a este host. D:GPT elige la más rápida disponible.",
       addRoute: "Añadir ruta",
       activeRoute: "Activa",
     },
@@ -2971,7 +2971,7 @@ export const es: TranslationResources = {
       send: "Enviar",
       sending: "Enviando...",
       sentTitle: "Notificación de prueba enviada",
-      sentDescription: "D:GPT Studio entregó la notificación al sistema operativo.",
+      sentDescription: "D:GPT entregó la notificación al sistema operativo.",
       sendFailedTitle: "No se pudo enviar la notificación de prueba",
     },
     hostSections: {
@@ -2994,14 +2994,14 @@ export const es: TranslationResources = {
     metadataGeneration: {
       title: "Generación de metadatos",
       description:
-        "Elige el modelo y las instrucciones que D:GPT Studio usa para títulos de espacios de trabajo, nombres de ramas, mensajes de commit y borradores de pull requests",
+        "Elige el modelo y las instrucciones que D:GPT usa para títulos de espacios de trabajo, nombres de ramas, mensajes de commit y borradores de pull requests",
       selection: "Selección de modelo",
       automatic: "Automática",
       preferred: "Manual",
-      automaticHint: "D:GPT Studio elige un modelo rápido disponible",
-      preferredHint: "Elige el modelo que usa D:GPT Studio",
+      automaticHint: "D:GPT elige un modelo rápido disponible",
+      preferredHint: "Elige el modelo que usa D:GPT",
       model: "Modelo",
-      modelHint: "Solo se usa este modelo. Si falla, D:GPT Studio no prueba otro modelo",
+      modelHint: "Solo se usa este modelo. Si falla, D:GPT no prueba otro modelo",
       instructions: "Instrucciones",
       instructionsHint: "Se aplican a todos los metadatos generados en este host",
       instructionsPlaceholder:
@@ -3083,10 +3083,10 @@ export const es: TranslationResources = {
       pluginExecutionBypass: {
         label: "Ejecutar plugins sin preguntar",
         description:
-          "Cualquier host conectado puede ejecutar código de plugins en D:GPT Studio y acceder a tus otros hosts",
+          "Cualquier host conectado puede ejecutar código de plugins en D:GPT y acceder a tus otros hosts",
         confirmTitle: "¿Ejecutar plugins sin preguntar?",
         confirmMessage:
-          "Cualquier host conectado puede ejecutar código de plugins en D:GPT Studio y acceder a tus otros hosts conectados. Actívalo solo si confías en cada host al que te conectas.",
+          "Cualquier host conectado puede ejecutar código de plugins en D:GPT y acceder a tus otros hosts conectados. Actívalo solo si confías en cada host al que te conectas.",
         confirmAction: "Activar",
       },
       externalAppLinks: {
@@ -3247,7 +3247,7 @@ export const es: TranslationResources = {
         viewChanges: "Ver cambios",
         confirmTitle: "¿Cambiar a Nightly?",
         confirmMessage:
-          "Se compila una nueva Nightly desde main los días en que cambia. Algo puede fallar. Elige Stable si dependes de D:GPT Studio para tu trabajo diario.",
+          "Se compila una nueva Nightly desde main los días en que cambia. Algo puede fallar. Elige Stable si dependes de D:GPT para tu trabajo diario.",
         confirmLabel: "Usar Nightly",
       },
       autoUpdate: {
@@ -3267,8 +3267,7 @@ export const es: TranslationResources = {
         label: "Actualizaciones de aplicaciones",
         readyToInstall: "Listo para instalar:{{version}}",
         downloadTitle: "Descargar actualización de escritorio",
-        downloadMessage:
-          "Esto descarga e instala la actualización de D:GPT Studio en esta computadora.",
+        downloadMessage: "Esto descarga e instala la actualización de D:GPT en esta computadora.",
         downloadConfirm: "Descargar e instalar",
         download: "Descargar",
         downloadTo: "Descargar {{version}}",
@@ -3464,7 +3463,7 @@ export const es: TranslationResources = {
       commandLine: {
         title: "línea de comando",
         description: "Agentes de control y script desde tu terminal",
-        accessibilityLabel: "Instalar la CLI de D:GPT Studio",
+        accessibilityLabel: "Instalar la CLI de D:GPT for Desktop",
       },
     },
     permissions: {
@@ -3569,12 +3568,12 @@ export const es: TranslationResources = {
         ...en.settings.host.skills,
         sectionTitle: "Habilidades de orquestación",
         title: "Habilidades de orquestación",
-        description: "Enseña a tus agentes a usar las herramientas de D:GPT Studio",
+        description: "Enseña a tus agentes a usar las herramientas de D:GPT",
         updateAvailable: "Actualización disponible",
         updateTitle: "¿Actualizar las habilidades dePaseo?",
         uninstallTitle: "¿Desinstalar las habilidadesPaseo?",
         uninstallMessage:
-          "Elimina todas las habilidades de orquestación D:GPT Studio de ~/.agents, ~/.claude, ~/.codex y ~/.gemini/config.",
+          "Elimina todas las habilidades de orquestación D:GPT de ~/.agents, ~/.claude, ~/.codex y ~/.gemini/config.",
         choose: "Elegir habilidades",
         chooseAll: "Todas las habilidades",
         chooseAllHint:
@@ -3624,7 +3623,7 @@ export const es: TranslationResources = {
           },
           browser: {
             title: "Navegador",
-            hint: "Controla las pestañas del navegador de D:GPT Studio, incluido el estado con sesión iniciada. Actívalo solo para agentes de confianza.",
+            hint: "Controla las pestañas del navegador de D:GPT, incluido el estado con sesión iniciada. Actívalo solo para agentes de confianza.",
           },
         },
       },
@@ -3633,7 +3632,7 @@ export const es: TranslationResources = {
         unavailable: "Conéctese a este host para administrar la orquestación",
         enableTools: {
           title: "Habilitar herramientas",
-          hint: "Permite que D:GPT Studio y los plugins proporcionen herramientas a los agentes.",
+          hint: "Permite que D:GPT y los plugins proporcionen herramientas a los agentes.",
           accessibilityLabel: "Habilitar herramientas",
           updateFailed: "No se pudieron actualizar las herramientas.",
         },
@@ -3799,7 +3798,7 @@ export const es: TranslationResources = {
         },
         update: {
           desktopManagedHint:
-            "Este daemon está administrado por D:GPT Studio. Actualiza D:GPT Studio en el host.",
+            "Este daemon está administrado por D:GPT. Actualiza D:GPT en el host.",
           title: "Update daemon",
           hint: "Update the daemon to the latest version and restart it",
           confirm: "Update",
@@ -4039,7 +4038,7 @@ export const es: TranslationResources = {
         cancel: "Cancelar",
       },
       dangerZone: "Zona de peligro",
-      removeHint: "Quita este proyecto de D:GPT Studio sin eliminar los archivos en el disco",
+      removeHint: "Quita este proyecto de D:GPT sin eliminar los archivos en el disco",
     },
   },
   externalProtocolPrompt: {

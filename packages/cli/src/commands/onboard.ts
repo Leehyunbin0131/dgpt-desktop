@@ -116,16 +116,16 @@ function printNextSteps(pairingUrl: string | null, paseoHome: string, richUi: bo
   const daemonLogPath = path.join(paseoHome, "daemon.log");
   const nextStepsLines = [
     pairingUrl
-      ? "1. Open D:GPT Studio and scan the QR code above, or paste the pairing link."
-      : "1. Open D:GPT Studio and connect to your daemon.",
+      ? "1. Open D:GPT and scan the QR code above, or paste the pairing link."
+      : "1. Open D:GPT and connect to your daemon.",
     `2. Desktop app: ${REPOSITORY_URL}/releases/latest`,
-    `3. Example: dgpt-studio run --home ${JSON.stringify(paseoHome)} --output-schema schema.json "extract fields"`,
+    `3. Example: dgpt-desktop run --home ${JSON.stringify(paseoHome)} --output-schema schema.json "extract fields"`,
   ];
   const quickReferenceLines = [
-    "1. dgpt-studio --help",
-    `2. dgpt-studio ls --home ${JSON.stringify(paseoHome)}`,
-    `3. dgpt-studio run --home ${JSON.stringify(paseoHome)} "your prompt"`,
-    `4. dgpt-studio status --home ${JSON.stringify(paseoHome)}`,
+    "1. dgpt-desktop --help",
+    `2. dgpt-desktop ls --home ${JSON.stringify(paseoHome)}`,
+    `3. dgpt-desktop run --home ${JSON.stringify(paseoHome)} "your prompt"`,
+    `4. dgpt-desktop status --home ${JSON.stringify(paseoHome)}`,
     `5. Daemon logs: ${daemonLogPath}`,
   ];
 
@@ -238,7 +238,7 @@ async function shouldEnableRelay(paseoHome: string, richUi: boolean): Promise<bo
 export async function runOnboard(options: OnboardOptions): Promise<void> {
   const richUi = process.stdin.isTTY && process.stdout.isTTY;
   if (richUi) {
-    intro("Welcome to D:GPT Studio");
+    intro("Welcome to D:GPT");
   }
 
   if (options.listen && options.port) {
@@ -253,7 +253,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   const alreadyRunning = await readDaemonInstance(paseoHome);
   persistSetupChoices(paseoHome, options);
   if (richUi) {
-    renderNote(paseoHome, "D:GPT Studio home");
+    renderNote(paseoHome, "D:GPT home");
   }
 
   const voiceEnabled = await resolveAndPersistVoice(paseoHome, options);
@@ -280,7 +280,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   if (options.relay === false) {
     log.message("Relay pairing skipped because --no-relay was provided.");
     printNextSteps(null, paseoHome, richUi);
-    if (richUi) outro("D:GPT Studio daemon is running.");
+    if (richUi) outro("D:GPT daemon is running.");
     return;
   }
 
@@ -294,7 +294,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
     if (!shouldEnable) {
       printDirectConnectionGuidance();
       printNextSteps(null, paseoHome, richUi);
-      if (richUi) outro("D:GPT Studio daemon is running.");
+      if (richUi) outro("D:GPT daemon is running.");
       return;
     }
     pairing = await resolveLocalPairingOffer({ paseoHome, enableRelay: true });
@@ -305,7 +305,7 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
     log.warn("Relay pairing URL is unavailable for this daemon configuration.");
     printNextSteps(null, paseoHome, richUi);
     if (richUi) {
-      outro("D:GPT Studio daemon is running.");
+      outro("D:GPT daemon is running.");
     }
     return;
   }
@@ -319,6 +319,6 @@ export async function runOnboard(options: OnboardOptions): Promise<void> {
   );
   printNextSteps(pairing.url, paseoHome, richUi);
   if (richUi) {
-    outro("D:GPT Studio is ready!");
+    outro("D:GPT is ready!");
   }
 }

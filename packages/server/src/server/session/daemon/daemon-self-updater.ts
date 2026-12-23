@@ -45,8 +45,7 @@ const defaultRuntime: DaemonSelfUpdateRuntime = {
   installOrigin: daemonInstallOriginRuntime,
 };
 
-const DESKTOP_MANAGED_UPDATE_ERROR =
-  "This daemon is managed by D:GPT Studio. Update D:GPT Studio on the host.";
+const DESKTOP_MANAGED_UPDATE_ERROR = "This daemon is managed by D:GPT. Update D:GPT on the host.";
 
 export class DaemonSelfUpdater {
   private inProgress = false;

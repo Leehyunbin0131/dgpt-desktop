@@ -34,7 +34,7 @@ export PASEO_CORS_ORIGINS="${PASEO_CORS_ORIGINS:-*}"
 npm --prefix "$DESKTOP_DIR" run build:main
 
 echo "══════════════════════════════════════════════════════"
-echo "  D:GPT Studio Dev"
+echo "  D:GPT Dev"
 echo "══════════════════════════════════════════════════════"
 echo "  Metro:      ${EXPO_DEV_URL}"
 echo "  Daemon:     ${PASEO_LISTEN}"

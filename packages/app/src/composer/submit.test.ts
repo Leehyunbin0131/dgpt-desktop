@@ -56,9 +56,7 @@ describe("submitAgentInput", () => {
 
     expect(result).toBe("failed");
     expect(draft).toBe("hello");
-    expect(sendError).toBe(
-      "Connection lost. D:GPT Studio could not confirm that your message was sent.",
-    );
+    expect(sendError).toBe("Connection lost. D:GPT could not confirm that your message was sent.");
   });
 
   it("clears the composer before an in-flight submit resolves", async () => {

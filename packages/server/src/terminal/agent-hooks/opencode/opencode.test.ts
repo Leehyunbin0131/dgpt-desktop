@@ -133,7 +133,7 @@ describe("OpenCode terminal agent hooks", () => {
   });
 
   it("runs the CLI of the app that opened the terminal", async () => {
-    const cli = "/opt/DGPT Studio/resources/bin/dgpt-studio";
+    const cli = "/opt/DGPT for Desktop/resources/bin/dgpt-desktop";
     const { plugin, commands } = loadInstalledPlugin("terminal-1", Promise.resolve(0), {
       PASEO_HOOK_CLI: cli,
     });

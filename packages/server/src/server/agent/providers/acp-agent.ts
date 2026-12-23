@@ -1078,7 +1078,7 @@ function resolveAcpClientInfo(): { name: string; title: string; version: string 
   if (!cachedAcpClientInfo) {
     cachedAcpClientInfo = {
       name: "paseo",
-      title: "D:GPT Studio",
+      title: "D:GPT",
       version: resolveDaemonVersion(import.meta.url),
     };
   }

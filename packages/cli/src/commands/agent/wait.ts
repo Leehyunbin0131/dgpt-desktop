@@ -102,8 +102,8 @@ export function buildWaitResult(args: {
 
   if (state.status === "timeout") {
     const timeoutMessage = timeoutLabel
-      ? `Agent did not finish within ${timeoutLabel}. Run \`dgpt-studio wait ${resolvedAgentId}\` again to keep waiting.`
-      : `Agent wait timed out. Run \`dgpt-studio wait ${resolvedAgentId}\` again to keep waiting.`;
+      ? `Agent did not finish within ${timeoutLabel}. Run \`dgpt-desktop wait ${resolvedAgentId}\` again to keep waiting.`
+      : `Agent wait timed out. Run \`dgpt-desktop wait ${resolvedAgentId}\` again to keep waiting.`;
     return {
       agentId: resolvedAgentId,
       status: "timeout",
@@ -127,7 +127,7 @@ export function buildWaitResult(args: {
       throw {
         code: "AGENT_NOT_FOUND",
         message: state.error ?? `Agent not found: ${resolvedAgentId}`,
-        details: "Use `dgpt-studio ls` to list available agents",
+        details: "Use `dgpt-desktop ls` to list available agents",
       } satisfies CommandError;
     }
     return {
@@ -160,7 +160,7 @@ export async function runWaitCommand(
     throw {
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
-      details: "Usage: dgpt-studio agent wait <id>",
+      details: "Usage: dgpt-desktop agent wait <id>",
     } satisfies CommandError;
   }
 

@@ -1,9 +1,9 @@
 {
   "name": "@getpaseo/desktop",
-  "version": "0.22.3",
+  "version": "0.22.4",
   "private": true,
-  "description": "D:GPT Studio desktop app (Electron wrapper)",
-  "homepage": "https://github.com/Leehyunbin0131/dgpt-studio",
+  "description": "D:GPT for Desktop app (Electron wrapper)",
+  "homepage": "https://github.com/Leehyunbin0131/dgpt-desktop",
   "license": "Apache-2.0",
   "author": {
     "name": "Leehyunbin0131",
@@ -11,7 +11,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Leehyunbin0131/dgpt-studio.git"
+    "url": "https://github.com/Leehyunbin0131/dgpt-desktop.git"
   },
   "main": "dist/main.js",
   "scripts": {
@@ -50,5 +50,5 @@
     "vitest": "4.1.12",
     "wait-on": "8.0.5"
   },
-  "desktopName": "dgpt-studio.desktop"
+  "desktopName": "dgpt-desktop.desktop"
 }

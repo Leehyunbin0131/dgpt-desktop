@@ -1361,7 +1361,7 @@ export function isPaseoWorktreePath(
   if (options?.worktreesRoot || options?.paseoHome) {
     return isDescendantPath(p, resolvePaseoWorktreesBaseRoot(options));
   }
-  return /[/\\]\.dgpt-studio[/\\]worktrees[/\\]/.test(p);
+  return /[/\\]\.dgpt-desktop[/\\]worktrees[/\\]/.test(p);
 }
 
 /** True when `child` is strictly inside `parent` (handles both `/` and `\`). */
@@ -1518,7 +1518,7 @@ export async function setCheckoutBaseBranch(input: {
 }): Promise<string> {
   await requireGitRepo(input.cwd);
   const ownership = await getPaseoWorktreeForCwd(input.cwd, { context: input.context });
-  if (!ownership.isPaseoOwnedWorktree) throw new Error("Workspace is not a D:GPT Studio worktree");
+  if (!ownership.isPaseoOwnedWorktree) throw new Error("Workspace is not a D:GPT worktree");
   const candidate = await resolveBaseRefInput(input.cwd, input.baseRef);
   const worktreeRoot = await getWorktreeRoot(input.cwd);
   if (!worktreeRoot) throw new NotGitRepoError(input.cwd);

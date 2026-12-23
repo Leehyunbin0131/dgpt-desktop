@@ -84,9 +84,7 @@ export async function provisionLocalBridge(
       if (created) {
         await runtime.writeFileAtomic(manifest, PACKAGE);
       } else if (!isManagedPackage(await readManagedManifest(manifest, runtime))) {
-        throw new Error(
-          `Cannot install OpenCode bridge: ${directory} is not managed by D:GPT Studio`,
-        );
+        throw new Error(`Cannot install OpenCode bridge: ${directory} is not managed by D:GPT`);
       }
       const artifact = await runtime.readBinaryFile(input.artifact);
       const state = await runtime.readBinaryFile(

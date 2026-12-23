@@ -54,7 +54,7 @@ export interface ConnectApp {
 }
 
 const SERVER_NAME = PRODUCT_SLUG;
-const DISPLAY_NAME = "D:GPT Studio";
+const DISPLAY_NAME = "D:GPT";
 const CODEX_TOKEN_VARIABLE = "PASEO_MCP_TOKEN";
 const TOKEN_PLACEHOLDER = "<token>";
 

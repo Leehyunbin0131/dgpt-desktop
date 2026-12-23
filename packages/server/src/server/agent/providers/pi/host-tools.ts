@@ -15,7 +15,7 @@ const DIRECT_PASEO_TOOL_NAMES = new Set(["speak"]);
 
 export const PI_PASEO_TOOL_NAMESPACE = {
   name: "paseo",
-  description: "D:GPT Studio agents, workspaces, terminals, schedules, browser, and host tools",
+  description: "D:GPT agents, workspaces, terminals, schedules, browser, and host tools",
 } as const;
 
 export interface PiSerializedPaseoTool {
@@ -213,7 +213,7 @@ export class PiPaseoToolBridge {
     if (!this.catalog.getTool(toolName)) {
       throw new PiToolBridgeClientError({
         status: 404,
-        message: `D:GPT Studio tool not found: ${toolName}`,
+        message: `D:GPT tool not found: ${toolName}`,
       });
     }
 
@@ -282,7 +282,7 @@ export function renderPiPaseoToolsExtensionBridge(config: PiPaseoToolExtensionCo
     const message =
       typeof payload?.error === "string" && payload.error.length > 0
         ? payload.error
-        : "D:GPT Studio tool bridge failed: " + status;
+        : "D:GPT tool bridge failed: " + status;
     return detail ? message + ": " + detail : message;
   }
 
@@ -310,17 +310,17 @@ export function renderPiPaseoToolsExtensionBridge(config: PiPaseoToolExtensionCo
       items.push({ type: "text", text: JSON.stringify(structuredContent) });
     }
     if (items.length === 0 && isError) {
-      items.push({ type: "text", text: "D:GPT Studio tool " + toolName + " returned an error" });
+      items.push({ type: "text", text: "D:GPT tool " + toolName + " returned an error" });
     }
     return items;
   }
 
   function parsePaseoBridgeSuccessPayload(payload, toolName) {
     if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
-      throw new Error("Malformed response from D:GPT Studio tool bridge for tool " + toolName);
+      throw new Error("Malformed response from D:GPT tool bridge for tool " + toolName);
     }
     if (!Array.isArray(payload.content)) {
-      throw new Error("Missing content array from D:GPT Studio tool bridge for tool " + toolName);
+      throw new Error("Missing content array from D:GPT tool bridge for tool " + toolName);
     }
     return payload;
   }
@@ -361,7 +361,7 @@ export function renderPiPaseoToolsExtensionBridge(config: PiPaseoToolExtensionCo
           try {
             rawPayload = await response.json();
           } catch {
-            throw new Error("Invalid JSON response from D:GPT Studio tool bridge for tool " + tool.name);
+            throw new Error("Invalid JSON response from D:GPT tool bridge for tool " + tool.name);
           }
           const payload = parsePaseoBridgeSuccessPayload(rawPayload, tool.name);
           const isError = payload.isError === true;
@@ -439,7 +439,7 @@ export function renderPiPaseoToolsExtensionBridge(config: PiPaseoToolExtensionCo
       const active = pi.getActiveTools();
       if (active.includes("tool_search")) {
         sections.paseo_tools =
-          "D:GPT Studio host tools (namespace \`" +
+          "D:GPT host tools (namespace \`" +
           paseoToolsConfig.namespace.name +
           "\`: " +
           paseoToolsConfig.namespace.description +

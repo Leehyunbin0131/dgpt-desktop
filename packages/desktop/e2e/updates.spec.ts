@@ -44,7 +44,7 @@ test.describe("Desktop updates", () => {
     const updateCard = page.getByTestId("host-page-update-card");
     await expect(updateCard).toBeVisible();
     await expect(updateCard).toContainText(
-      "This daemon is managed by D:GPT Studio. Update D:GPT Studio on the host.",
+      "This daemon is managed by D:GPT. Update D:GPT on the host.",
     );
     await expect(page.getByTestId("host-page-update-button")).toBeDisabled();
   });

@@ -202,7 +202,7 @@ export function createAgentCallerPolicy(input: CreateAgentCallerPolicyInput): Ag
     const reserved = Object.keys(labels).filter(isReservedAgentLabel);
     if (reserved.length > 0) {
       throw new PaseoToolInputError(
-        `Agent callers cannot write reserved D:GPT Studio labels: ${reserved.join(", ")}`,
+        `Agent callers cannot write reserved D:GPT labels: ${reserved.join(", ")}`,
       );
     }
   }

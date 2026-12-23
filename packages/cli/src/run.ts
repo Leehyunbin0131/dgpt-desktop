@@ -22,7 +22,7 @@ export function createCliParseArgv(input: {
     return invocation;
   }
 
-  const nodeArgv = input.nodeArgv ?? ["dgpt-studio", "dgpt-studio"];
+  const nodeArgv = input.nodeArgv ?? ["dgpt-desktop", "dgpt-desktop"];
   const isOnboardRootFlag = invocation.argv[0] === "--relay" || invocation.argv[0] === "--no-relay";
   let cliArgv = invocation.argv;
   if (invocation.argv.length === 0) {

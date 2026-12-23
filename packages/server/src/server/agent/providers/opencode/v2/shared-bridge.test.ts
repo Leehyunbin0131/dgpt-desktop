@@ -42,7 +42,7 @@ interface TestContext {
 // The fake OpenCode context has no permission service, as on OpenCode before 2.0.29.
 const BOUND_WITHOUT_MCP = { features: { mcpTools: false } };
 
-test("a shared plugin binds D:GPT Studio sessions without involving unrelated sessions", async () => {
+test("a shared plugin binds D:GPT sessions without involving unrelated sessions", async () => {
   const home = await mkdtemp(path.join(tmpdir(), "paseo-shared-bridge-"));
   const bridge = new OpenCodeBridge({ paseoHome: home, logger: createTestLogger() });
   const tool = { name: "echo", description: "echo", inputSchema: { value: z.string() } };
@@ -132,7 +132,7 @@ test("a shared plugin binds D:GPT Studio sessions without involving unrelated se
     await expect(
       rpc.bind({ sessionID: "paseo", ...plugin.options, token: "another-daemon" }),
     ).resolves.toEqual({
-      error: "OpenCode session is already bound to another D:GPT Studio bridge",
+      error: "OpenCode session is already bound to another D:GPT bridge",
     });
     const own = { sessionID: "paseo", tools: { paseo_echo: {}, native: {} }, system: [] };
     for (const hook of hooks) await hook(own);
@@ -392,7 +392,7 @@ test("binding another session at the same location preserves the first session's
 
     addSession(bridge, "conflict", { echo: "echo different" });
     await expect(location.bind(bridge, "conflict")).rejects.toThrow(
-      "Conflicting D:GPT Studio tool definition: echo",
+      "Conflicting D:GPT tool definition: echo",
     );
     expect(await location.visible("first")).toHaveProperty("paseo_echo.description", "echo");
   } finally {
@@ -420,7 +420,7 @@ test("a shared plugin gives each session its own MCP tools behind OpenCode's per
         ? [
             {
               name: "local_env",
-              description: "D:GPT Studio env",
+              description: "D:GPT env",
               inputSchema: { type: "object" as const },
             },
           ]
@@ -519,7 +519,7 @@ test("a shared plugin gives each session its own MCP tools behind OpenCode's per
     const contextFor = async (sessionID: string) => (await requestFor(sessionID)).tools;
     expect(await contextFor("a")).toEqual({
       hub_marker: { description: "Return A", input: { type: "object" } },
-      local_env: { description: "D:GPT Studio env", input: { type: "object" } },
+      local_env: { description: "D:GPT env", input: { type: "object" } },
       native: {},
     });
     expect(await contextFor("b")).toEqual({
@@ -553,7 +553,7 @@ test("a shared plugin gives each session its own MCP tools behind OpenCode's per
       content: [{ type: "text", text: "hub_marker:B:{}" }],
     });
     await expect(hub.execute({}, { ...call, sessionID: "other" })).rejects.toThrow(
-      "not bound to a D:GPT Studio agent",
+      "not bound to a D:GPT agent",
     );
     // A session without its own `local_env` runs the user's tool, which checks its own permission.
     const env = installed.get("local_env")!;
@@ -576,7 +576,7 @@ test("a shared plugin gives each session its own MCP tools behind OpenCode's per
   }
 });
 
-test("a D:GPT Studio tool runs only after OpenCode's permission check allows it", async () => {
+test("a D:GPT tool runs only after OpenCode's permission check allows it", async () => {
   const home = await mkdtemp(path.join(tmpdir(), "paseo-shared-bridge-permission-"));
   const bridge = new OpenCodeBridge({ paseoHome: home, logger: createTestLogger() });
   const executed: unknown[] = [];

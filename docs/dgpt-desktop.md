@@ -1,4 +1,4 @@
-# D:GPT Studio
+# D:GPT for Desktop
 
 [Paseo](https://github.com/getpaseo/paseo) 소스를 바탕으로 만드는 별도의 데스크톱 앱입니다. 에이전트는 D:GPT CLI(`dgpt`) 하나만 연결합니다. Paseo의 포크나 기여용 저장소가 아니며, Paseo와 대구대학교의 공식 제품도 아닙니다.
 
@@ -13,20 +13,23 @@
 
 값은 `packages/protocol/src/brand.ts`와 `packages/desktop/electron-builder.yml`에 있습니다. 데스크톱 스크립트가 쓰는 파일 이름은 `packages/desktop/scripts/package-names.js`에 있습니다. Paseo와 같은 컴퓨터에 설치해도 서로 겹치지 않게 골랐습니다.
 
-| 항목                        | 값                                                      |
-| --------------------------- | ------------------------------------------------------- |
-| 제품 이름                   | `D:GPT Studio`                                          |
-| 파일 이름(macOS, Windows)   | `DGPT Studio` (`:`는 파일 이름에 쓸 수 없음)            |
-| 명령어, Linux 실행 파일     | `dgpt-studio`                                           |
-| 앱 ID                       | `io.github.leehyunbin0131.dgpt-studio`                  |
-| 데이터 폴더                 | `~/.dgpt-studio`                                        |
-| 앱 설정 폴더(Linux)         | `~/.config/dgpt-studio`                                 |
-| 데몬 포트                   | `4787` (Paseo는 `6767`)                                 |
-| 링크                        | `dgpt-studio://`                                        |
-| 업데이트, 릴리스 노트, 신고 | `Leehyunbin0131/dgpt-studio` (저장소가 공개되어야 동작) |
-| 오케스트레이션 스킬         | `dgpt-studio`, `dgpt-studio-*`                          |
+| 항목                        | 값                                                       |
+| --------------------------- | -------------------------------------------------------- |
+| 제품 이름                   | `D:GPT for Desktop`                                      |
+| 앱 안에서 쓰는 이름         | `D:GPT`                                                  |
+| 파일 이름(macOS, Windows)   | `DGPT for Desktop` (`:`는 파일 이름에 쓸 수 없음)        |
+| 명령어, Linux 실행 파일     | `dgpt-desktop`                                           |
+| 앱 ID                       | `io.github.leehyunbin0131.dgpt-desktop`                  |
+| 데이터 폴더                 | `~/.dgpt-desktop`                                        |
+| 앱 설정 폴더(Linux)         | `~/.config/dgpt-desktop`                                 |
+| 데몬 포트                   | `4783` (Paseo는 `6767`)                                  |
+| 링크                        | `dgpt-desktop://`                                        |
+| 업데이트, 릴리스 노트, 신고 | `Leehyunbin0131/dgpt-desktop` (저장소가 공개되어야 동작) |
+| 오케스트레이션 스킬         | `dgpt-desktop`, `dgpt-desktop-*`                         |
 
-문구는 `scripts/brand/rebrand.mjs`가 한꺼번에 바꿉니다. 우리 문구에서 Paseo 자체를 가리킬 때는 `upstream Paseo`라고 씁니다. 그러면 스크립트가 건드리지 않습니다. 아이콘은 `scripts/brand/build-icons.mjs`가 D:GPT 로고로 모두 다시 그립니다.
+정식 이름은 설치 프로그램, 릴리즈, 문서에 씁니다. 창 제목, 메뉴, 안내 문구처럼 앱이 보여 주는 이름은 `D:GPT`입니다. 스킬은 에이전트가 D:GPT CLI와 헷갈리지 않도록 정식 이름을 씁니다.
+
+문구는 `scripts/brand/rebrand.mjs`가 한꺼번에 바꿉니다. `--check`는 코드에 직접 그린 Paseo 로고도 찾습니다. 우리 문구에서 Paseo 자체를 가리킬 때는 `upstream Paseo`라고 씁니다. 그러면 스크립트가 건드리지 않습니다. 아이콘은 `scripts/brand/build-icons.mjs`가 D:GPT 로고로 모두 다시 그립니다.
 
 앱 이름이나 `packages/app/app.config.js`를 바꾼 뒤에는 `npx expo export --clear`로 Metro 캐시를 비우고 빌드합니다. 그러지 않으면 예전 이름이 화면 번들에 남습니다.
 
@@ -115,11 +118,18 @@ npm run build:desktop -- --publish never --linux dir --x64
 
 결과는 `packages/desktop/release/linux-unpacked`에 생깁니다. NixOS에서는 두 명령과 앱 실행 모두 FHS 환경 안에서 해야 합니다.
 
+## 배포
+
+`v0.22.4` 같은 태그를 푸시하면 `.github/workflows/dgpt-desktop-release.yml`이 Linux와 Windows 설치 파일을 만들고, 스모크 테스트를 통과하면 GitHub Releases에 공개합니다. 태그를 푸시하기 전에 다음을 커밋합니다.
+
+- `docs/releases.md`에 새 버전 항목을 씁니다. 릴리즈 설명과 앱의 릴리스 노트가 이 항목을 읽고, 항목이 없으면 워크플로가 실패합니다.
+- 모든 `package.json`과 `package-lock.json`의 버전을 올립니다. `npm version`과 `scripts/sync-workspace-versions.mjs`는 쓰지 않습니다. Paseo의 `CHANGELOG.md`에서 새 버전을 찾다가 실패하고, `packages/desktop/package.json`의 저장소 주소를 Paseo 것으로 되돌립니다.
+
 ## 할 일
 
 1. ~~**브랜딩**~~: 끝났습니다(2026-12-22). macOS에서는 아직 확인하지 않았습니다.
 2. ~~**D:GPT 기본 연결**~~: 끝났습니다(2026-12-23). `dgpt` 기본 프로바이더·터미널 프로필·아이콘 등록, 나머지 내장 프로바이더·비D:GPT 내장 플러그인 숨김, `opencode` 비활성 시 브리지 미기동까지 반영했습니다.
 3. ~~**API 키 입력**~~: 끝났습니다(2026-12-23). 첫 실행 안내와 설정 화면에서 게이트웨이 검증 후 `~/.dgpt/agent/auth.json` 저장·삭제 및 모델 목록 자동 갱신이 동작합니다.
 4. ~~**`dgpt` 동봉**~~: 끝났습니다(2026-12-23). `dgpt-cli` v2.0.0 검증·동봉·터미널 심·macOS 서명 권한·라이선스(`NOTICE`, `LICENSE-dgpt`, `LICENSE-dgpt-pi-MIT`)를 반영했습니다. Linux x64와 Windows x64 실기 실행 및 GitHub Actions(`ubuntu-22.04`, `windows-latest`) 스모크까지 확인했습니다. macOS 실제 공증/서명 실행은 아직 확인하지 않았습니다.
-5. **CI**: 기존 Paseo 자동 트리거 워크플로를 모두 `workflow_dispatch` 전용으로 전환한 뒤 GitHub Actions를 켰고, D:GPT Studio 전용 Linux·Windows 릴리즈 워크플로(`.github/workflows/dgpt-desktop-release.yml`)로 `v0.22.3`을 배포했습니다(2026-12-23). PR 자동 검증 CI, Nightly 스크립트(`scripts/nightly-*.mjs`, `scripts/gpui.mjs`), `.github/ci-paths.yml`과 `scripts/ci-workflow.test.mjs`의 `skills/paseo-plugin` 경로 정리 작업이 남아 있습니다.
+5. **CI**: 기존 Paseo 자동 트리거 워크플로를 모두 `workflow_dispatch` 전용으로 전환한 뒤 GitHub Actions를 켰고, D:GPT for Desktop 전용 Linux·Windows 릴리즈 워크플로(`.github/workflows/dgpt-desktop-release.yml`)로 `v0.22.3`을 배포했습니다(2026-12-23). PR 자동 검증 CI, Nightly 스크립트(`scripts/nightly-*.mjs`, `scripts/gpui.mjs`), `.github/ci-paths.yml`과 `scripts/ci-workflow.test.mjs`의 `skills/paseo-plugin` 경로 정리 작업이 남아 있습니다.
 6. **배포 준비**: `v0.22.3` Linux·Windows 정식 릴리즈를 GitHub Releases에 공개했습니다(내장 플러그인 `requirements.paseo >= 0.17.6` 호환 유지). macOS 인증서·서명 빌드와 Nightly 채널 구성이 남아 있습니다.

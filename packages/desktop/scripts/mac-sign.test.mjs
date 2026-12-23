@@ -4,18 +4,18 @@ import macSign from "./mac-sign.js";
 
 const { createMacSigner, needsPluginEntitlements, PLUGIN_HELPER_ENTITLEMENTS_PATH } = macSign;
 
-const APP = path.resolve("/tmp/release/mac-arm64/DGPT Studio.app");
+const APP = path.resolve("/tmp/release/mac-arm64/DGPT for Desktop.app");
 const NEEDS_PLUGIN_ENTITLEMENTS = [
-  "Contents/Frameworks/DGPT Studio Helper (Plugin).app",
-  "Contents/Frameworks/DGPT Studio Helper (Plugin).app/Contents/MacOS/DGPT Studio Helper (Plugin)",
+  "Contents/Frameworks/DGPT for Desktop Helper (Plugin).app",
+  "Contents/Frameworks/DGPT for Desktop Helper (Plugin).app/Contents/MacOS/DGPT for Desktop Helper (Plugin)",
   "Contents/Resources/dgpt/dgpt",
   "Contents/Resources/dgpt/native/darwin/prebuilds/darwin-arm64/darwin-platform.node",
   "Contents/Resources/dgpt/native/lib.dylib",
 ];
 const KEEPS_DEFAULTS = [
   "",
-  "Contents/MacOS/DGPT Studio",
-  "Contents/Frameworks/DGPT Studio Helper.app",
+  "Contents/MacOS/DGPT for Desktop",
+  "Contents/Frameworks/DGPT for Desktop Helper.app",
   "Contents/Resources/bin/dgpt",
   "Contents/Resources/dgpt/photon_rs_bg.wasm",
   "Contents/Resources/dgpt-other/dgpt",

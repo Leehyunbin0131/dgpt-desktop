@@ -1,11 +1,11 @@
 ---
-name: dgpt-studio-advisor
+name: dgpt-desktop-advisor
 description: Spin up a single agent as an advisor — second opinion on the current task. Use when the user says "advisor", "second opinion", "what does X think", or wants an outside take without delegating the work itself.
 user-invocable: true
 argument-hint: "[--profile <name>] <question or topic>"
 ---
 
-# D:GPT Studio Advisor
+# D:GPT for Desktop Advisor
 
 Single agent. Reads the situation you're in. Gives a judgment. You decide what to do — the advisor doesn't drive the work.
 
@@ -13,7 +13,7 @@ Use the user's request and current conversation as input, including any argument
 
 ## Prerequisites
 
-Read the **dgpt-studio** skill. Call `list_profiles` before choosing the advisor. Do not create the advisor until you have read the configured profiles and their `notes`.
+Read the **dgpt-desktop** skill. Call `list_profiles` before choosing the advisor. Do not create the advisor until you have read the configured profiles and their `notes`.
 
 ## Picking the advisor
 
@@ -21,7 +21,7 @@ Read the **dgpt-studio** skill. Call `list_profiles` before choosing the advisor
 2. **Otherwise** choose the profile whose `notes` best fit the question. Match the actual work: design and approach, audit and review, or research and root-cause analysis.
 3. **Contrast helps.** When several profiles fit, prefer a different provider family from your own so the second opinion is genuinely fresh.
 
-Materialize the selected profile into `create_agent` as described by the **dgpt-studio** skill. If no profile fits, use D:GPT Studio's provider discovery fallback.
+Materialize the selected profile into `create_agent` as described by the **dgpt-desktop** skill. If no profile fits, use D:GPT for Desktop's provider discovery fallback.
 
 ## The briefing
 
@@ -42,11 +42,11 @@ This is analysis only. Do NOT edit, create, or delete any files. Do NOT write co
 
 If the user's request contains another skill reference, such as `/unslop`, `/skill:unslop`, or `$unslop`, the user is asking the advisor to run that skill against the current task. Examples:
 
-- `/dgpt-studio-advisor /unslop` → advisor runs `/unslop` on the current diff.
-- `/dgpt-studio-advisor /unslop-risk` → advisor does an unslop-risk review.
-- `/dgpt-studio-advisor $diagnose this build failure` → advisor invokes `/diagnose`.
-- `/skill:dgpt-studio-advisor /skill:unslop` → advisor runs the `unslop` skill on the current diff in Pi.
-- `$dgpt-studio-advisor $unslop` → advisor runs the `unslop` skill on the current diff in Codex.
+- `/dgpt-desktop-advisor /unslop` → advisor runs `/unslop` on the current diff.
+- `/dgpt-desktop-advisor /unslop-risk` → advisor does an unslop-risk review.
+- `/dgpt-desktop-advisor $diagnose this build failure` → advisor invokes `/diagnose`.
+- `/skill:dgpt-desktop-advisor /skill:unslop` → advisor runs the `unslop` skill on the current diff in Pi.
+- `$dgpt-desktop-advisor $unslop` → advisor runs the `unslop` skill on the current diff in Codex.
 
 Parse the forwarded skill name from the user's request (`/<name>`, `/skill:<name>`, or `$<name>`), excluding this skill's own invocation. In the briefing, tell the advisor explicitly:
 
@@ -58,7 +58,7 @@ Pass through any remaining arguments after the skill name as the skill's own inp
 
 ## Launch and synthesize
 
-Create the advisor agent via D:GPT Studio with a `[Advisor] <topic>` title and the briefing as the initial prompt. Follow **Agent delegation** in the **dgpt-studio** skill to verify parentage. Wait for the result and synthesize the advisor's verdict and your recommendation.
+Create the advisor agent via D:GPT for Desktop with a `[Advisor] <topic>` title and the briefing as the initial prompt. Follow **Agent delegation** in the **dgpt-desktop** skill to verify parentage. Wait for the result and synthesize the advisor's verdict and your recommendation.
 
 ## Persistent advisor
 

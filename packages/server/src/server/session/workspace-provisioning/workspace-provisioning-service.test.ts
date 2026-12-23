@@ -1493,7 +1493,7 @@ describe("checkout approval state on open and unarchive", () => {
       cwd: sourceCwd,
       stdio: "pipe",
     });
-    execFileSync("git", ["config", "user.name", "D:GPT Studio Test"], {
+    execFileSync("git", ["config", "user.name", "D:GPT Test"], {
       cwd: sourceCwd,
       stdio: "pipe",
     });
@@ -1769,7 +1769,7 @@ describe("checkout approval state on open and unarchive", () => {
     expect(await projectRegistry.list()).toEqual([]);
 
     await expect(managedProvisioning.findOrCreateProjectForDirectory(managed.cwd)).rejects.toThrow(
-      "Cannot add a D:GPT Studio-managed workspace directory as a project",
+      "Cannot add a D:GPT-managed workspace directory as a project",
     );
     expect(await projectRegistry.list()).toEqual([]);
 
@@ -1789,7 +1789,7 @@ describe("checkout approval state on open and unarchive", () => {
     expect(await projectRegistry.list()).toEqual([]);
 
     await expect(managedProvisioning.findOrCreateProjectForDirectory(nestedSubdir)).rejects.toThrow(
-      "Cannot add a D:GPT Studio-managed workspace directory as a project",
+      "Cannot add a D:GPT-managed workspace directory as a project",
     );
 
     await expect(

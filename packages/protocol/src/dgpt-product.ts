@@ -1,4 +1,4 @@
-/** Which agents D:GPT Studio offers, for the places where Paseo's sources list all of theirs. */
+/** Which agents D:GPT offers, for the places where Paseo's sources list all of theirs. */
 
 export const PRIMARY_AGENT_PROVIDER_ID = "dgpt" as const;
 

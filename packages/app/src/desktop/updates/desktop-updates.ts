@@ -264,7 +264,7 @@ export function buildMacAppleSiliconDownloadUrl(version: string | null | undefin
     return null;
   }
 
-  return `${RELEASE_DOWNLOAD_BASE_URL}/v${normalizedVersion}/DGPT-Studio-${normalizedVersion}-arm64.dmg`;
+  return `${RELEASE_DOWNLOAD_BASE_URL}/v${normalizedVersion}/DGPT-for-Desktop-${normalizedVersion}-arm64.dmg`;
 }
 
 export function buildNightlyChangesUrl(appVersion: string | null | undefined): string {

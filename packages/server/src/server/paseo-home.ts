@@ -12,7 +12,7 @@ function expandHomeDir(input: string): string {
 }
 
 export function resolvePaseoHome(env: NodeJS.ProcessEnv = process.env): string {
-  const raw = env.PASEO_HOME ?? "~/.dgpt-studio";
+  const raw = env.PASEO_HOME ?? "~/.dgpt-desktop";
   const resolved = path.resolve(expandHomeDir(raw));
   return resolved;
 }

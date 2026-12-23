@@ -75,7 +75,7 @@ export default function paseoIntegration(pi) {
 
   ${
     systemPrompt
-      ? `// Let OMP discover its own APPEND_SYSTEM.md before adding D:GPT Studio's instructions.
+      ? `// Let OMP discover its own APPEND_SYSTEM.md before adding D:GPT's instructions.
   pi.on("before_agent_start", (event) => {
     const append = ${JSON.stringify(systemPrompt)};
     return {

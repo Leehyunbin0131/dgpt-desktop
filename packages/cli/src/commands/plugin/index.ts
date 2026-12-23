@@ -156,7 +156,7 @@ export async function runPluginInstallCommand(
   _command: Command,
 ): Promise<SingleResult<PluginListItem>> {
   process.stderr.write(
-    "Trusting plugin code: server code and preparation commands run unsandboxed on the daemon host; client code runs inside D:GPT Studio. Dependencies and future updates are part of the codebase you trust.\n",
+    "Trusting plugin code: server code and preparation commands run unsandboxed on the daemon host; client code runs inside D:GPT. Dependencies and future updates are part of the codebase you trust.\n",
   );
   const reference = parsePluginSourceReference(source);
   let resolvedSource = source;
@@ -274,7 +274,7 @@ export async function runPluginSetRequiredCommand(
       if (!instance) {
         const subcommand = required ? "require" : "unrequire";
         throw new Error(
-          `Daemon is not running. Pass --offline to edit config.json directly: dgpt-studio plugin ${subcommand} ${pluginId} --offline`,
+          `Daemon is not running. Pass --offline to edit config.json directly: dgpt-desktop plugin ${subcommand} ${pluginId} --offline`,
           { cause: error },
         );
       }

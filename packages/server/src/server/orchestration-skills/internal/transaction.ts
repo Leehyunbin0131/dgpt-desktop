@@ -53,7 +53,7 @@ interface CapturedDirectory {
 
 // Not Paseo's owner name: both apps manage the same skill folders, and recovery must leave a
 // transaction of Paseo's alone.
-const MANIFEST_OWNER = "dgpt-studio-skills-transaction";
+const MANIFEST_OWNER = "dgpt-desktop-skills-transaction";
 const MANIFEST_FILENAME = "transaction.json";
 const TRANSACTION_PREFIX = ".paseo-skills-transaction-";
 const RECOVERED_PREFIX = ".paseo-skills-recovered-";

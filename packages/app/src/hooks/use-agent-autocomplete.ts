@@ -201,7 +201,7 @@ function mapCommandToOption(
       command: entry.command,
       icon: CLIENT_COMMAND_ICONS[entry.command.kind],
       description: context.t(entry.command.descriptionKey),
-      tag: "D:GPT Studio",
+      tag: "D:GPT",
     };
   }
   if (entry.source === "plugin") {

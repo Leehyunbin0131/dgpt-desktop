@@ -358,7 +358,7 @@ export type PublishedPlugin = z.infer<typeof PublishedPluginSchema>;
 export type PublishedPluginDetail = z.infer<typeof PublishedPluginDetailSchema>;
 export type PluginRegistryIndex = z.infer<typeof PluginRegistryIndexSchema>;
 
-// Paseo's registry lists plugins for Paseo. D:GPT Studio has none of its own, so a bare `owner/name`
+// Paseo's registry lists plugins for Paseo. D:GPT has none of its own, so a bare `owner/name`
 // needs a configured registry.
 export const DEFAULT_PLUGIN_REGISTRY_URL: string | null = null;
 

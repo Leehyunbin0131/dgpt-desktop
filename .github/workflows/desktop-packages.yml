@@ -1,7 +1,7 @@
 name: Desktop Packages
 
 on:
-  # Automatic triggers disabled in D:GPT Studio.
+  # Automatic triggers disabled in D:GPT for Desktop.
   workflow_dispatch:
 
 # A main run finishes. A run cancelled mid-flight leaves CANCELLED checks that

@@ -263,7 +263,7 @@ try {
         error: {
           code: "AGENT_NOT_FOUND",
           message: "Agent not found: no-such-agent",
-          details: 'Use "dgpt-studio ls" to list available agents',
+          details: 'Use "dgpt-desktop ls" to list available agents',
         },
       });
     } finally {

@@ -4909,10 +4909,7 @@ export class CodexAppServerAgentSession implements AgentSession {
         this.rememberResolvedSandboxPolicy(response);
         this.rememberRestoredCollaborationMode(response);
         this.applyImportedThreadSettings(response);
-        this.logger.info(
-          { threadId },
-          "Unarchived Codex thread to restore active D:GPT Studio agent",
-        );
+        this.logger.info({ threadId }, "Unarchived Codex thread to restore active D:GPT agent");
       } else {
         this.logger.warn({ error, threadId }, "Failed to resume persisted Codex thread");
         throw new Error(`Failed to resume Codex thread ${threadId}: ${message}`, { cause: error });

@@ -778,7 +778,7 @@ async function assemblePaseoDaemon({
     builtinPlugins: resolveBuiltinPluginLoader(dependencies),
     settingsDirectory: path.join(config.paseoHome, "plugin-settings"),
     onRequiredPluginFailure: ({ pluginId, reason }) => {
-      const message = `Required plugin "${pluginId}" stopped unexpectedly (${reason}). Stopping daemon to fail closed. Fix the plugin, or clear the required flag with "dgpt-studio plugin unrequire ${pluginId} --offline" or in config.json.`;
+      const message = `Required plugin "${pluginId}" stopped unexpectedly (${reason}). Stopping daemon to fail closed. Fix the plugin, or clear the required flag with "dgpt-desktop plugin unrequire ${pluginId} --offline" or in config.json.`;
       logger.fatal({ pluginId, reason }, message);
       if (config.onLifecycleIntent) {
         config.onLifecycleIntent({
@@ -911,7 +911,7 @@ async function assemblePaseoDaemon({
   // CORS - allow same-origin + configured origins
   const fixedAllowedOrigins = [
     // Packaged desktop renderers use the custom paseo:// protocol scheme.
-    "dgpt-studio://app",
+    "dgpt-desktop://app",
     // For TCP, add localhost variants
     ...(listenTarget.type === "tcp"
       ? [

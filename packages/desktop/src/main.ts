@@ -128,7 +128,7 @@ import {
   parseInternalLink,
   type PaseoInternalLinkTarget,
 } from "@getpaseo/protocol/internal-link";
-import { PRODUCT_FILE_NAME, PRODUCT_NAME, PRODUCT_SLUG } from "@getpaseo/protocol/brand";
+import { PRODUCT_NAME, PRODUCT_SLUG } from "@getpaseo/protocol/brand";
 import { InternalNavigationInbox, parseInternalLinkFromArgv } from "./agent-navigation.js";
 import { APP_PRIVILEGED_SCHEME, APP_SCHEME, createAppProtocolHandler } from "./app-scheme.js";
 
@@ -137,9 +137,7 @@ const PASEO_DEBUG = process.env.PASEO_DEBUG === "1";
 const DISABLE_SINGLE_INSTANCE_LOCK = process.env.PASEO_DISABLE_SINGLE_INSTANCE_LOCK === "1";
 const APP_NAME = process.env.PASEO_TEST_APP_NAME?.trim() || PRODUCT_NAME;
 // Windows forbids ":" in Electron's app name (used for internal paths and single-instance locks).
-const ELECTRON_APP_NAME =
-  process.env.PASEO_TEST_APP_NAME?.trim() ||
-  (process.platform === "win32" ? PRODUCT_FILE_NAME : PRODUCT_NAME);
+const ELECTRON_APP_NAME = process.platform === "win32" ? APP_NAME.replaceAll(":", "") : APP_NAME;
 const DESKTOP_WINDOW_CHROME_MODE = resolveDesktopWindowChromeMode({
   platform: process.platform,
   override: process.env.PASEO_DESKTOP_WINDOW_CONTROLS,

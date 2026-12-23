@@ -278,7 +278,7 @@ export const DaemonMcpServerAuthConfigSchema = z
       .boolean()
       .optional()
       .describe(
-        "Accept Bearer tokens created in D:GPT Studio. Defaults to true. When this and oauth are both false, /mcp accepts requests without a token and grants them defaultPermissions.",
+        "Accept Bearer tokens created in D:GPT. Defaults to true. When this and oauth are both false, /mcp accepts requests without a token and grants them defaultPermissions.",
       ),
     oauth: z
       .boolean()
@@ -300,7 +300,7 @@ export const DaemonMcpServerConfigSchema = z
     enabled: z
       .boolean()
       .optional()
-      .describe("Serve D:GPT Studio tools to outside MCP clients at /mcp. Defaults to false."),
+      .describe("Serve D:GPT tools to outside MCP clients at /mcp. Defaults to false."),
     tunnelProviderId: z
       .string()
       .min(1)
@@ -433,7 +433,7 @@ export const PersistedConfigSchema = z
           ),
         auth: DaemonAuthSchema.optional(),
         mcpServer: DaemonMcpServerConfigSchema.optional().describe(
-          "MCP Server: D:GPT Studio's tools over HTTP at /mcp for clients outside D:GPT Studio.",
+          "MCP Server: D:GPT's tools over HTTP at /mcp for clients outside D:GPT.",
         ),
       })
       .strict()

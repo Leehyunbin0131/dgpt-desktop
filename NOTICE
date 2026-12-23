@@ -1,14 +1,14 @@
-D:GPT Studio
+D:GPT for Desktop
 Copyright (c) 2026 Leehyunbin0131
 
-D:GPT Studio is a modified version of Paseo (https://github.com/getpaseo/paseo),
+D:GPT for Desktop is a modified version of Paseo (https://github.com/getpaseo/paseo),
 Copyright (c) 2025-present Mohamed Boudra, licensed under the Apache License,
 Version 2.0. The license text is in the LICENSE file.
 
 It is based on Paseo v0.22.3. The original source of every Paseo release this
 product was built from is kept unmodified on the "vendor/paseo" branch of
-https://github.com/Leehyunbin0131/dgpt-studio. Every file that differs from that
-branch was changed by D:GPT Studio. To list those files:
+https://github.com/Leehyunbin0131/dgpt-desktop. Every file that differs from that
+branch was changed by D:GPT for Desktop. To list those files:
 
     git diff --stat vendor/paseo main
 
@@ -19,5 +19,5 @@ License 1.0.0 (https://blueoakcouncil.org/license/1.0.0); the license text ships
 with the app as LICENSE-dgpt. D:GPT CLI contains Pi, which is licensed under the
 MIT License; its license text ships with the app as LICENSE-dgpt-pi-MIT.
 
-D:GPT Studio is not affiliated with or endorsed by Paseo, its author, or Daegu
+D:GPT for Desktop is not affiliated with or endorsed by Paseo, its author, or Daegu
 University. The name "Paseo" is used only to state the origin of the source.

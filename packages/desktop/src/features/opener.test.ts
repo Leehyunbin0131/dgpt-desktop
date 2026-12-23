@@ -38,7 +38,7 @@ function windowOpenDetails(
 }
 
 describe("desktop unified opener", () => {
-  it("opens web URLs, routes custom protocols through consent, routes internal dgpt-studio:// in-app, and ignores blocked URLs", async () => {
+  it("opens web URLs, routes custom protocols through consent, routes internal dgpt-desktop:// in-app, and ignores blocked URLs", async () => {
     const openedExternal: string[] = [];
     const openedInternal: Array<{ target: PaseoInternalLinkTarget; parentWindow: unknown }> = [];
     const prompt = vi
@@ -56,7 +56,7 @@ describe("desktop unified opener", () => {
         openedInternal.push({ target, parentWindow: options?.parentWindow ?? null });
       },
       policy,
-      trustedOrigin: "dgpt-studio://app",
+      trustedOrigin: "dgpt-desktop://app",
     });
 
     // Web URL opens externally without prompting.
@@ -82,8 +82,8 @@ describe("desktop unified opener", () => {
     expect(openedExternal).toHaveLength(3);
 
     // Navigable paseo:// URLs route internally to the sender window without prompting or touching OS.
-    expect(await opener.open("dgpt-studio://h/srv-1/agent/agent-2", { parentWindow })).toBe(true);
-    expect(await opener.open("dgpt-studio://settings/general", { parentWindow })).toBe(true);
+    expect(await opener.open("dgpt-desktop://h/srv-1/agent/agent-2", { parentWindow })).toBe(true);
+    expect(await opener.open("dgpt-desktop://settings/general", { parentWindow })).toBe(true);
     expect(openedInternal).toEqual([
       {
         target: { kind: "agent", serverId: "srv-1", agentId: "agent-2" },
@@ -100,9 +100,9 @@ describe("desktop unified opener", () => {
     for (const input of [
       "file:///private/data",
       "javascript:alert(1)",
-      "dgpt-studio://pair#offer=secret",
-      "dgpt-studio://app/chat",
-      "dgpt-studio://unknown",
+      "dgpt-desktop://pair#offer=secret",
+      "dgpt-desktop://app/chat",
+      "dgpt-desktop://unknown",
       "ms-msdt:/id%20PCWDiagnostic",
       "intent://scan",
       "/docs",
@@ -122,7 +122,7 @@ describe("desktop unified opener", () => {
       url: "https://example.com/submit",
       postBody: {
         contentType: "application/x-www-form-urlencoded",
-        data: [{ type: "rawData" as const, bytes: Buffer.from("name=D:GPT Studio") }],
+        data: [{ type: "rawData" as const, bytes: Buffer.from("name=D%3AGPT") }],
       },
     },
     { scenario: "an about:blank popup", url: "about:blank" },
@@ -135,7 +135,7 @@ describe("desktop unified opener", () => {
       },
       openInternal: async () => {},
       policy,
-      trustedOrigin: "dgpt-studio://app",
+      trustedOrigin: "dgpt-desktop://app",
     });
 
     const result = opener.handleWindowOpen(windowOpenDetails(url, postBody), (error) => {
@@ -147,7 +147,7 @@ describe("desktop unified opener", () => {
     expect(prompt).not.toHaveBeenCalled();
   });
 
-  it("handles window.open for custom schemes and internal dgpt-studio:// links without creating popups", async () => {
+  it("handles window.open for custom schemes and internal dgpt-desktop:// links without creating popups", async () => {
     const openedExternal: string[] = [];
     const openedInternal: PaseoInternalLinkTarget[] = [];
     const prompt = vi.fn().mockResolvedValueOnce({ allowed: true, alwaysAllow: true });
@@ -160,7 +160,7 @@ describe("desktop unified opener", () => {
         openedInternal.push(target);
       },
       policy,
-      trustedOrigin: "dgpt-studio://app",
+      trustedOrigin: "dgpt-desktop://app",
     });
 
     expect(
@@ -171,7 +171,7 @@ describe("desktop unified opener", () => {
     await vi.waitFor(() => expect(openedExternal).toEqual(["vscode://file/a.ts"]));
 
     expect(
-      opener.handleWindowOpen(windowOpenDetails("dgpt-studio://h/s1/workspace/w1"), (error) => {
+      opener.handleWindowOpen(windowOpenDetails("dgpt-desktop://h/s1/workspace/w1"), (error) => {
         throw error;
       }),
     ).toEqual({ action: "deny" });
@@ -193,12 +193,12 @@ describe("desktop unified opener", () => {
         openedInternal.push(target);
       },
       policy,
-      trustedOrigin: "dgpt-studio://app",
+      trustedOrigin: "dgpt-desktop://app",
     });
 
     // Same-origin navigation (e.g. reload) is allowed untouched.
     const sameOriginEvent = { preventDefault: vi.fn() };
-    opener.handleWillNavigate(sameOriginEvent, "dgpt-studio://app/settings", (error) => {
+    opener.handleWillNavigate(sameOriginEvent, "dgpt-desktop://app/settings", (error) => {
       throw error;
     });
     expect(sameOriginEvent.preventDefault).not.toHaveBeenCalled();
@@ -213,7 +213,7 @@ describe("desktop unified opener", () => {
 
     // Internal paseo://h/... navigation is prevented (so origin stays paseo://app) and routed in-app.
     const internalEvent = { preventDefault: vi.fn() };
-    opener.handleWillNavigate(internalEvent, "dgpt-studio://h/s1/agent/a1", (error) => {
+    opener.handleWillNavigate(internalEvent, "dgpt-desktop://h/s1/agent/a1", (error) => {
       throw error;
     });
     expect(internalEvent.preventDefault).toHaveBeenCalledTimes(1);

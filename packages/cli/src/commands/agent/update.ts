@@ -166,7 +166,7 @@ function parseAgentChanges(options: AgentUpdateOptions): AgentChanges {
       code: "INVALID_THINKING_OPTION",
       message: "--thinking cannot be empty",
       details:
-        'Provide a thinking option ID. Use "dgpt-studio provider models <provider> --thinking" to list valid IDs.',
+        'Provide a thinking option ID. Use "dgpt-desktop provider models <provider> --thinking" to list valid IDs.',
     } satisfies CommandError;
   }
 
@@ -208,7 +208,7 @@ export async function runUpdateCommand(
     const error: CommandError = {
       code: "MISSING_AGENT_ID",
       message: "Agent ID is required",
-      details: "Usage: dgpt-studio agent update <id> [--name <name>] [--label <key=value>]",
+      details: "Usage: dgpt-desktop agent update <id> [--name <name>] [--label <key=value>]",
     };
     throw error;
   }
@@ -223,7 +223,7 @@ export async function runUpdateCommand(
       const error: CommandError = {
         code: "AGENT_NOT_FOUND",
         message: `Agent not found: ${agentIdArg}`,
-        details: 'Use "dgpt-studio ls" to list available agents',
+        details: 'Use "dgpt-desktop ls" to list available agents',
       };
       throw error;
     }

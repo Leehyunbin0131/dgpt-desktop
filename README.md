@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/dgpt-studio-icon.png" width="80" height="80" alt="D:GPT Studio 아이콘">
+  <img src="docs/images/dgpt-desktop-icon.png" width="80" height="80" alt="D:GPT for Desktop 아이콘">
 </p>
 
-<h1 align="center">D:GPT Studio</h1>
+<h1 align="center">D:GPT for Desktop</h1>
 
 <p align="center">
   <strong>대구대학교 D:GPT로 코드를 고치고, 변경 사항을 검토하고, 테스트까지 한 창에서.</strong>
@@ -18,16 +18,16 @@
   <a href="#주요-기능">주요 기능</a> ·
   <a href="#시작하기">시작하기</a> ·
   <a href="#개발-현황">개발 현황</a> ·
-  <a href="docs/dgpt-studio.md">개발 문서</a>
+  <a href="docs/dgpt-desktop.md">개발 문서</a>
 </p>
 
 <p align="center">
-  <a href="docs/images/dgpt-studio-workspace.png">
+  <a href="docs/images/dgpt-desktop-workspace.png">
     <img src="docs/images/dgpt-agent.gif" width="100%" alt="D:GPT에 검색된 강의 두 개의 코드와 이름을 표로 정리해 달라고 요청하는 대화">
   </a>
 </p>
 
-D:GPT Studio는 [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)를 데스크톱에서 쓰기 위한 비공식 오픈 소스 앱입니다. 터미널에서 시작한 대화를 불러와 이어가고, 에이전트가 수정한 파일을 답변 옆에서 확인할 수 있습니다.
+D:GPT for Desktop은 [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)를 데스크톱에서 쓰기 위한 비공식 오픈 소스 앱입니다. 터미널에서 시작한 대화를 불러와 이어가고, 에이전트가 수정한 파일을 답변 옆에서 확인할 수 있습니다.
 
 ## 주요 기능
 
@@ -51,12 +51,12 @@ Diff 탭을 대화 옆으로 끌어 놓고 D:GPT의 답변과 수정된 코드�
 
 ## 시작하기
 
-[GitHub Releases](https://github.com/Leehyunbin0131/dgpt-studio/releases/latest)에서 플랫폼에 맞는 설치 파일을 내려받아 실행할 수 있습니다. [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)(`v2.0.0`)가 함께 동봉되어 있어 별도로 설치하지 않아도 됩니다.
+[GitHub Releases](https://github.com/Leehyunbin0131/dgpt-desktop/releases/latest)에서 플랫폼에 맞는 설치 파일을 내려받아 실행할 수 있습니다. [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)(`v2.0.0`)가 함께 동봉되어 있어 별도로 설치하지 않아도 됩니다.
 
-- **Windows**: `DGPT-Studio-Setup-*-x64.exe` (일반 PC) 또는 `DGPT-Studio-Setup-*-arm64.exe` (ARM PC), 포터블 `.zip`
-- **Linux (x64)**: `DGPT-Studio-x86_64.AppImage`, `.deb`, `.rpm`, `.tar.gz`
+- **Windows**: `DGPT-for-Desktop-Setup-*-x64.exe` (일반 PC) 또는 `DGPT-for-Desktop-Setup-*-arm64.exe` (ARM PC), 포터블 `.zip`
+- **Linux (x64)**: `DGPT-for-Desktop-x86_64.AppImage`, `.deb`, `.rpm`, `.tar.gz`
 
-1. 설치 후 `D:GPT Studio`를 실행합니다.
+1. 설치 후 `D:GPT for Desktop`을 실행합니다.
 2. 첫 실행 안내 화면에서 D:GPT API 키(`sk-dgpt-...`)를 입력하면 검증 후 바로 사용할 수 있습니다. 키는 설정의 D:GPT 화면에서 언제든 바꿀 수 있습니다.
 
 > [!NOTE]
@@ -67,8 +67,8 @@ Diff 탭을 대화 옆으로 끌어 놓고 D:GPT의 답변과 수정된 코드�
 Node.js 22.16.0 이상이 설치되어 있으면 직접 빌드할 수 있습니다. 패키징 단계에서 `dgpt-cli` `v2.0.0`을 자동으로 검증해 동봉합니다.
 
 ```bash
-git clone https://github.com/Leehyunbin0131/dgpt-studio.git
-cd dgpt-studio
+git clone https://github.com/Leehyunbin0131/dgpt-desktop.git
+cd dgpt-desktop
 npm ci
 # Linux x64
 npm run build:desktop -- --publish never --linux dir --x64
@@ -81,15 +81,15 @@ npm run build:desktop -- --publish never --win --x64
 
 ## 개발 현황
 
-Linux x64와 Windows(x64·arm64)에서 패키징과 실기 스모크 테스트를 마치고 [v0.22.3](https://github.com/Leehyunbin0131/dgpt-studio/releases/tag/v0.22.3) 정식 릴리즈를 배포했습니다. macOS 빌드와 공증은 아직 검증하지 않았습니다.
+Linux x64와 Windows(x64·arm64)에서 패키징과 스모크 테스트를 거친 설치 파일을 [릴리즈](https://github.com/Leehyunbin0131/dgpt-desktop/releases/latest)로 배포합니다. macOS 빌드와 공증은 아직 검증하지 않았습니다.
 
-- [x] D:GPT Studio 이름과 아이콘 적용
+- [x] D:GPT for Desktop 이름과 아이콘 적용
 - [x] D:GPT 기본 연결 및 첫 실행 시 API 키 입력
 - [x] 설치 파일에 D:GPT CLI 포함
-- [x] Linux·Windows 설치 파일 배포 ([v0.22.3](https://github.com/Leehyunbin0131/dgpt-studio/releases/tag/v0.22.3))
+- [x] Linux·Windows 설치 파일 배포 ([최신 릴리즈](https://github.com/Leehyunbin0131/dgpt-desktop/releases/latest))
 - [ ] macOS 빌드·서명 및 자동 테스트 CI·Nightly 채널 구성
 
-[빌드 환경과 남은 작업](docs/dgpt-studio.md#빌드)을 확인하세요. 다른 언어의 README와 일부 개발 문서는 원본 프로젝트 기준입니다.
+[빌드 환경과 남은 작업](docs/dgpt-desktop.md#빌드)을 확인하세요. 다른 언어의 README와 일부 개발 문서는 원본 프로젝트 기준입니다.
 
 ## 출처와 라이선스
 

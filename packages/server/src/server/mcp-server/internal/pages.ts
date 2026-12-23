@@ -90,10 +90,10 @@ export interface WaitingPageInput {
 
 export function waitingPage(input: WaitingPageInput): string {
   return page({
-    title: "Approve in D:GPT Studio",
+    title: "Approve in D:GPT",
     refreshSeconds: WAITING_PAGE_REFRESH_SECONDS,
-    body: `<h1>Approve this sign-in in D:GPT Studio</h1>
-<p>Open D:GPT Studio on any device connected to this computer. Check that it shows the same code.</p>
+    body: `<h1>Approve this sign-in in D:GPT</h1>
+<p>Open D:GPT on any device connected to this computer. Check that it shows the same code.</p>
 <p class="code">${escapeHtml(input.verificationCode)}</p>
 <dl>
 <dt>App</dt><dd>${escapeHtml(input.clientName)}</dd>
@@ -120,7 +120,7 @@ export function codePage(input: CodePageInput): string {
   return page({
     title: "Enter an approval code",
     body: `<h1>Enter an approval code</h1>
-${notice}<p>Create a code in D:GPT Studio under Settings, MCP Server.</p>
+${notice}<p>Create a code in D:GPT under Settings, MCP Server.</p>
 <dl>
 <dt>App</dt><dd>${escapeHtml(input.clientName)}</dd>
 <dt>Returns to</dt><dd>${escapeHtml(input.redirectHost)}</dd>
@@ -131,6 +131,6 @@ ${error}
   maxlength="32" placeholder="XXXXX-XXXXX" required autofocus aria-label="Approval code">
 <button type="submit">Approve</button>
 </form>
-<p class="muted"><a href="${escapeHtml(input.waitingPath)}">Approve in D:GPT Studio instead</a></p>`,
+<p class="muted"><a href="${escapeHtml(input.waitingPath)}">Approve in D:GPT instead</a></p>`,
   });
 }

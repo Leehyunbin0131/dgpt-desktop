@@ -1829,12 +1829,12 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       expect(ownership.allowed).toBe(false);
       await expect(
         deletePaseoWorktree({ cwd: repoDir, worktreePath: fakeDir, paseoHome }),
-      ).rejects.toThrow("Refusing to delete non-D:GPT Studio worktree");
+      ).rejects.toThrow("Refusing to delete non-D:GPT worktree");
       expect(existsSync(fakeDir)).toBe(true);
     });
   });
 
-  describe("dgpt-studio worktree manager", () => {
+  describe("dgpt-desktop worktree manager", () => {
     let tempDir: string;
     let repoDir: string;
     let paseoHome: string;
@@ -1901,7 +1901,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       expect(repoBWorktrees.map((entry) => entry.path)).toEqual([fromRepoB.worktreePath]);
     });
 
-    it("lists and deletes paseo worktrees under ~/.dgpt-studio/worktrees/{hash}", async () => {
+    it("lists and deletes paseo worktrees under ~/.dgpt-desktop/worktrees/{hash}", async () => {
       const first = await createLegacyWorktreeForTest({
         branchName: "main",
         cwd: repoDir,
@@ -1928,7 +1928,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       expect(remaining.map((worktree) => worktree.path)).toEqual([second.worktreePath]);
     });
 
-    it("lists every git worktree of the repository, not only D:GPT Studio's", async () => {
+    it("lists every git worktree of the repository, not only D:GPT's", async () => {
       const paseoWorktree = await createLegacyWorktreeForTest({
         branchName: "feature/paseo",
         cwd: repoDir,
@@ -1977,7 +1977,7 @@ describe.skipIf(isPlatform("win32"))("worktree POSIX-only", () => {
       ).toEqual([paseoWorktree.worktreePath]);
     });
 
-    it("deletes a dgpt-studio worktree even when given a subdirectory path", async () => {
+    it("deletes a dgpt-desktop worktree even when given a subdirectory path", async () => {
       const created = await createLegacyWorktreeForTest({
         branchName: "main",
         cwd: repoDir,
@@ -2219,12 +2219,12 @@ describe.skipIf(isPlatform("win32"))("async worktree metadata", () => {
       const path = await getPaseoWorktreeMetadataPath(root);
       writeFileSync(path, JSON.stringify({ version: 1, baseRefName: "x".repeat(64 * 1024) }));
       await expect(readPaseoWorktreeMetadata(root)).rejects.toThrow(
-        "Invalid D:GPT Studio worktree metadata file",
+        "Invalid D:GPT worktree metadata file",
       );
       rmSync(path);
       execFileSync("mkfifo", [path]);
       await expect(readPaseoWorktreeMetadata(root)).rejects.toThrow(
-        "Invalid D:GPT Studio worktree metadata file",
+        "Invalid D:GPT worktree metadata file",
       );
     } finally {
       rmSync(root, { recursive: true, force: true });

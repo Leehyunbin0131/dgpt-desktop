@@ -53,7 +53,7 @@ function bundledCandidates(
     options.resourcesPath === undefined ? electronResourcesPath() : options.resourcesPath;
   if (resourcesPath?.trim()) candidates.push(bundledIn(resourcesPath.trim()));
 
-  // The desktop app's command is `<resources>/bin/dgpt-studio`.
+  // The desktop app's command is `<resources>/bin/dgpt-desktop`.
   const cli = env.PASEO_CLI?.trim();
   if (cli) {
     const binDir = paths.dirname(cli);

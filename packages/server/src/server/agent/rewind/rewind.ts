@@ -45,7 +45,7 @@ export async function invokeRewindCapability(
 export class RewindOutcomeUnknownError extends Error {
   constructor(options?: { cause?: unknown }) {
     super(
-      "D:GPT Studio could not confirm whether the conversation was rewound. Reload the agent to check, or fork the chat from an earlier message.",
+      "D:GPT could not confirm whether the conversation was rewound. Reload the agent to check, or fork the chat from an earlier message.",
       options,
     );
     this.name = "RewindOutcomeUnknownError";

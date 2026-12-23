@@ -51,7 +51,7 @@ export async function connectTerminalClient(target: DaemonTarget) {
     const error: CommandError = {
       code: "DAEMON_NOT_RUNNING",
       message: `Cannot connect to daemon at ${daemonHost}: ${message}`,
-      details: "Start the daemon with: dgpt-studio daemon start",
+      details: "Start the daemon with: dgpt-desktop daemon start",
     };
     throw error;
   }

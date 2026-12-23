@@ -28,7 +28,7 @@ export interface AppProtocolHandlerOptions {
 }
 
 /**
- * Serves `dgpt-studio://app/...` assets from `appDistDir` via `fetchFile` (`net.fetch`)
+ * Serves `dgpt-desktop://app/...` assets from `appDistDir` via `fetchFile` (`net.fetch`)
  * so Chromium receives real filesystem `Content-Type` and `Last-Modified` headers.
  */
 export function createAppProtocolHandler({

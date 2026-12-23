@@ -104,7 +104,7 @@ export function rejectRemovedLaunchFlags(command: Command): Command {
       if (command.getOptionValueSource(name) !== "cli") continue;
       throw {
         code: "REMOVED_LAUNCH_OPTION",
-        message: `${flag.split(" ")[0]} was removed. ${configPath ? `Use dgpt-studio daemon config set ${configPath} <value> --home <path>, then start or restart.` : "Use dgpt-studio daemon run --home <path> for foreground deployment."} Deployment environment overrides belong to dgpt-studio daemon run.`,
+        message: `${flag.split(" ")[0]} was removed. ${configPath ? `Use dgpt-desktop daemon config set ${configPath} <value> --home <path>, then start or restart.` : "Use dgpt-desktop daemon run --home <path> for foreground deployment."} Deployment environment overrides belong to dgpt-desktop daemon run.`,
       };
     }
   });

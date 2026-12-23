@@ -43,31 +43,31 @@ function createFakeMacBundle(options: {
   shimPath: string;
 } {
   const root = mkdtempSync(join(tmpdir(), "paseo-cli-shim-test-"));
-  const appPath = join(root, "DGPT Studio.app");
+  const appPath = join(root, "DGPT for Desktop.app");
   const contentsPath = join(appPath, "Contents");
   const resourcesPath = join(contentsPath, "Resources");
-  const shimPath = join(resourcesPath, "bin", "dgpt-studio");
-  const mainPath = join(contentsPath, "MacOS", "D:GPT Studio");
+  const shimPath = join(resourcesPath, "bin", "dgpt-desktop");
+  const mainPath = join(contentsPath, "MacOS", "D:GPT");
   const genericHelperPath = join(
     contentsPath,
     "Frameworks",
-    "DGPT Studio Helper.app",
+    "DGPT for Desktop Helper.app",
     "Contents",
     "MacOS",
-    "DGPT Studio Helper",
+    "DGPT for Desktop Helper",
   );
   const pluginHelperPath = join(
     contentsPath,
     "Frameworks",
-    "DGPT Studio Helper (Plugin).app",
+    "DGPT for Desktop Helper (Plugin).app",
     "Contents",
     "MacOS",
-    "DGPT Studio Helper (Plugin)",
+    "DGPT for Desktop Helper (Plugin)",
   );
 
   mkdirSync(dirname(shimPath), { recursive: true });
   mkdirSync(dirname(mainPath), { recursive: true });
-  copyFileSync(join(packageRoot, "bin", "dgpt-studio"), shimPath);
+  copyFileSync(join(packageRoot, "bin", "dgpt-desktop"), shimPath);
   chmodSync(shimPath, 0o755);
 
   writeExecutable(mainPath, "#!/bin/sh\necho main-executable\n");
@@ -150,11 +150,11 @@ describe("desktop packaging", () => {
     expect(runtimeTrace).toContain('"packages/server/dist/server/skills/**"');
   });
 
-  it("registers D:GPT Studio agent links with the operating system", () => {
+  it("registers D:GPT agent links with the operating system", () => {
     const config = readFileSync(join(packageRoot, "electron-builder.yml"), "utf8");
 
-    expect(config).toContain("name: D:GPT Studio link");
-    expect(config).toContain("- dgpt-studio");
+    expect(config).toContain("name: D:GPT for Desktop link");
+    expect(config).toContain("- dgpt-desktop");
   });
 
   // electron-builder packs production dependencies declared in package.json into
@@ -208,7 +208,9 @@ describe("desktop packaging", () => {
       const result = spawnSync(bundle.shimPath, ["--version"], { encoding: "utf8" });
 
       expect(result.status).toBe(1);
-      expect(result.stderr).toContain("Bundled DGPT Studio Helper (Plugin) executable not found");
+      expect(result.stderr).toContain(
+        "Bundled DGPT for Desktop Helper (Plugin) executable not found",
+      );
       expect(result.stdout).not.toContain("main-executable");
       expect(result.stdout).not.toContain("generic-helper-executable");
     } finally {
@@ -275,7 +277,7 @@ describe("desktop packaging", () => {
 
     expect(macSign.default).toBe(macSign.sign);
 
-    const appPath = "/tmp/release/mac-arm64/DGPT Studio.app";
+    const appPath = "/tmp/release/mac-arm64/DGPT for Desktop.app";
     const appPlist = join(packageRoot, "build", "entitlements.mac.plist");
     const inheritPlist = join(packageRoot, "build", "entitlements.mac.inherit.plist");
     const loginHelperPlist = join(packageRoot, "build", "entitlements.mac.login.plist");
@@ -329,7 +331,7 @@ describe("desktop packaging", () => {
       entitlements: appPlist,
     });
 
-    expect(forFile("Contents/Frameworks/DGPT Studio Helper (Plugin).app")).toEqual({
+    expect(forFile("Contents/Frameworks/DGPT for Desktop Helper (Plugin).app")).toEqual({
       hardenedRuntime: true,
       timestamp: "http://timestamp.apple.com/ts01",
       additionalArguments: ["--strict"],
@@ -337,19 +339,19 @@ describe("desktop packaging", () => {
     });
     expect(
       forFile(
-        "Contents/Frameworks/DGPT Studio Helper (Plugin).app/Contents/MacOS/DGPT Studio Helper (Plugin)",
+        "Contents/Frameworks/DGPT for Desktop Helper (Plugin).app/Contents/MacOS/DGPT for Desktop Helper (Plugin)",
       ).entitlements,
     ).toBe(macSign.PLUGIN_HELPER_ENTITLEMENTS_PATH);
 
     for (const libraryValidatedPath of [
-      "Contents/Frameworks/DGPT Studio Helper.app",
-      "Contents/Frameworks/DGPT Studio Helper.app/Contents/MacOS/DGPT Studio Helper",
-      "Contents/Frameworks/DGPT Studio Helper (GPU).app",
-      "Contents/Frameworks/DGPT Studio Helper (GPU).app/Contents/MacOS/DGPT Studio Helper (GPU)",
-      "Contents/Frameworks/DGPT Studio Helper (Renderer).app",
-      "Contents/Frameworks/DGPT Studio Helper (Renderer).app/Contents/MacOS/DGPT Studio Helper (Renderer)",
+      "Contents/Frameworks/DGPT for Desktop Helper.app",
+      "Contents/Frameworks/DGPT for Desktop Helper.app/Contents/MacOS/DGPT for Desktop Helper",
+      "Contents/Frameworks/DGPT for Desktop Helper (GPU).app",
+      "Contents/Frameworks/DGPT for Desktop Helper (GPU).app/Contents/MacOS/DGPT for Desktop Helper (GPU)",
+      "Contents/Frameworks/DGPT for Desktop Helper (Renderer).app",
+      "Contents/Frameworks/DGPT for Desktop Helper (Renderer).app/Contents/MacOS/DGPT for Desktop Helper (Renderer)",
       "Contents/Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt",
-      "Contents/Resources/app.asar.unpacked/DGPT Studio Helper (Plugin).app/Contents/MacOS/fake",
+      "Contents/Resources/app.asar.unpacked/DGPT for Desktop Helper (Plugin).app/Contents/MacOS/fake",
     ]) {
       expect(forFile(libraryValidatedPath).entitlements, libraryValidatedPath).toBe(inheritPlist);
     }
@@ -387,24 +389,24 @@ describe("desktop packaging", () => {
 
     const root = mkdtempSync(join(tmpdir(), "paseo-darwin-smoke-test-"));
     try {
-      const appPath = join(root, "DGPT Studio.app");
+      const appPath = join(root, "DGPT for Desktop.app");
       const pluginHelperExe = join(
         appPath,
         "Contents",
         "Frameworks",
-        "DGPT Studio Helper (Plugin).app",
+        "DGPT for Desktop Helper (Plugin).app",
         "Contents",
         "MacOS",
-        "DGPT Studio Helper (Plugin)",
+        "DGPT for Desktop Helper (Plugin)",
       );
       const genericHelperExe = join(
         appPath,
         "Contents",
         "Frameworks",
-        "DGPT Studio Helper.app",
+        "DGPT for Desktop Helper.app",
         "Contents",
         "MacOS",
-        "DGPT Studio Helper",
+        "DGPT for Desktop Helper",
       );
       const bundledAddon = join(
         appPath,
@@ -430,19 +432,19 @@ describe("desktop packaging", () => {
       const entitlementsByPath = new Map<string, string>([
         [appPath, readFileSync(join(packageRoot, "build", "entitlements.mac.plist"), "utf8")],
         [
-          join(appPath, "Contents", "Frameworks", "DGPT Studio Helper.app"),
+          join(appPath, "Contents", "Frameworks", "DGPT for Desktop Helper.app"),
           readFileSync(join(packageRoot, "build", "entitlements.mac.inherit.plist"), "utf8"),
         ],
         [
-          join(appPath, "Contents", "Frameworks", "DGPT Studio Helper (GPU).app"),
+          join(appPath, "Contents", "Frameworks", "DGPT for Desktop Helper (GPU).app"),
           readFileSync(join(packageRoot, "build", "entitlements.mac.inherit.plist"), "utf8"),
         ],
         [
-          join(appPath, "Contents", "Frameworks", "DGPT Studio Helper (Renderer).app"),
+          join(appPath, "Contents", "Frameworks", "DGPT for Desktop Helper (Renderer).app"),
           readFileSync(join(packageRoot, "build", "entitlements.mac.inherit.plist"), "utf8"),
         ],
         [
-          join(appPath, "Contents", "Frameworks", "DGPT Studio Helper (Plugin).app"),
+          join(appPath, "Contents", "Frameworks", "DGPT for Desktop Helper (Plugin).app"),
           readFileSync(join(packageRoot, "build", "entitlements.mac.plugin.plist"), "utf8"),
         ],
       ]);
@@ -557,11 +559,11 @@ describe("desktop packaging", () => {
               appPath,
               "Contents",
               "Frameworks",
-              "DGPT Studio Helper.app",
+              "DGPT for Desktop Helper.app",
             ),
           }),
         }),
-      ).toThrow(/Expected Hardened Runtime flag on DGPT Studio Helper\.app/);
+      ).toThrow(/Expected Hardened Runtime flag on DGPT for Desktop Helper\.app/);
 
       const badEntitlements = new Map(entitlementsByPath);
       badEntitlements.set(
@@ -575,7 +577,7 @@ describe("desktop packaging", () => {
           log: () => {},
           spawnSync: createFakeSpawn({ entitlementsOverride: badEntitlements }),
         }),
-      ).toThrow(/Unexpected macOS entitlements on DGPT Studio\.app/);
+      ).toThrow(/Unexpected macOS entitlements on DGPT for Desktop\.app/);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
@@ -609,7 +611,7 @@ it("prunes bundled Claude Agent SDK binaries whether hoisted or nested under @ge
     const appOutDir = join(root, "dist");
     const unpackedNodeModules = join(
       appOutDir,
-      "DGPT Studio.app",
+      "DGPT for Desktop.app",
       "Contents",
       "Resources",
       "app.asar.unpacked",

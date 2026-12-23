@@ -13,7 +13,7 @@ import { ManagedPluginSources } from "./managed-source.js";
 async function createRepository(): Promise<string> {
   const repository = await createTempDir("paseo-plugin-git-repository-");
   await runGitCommand(["init", "-b", "main"], { cwd: repository });
-  await runGitCommand(["config", "user.name", "D:GPT Studio Tests"], { cwd: repository });
+  await runGitCommand(["config", "user.name", "D:GPT Tests"], { cwd: repository });
   await runGitCommand(["config", "user.email", "paseo@example.test"], { cwd: repository });
   await writeFile(
     path.join(repository, "paseo-plugin.json"),

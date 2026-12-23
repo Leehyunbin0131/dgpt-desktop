@@ -30,7 +30,7 @@ import { listPrunedNightlyReleases } from "../../../../scripts/nightly-release.m
 import { configureAppUpdateFeed } from "./app-update-feed";
 import type { AppReleaseChannel } from "./app-update-types";
 
-const RELEASES_PATH = "/Leehyunbin0131/dgpt-studio/releases";
+const RELEASES_PATH = "/Leehyunbin0131/dgpt-desktop/releases";
 // GitHub's releases.atom lists this many of the newest releases and tags.
 const ATOM_FEED_SIZE = 10;
 
@@ -40,7 +40,7 @@ interface FakeRelease {
   assets: Map<string, string>;
 }
 
-function manifest(version: string, fileName = `DGPT-Studio-${version}-arm64.zip`): string {
+function manifest(version: string, fileName = `DGPT-for-Desktop-${version}-arm64.zip`): string {
   return [
     `version: ${version}`,
     "files:",
@@ -62,18 +62,18 @@ class FakeGitHub {
       tag: `v${version}`,
       prerelease: false,
       assets: new Map([
-        ["latest-mac.yml", manifest(version, `DGPT-Studio-${version}-arm64.zip`)],
-        ["latest-linux.yml", manifest(version, "DGPT-Studio-x86_64.AppImage")],
-        ["latest.yml", manifest(version, `DGPT-Studio-Setup-${version}.exe`)],
+        ["latest-mac.yml", manifest(version, `DGPT-for-Desktop-${version}-arm64.zip`)],
+        ["latest-linux.yml", manifest(version, "DGPT-for-Desktop-x86_64.AppImage")],
+        ["latest.yml", manifest(version, `DGPT-for-Desktop-Setup-${version}.exe`)],
       ]),
     });
   }
 
   publishNightly(version: string, { prune = true }: { prune?: boolean } = {}): void {
     const assets = new Map([
-      ["nightly-mac.yml", manifest(version, `DGPT-Studio-${version}-arm64.zip`)],
-      ["nightly-linux.yml", manifest(version, "DGPT-Studio-x86_64.AppImage")],
-      ["nightly.yml", manifest(version, `DGPT-Studio-Setup-${version}.exe`)],
+      ["nightly-mac.yml", manifest(version, `DGPT-for-Desktop-${version}-arm64.zip`)],
+      ["nightly-linux.yml", manifest(version, "DGPT-for-Desktop-x86_64.AppImage")],
+      ["nightly.yml", manifest(version, `DGPT-for-Desktop-Setup-${version}.exe`)],
     ]);
     this.releases.push({ tag: `v${version}`, prerelease: true, assets });
     if (prune) {
@@ -181,7 +181,7 @@ class HarnessUpdater extends AppUpdater {
   ) {
     super(null, {
       version,
-      name: "D:GPT Studio",
+      name: "D:GPT",
       isPackaged: true,
       appUpdateConfigPath: path.join(userDataPath, "app-update.yml"),
       userDataPath,
@@ -219,7 +219,7 @@ type Reader = (updater: HarnessUpdater) => void;
 /** The configuration Paseo shipped before Nightly, reading app-update.yml's GitHub feed. */
 function shippedReader(channel: "stable" | "beta"): Reader {
   return (updater) => {
-    updater.setFeedURL({ provider: "github", owner: "Leehyunbin0131", repo: "dgpt-studio" });
+    updater.setFeedURL({ provider: "github", owner: "Leehyunbin0131", repo: "dgpt-desktop" });
     updater.allowPrerelease = channel === "beta";
     updater.channel = channel === "beta" ? "beta" : "latest";
     updater.allowDowngrade = false;
@@ -356,15 +356,15 @@ describe("updates across 30 pruned per-Nightly releases followed by a Stable", (
     const expectedByPlatform: [NodeJS.Platform, string][] = [
       [
         "darwin",
-        `https://github.com/Leehyunbin0131/dgpt-studio/releases/download/v${version}/DGPT-Studio-${version}-arm64.zip`,
+        `https://github.com/Leehyunbin0131/dgpt-desktop/releases/download/v${version}/DGPT-for-Desktop-${version}-arm64.zip`,
       ],
       [
         "linux",
-        `https://github.com/Leehyunbin0131/dgpt-studio/releases/download/v${version}/DGPT-Studio-x86_64.AppImage`,
+        `https://github.com/Leehyunbin0131/dgpt-desktop/releases/download/v${version}/DGPT-for-Desktop-x86_64.AppImage`,
       ],
       [
         "win32",
-        `https://github.com/Leehyunbin0131/dgpt-studio/releases/download/v${version}/DGPT-Studio-Setup-${version}.exe`,
+        `https://github.com/Leehyunbin0131/dgpt-desktop/releases/download/v${version}/DGPT-for-Desktop-Setup-${version}.exe`,
       ],
     ];
 
@@ -387,7 +387,7 @@ describe("updates across 30 pruned per-Nightly releases followed by a Stable", (
     try {
       const { updater, configuredOptions } = await fixture.createUpdater();
       expect(configuredOptions).toEqual([
-        { provider: "github", owner: "Leehyunbin0131", repo: "dgpt-studio" },
+        { provider: "github", owner: "Leehyunbin0131", repo: "dgpt-desktop" },
       ]);
       const checkResult = await updater.checkForUpdates();
       expect(checkResult?.isUpdateAvailable).toBe(true);
@@ -399,14 +399,14 @@ describe("updates across 30 pruned per-Nightly releases followed by a Stable", (
       expect(fixture.requestedPaths).toEqual([
         `${RELEASES_PATH}.atom`,
         `${RELEASES_PATH}/download/${tag}/nightly-linux.yml`,
-        `${RELEASES_PATH}/download/${tag}/DGPT-Studio-x86_64.AppImage`,
+        `${RELEASES_PATH}/download/${tag}/DGPT-for-Desktop-x86_64.AppImage`,
       ]);
 
       fixture.setServedPayload(Buffer.from("tampered-nightly-appimage-binary-payload!"));
       const { updater: tamperUpdater, configuredOptions: tamperOptions } =
         await fixture.createUpdater();
       expect(tamperOptions).toEqual([
-        { provider: "github", owner: "Leehyunbin0131", repo: "dgpt-studio" },
+        { provider: "github", owner: "Leehyunbin0131", repo: "dgpt-desktop" },
       ]);
       const tamperCheck = await tamperUpdater.checkForUpdates();
       await expect(tamperUpdater.downloadUpdate(tamperCheck?.cancellationToken)).rejects.toThrow(
@@ -430,10 +430,10 @@ async function startLoopbackNightlyFixture({
   const nightlyLinuxYml = [
     `version: ${version}`,
     "files:",
-    "  - url: DGPT-Studio-x86_64.AppImage",
+    "  - url: DGPT-for-Desktop-x86_64.AppImage",
     `    sha512: ${sha512}`,
     `    size: ${payload.byteLength}`,
-    "path: DGPT-Studio-x86_64.AppImage",
+    "path: DGPT-for-Desktop-x86_64.AppImage",
     `sha512: ${sha512}`,
     "releaseDate: '2026-12-18T05:00:00.000Z'",
     "",
@@ -460,7 +460,7 @@ async function startLoopbackNightlyFixture({
       res.end(nightlyLinuxYml);
       return;
     }
-    if (requestPath === `${RELEASES_PATH}/download/${tag}/DGPT-Studio-x86_64.AppImage`) {
+    if (requestPath === `${RELEASES_PATH}/download/${tag}/DGPT-for-Desktop-x86_64.AppImage`) {
       res.writeHead(200, {
         "content-type": "application/octet-stream",
         "content-length": String(servedPayload.byteLength),
@@ -473,7 +473,7 @@ async function startLoopbackNightlyFixture({
   });
 
   const rootDir = await mkdtemp(path.join(os.tmpdir(), "paseo-nightly-download-"));
-  const installedAppImage = path.join(rootDir, "installed-DGPT-Studio-x86_64.AppImage");
+  const installedAppImage = path.join(rootDir, "installed-DGPT-for-Desktop-x86_64.AppImage");
   await writeFile(installedAppImage, "previous-stable-appimage");
 
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -492,7 +492,7 @@ async function startLoopbackNightlyFixture({
     );
     const updater = new AppImageUpdater(null, {
       version: "0.21.3",
-      name: "D:GPT Studio",
+      name: "D:GPT",
       isPackaged: true,
       appUpdateConfigPath: configPath,
       userDataPath: cacheDir,

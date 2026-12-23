@@ -84,8 +84,8 @@ function resolveBuildProfile(isFdroidBuild) {
 function resolveVariant(appVariant, isAndroidNightly) {
   if (isAndroidNightly) {
     return {
-      name: "D:GPT Studio Nightly",
-      packageId: "io.github.leehyunbin0131.dgptstudio.nightly",
+      name: "D:GPT Nightly",
+      packageId: "io.github.leehyunbin0131.dgptdesktop.nightly",
       googleServicesFile: resolveSecretFile({
         envKey: "GOOGLE_SERVICES_FILE_NIGHTLY",
         fallbackRelativePath: "./.secrets/google-services.nightly.json",
@@ -96,8 +96,8 @@ function resolveVariant(appVariant, isAndroidNightly) {
 
   const variants = {
     production: {
-      name: "D:GPT Studio",
-      packageId: "io.github.leehyunbin0131.dgptstudio",
+      name: "D:GPT",
+      packageId: "io.github.leehyunbin0131.dgptdesktop",
       googleServicesFile: resolveSecretFile({
         envKey: "GOOGLE_SERVICES_FILE_PROD",
         fallbackRelativePath: "./.secrets/google-services.prod.json",
@@ -108,8 +108,8 @@ function resolveVariant(appVariant, isAndroidNightly) {
       }),
     },
     development: {
-      name: "D:GPT Studio Debug",
-      packageId: "io.github.leehyunbin0131.dgptstudio.debug",
+      name: "D:GPT Debug",
+      packageId: "io.github.leehyunbin0131.dgptdesktop.debug",
       googleServicesFile: resolveSecretFile({
         envKey: "GOOGLE_SERVICES_FILE_DEBUG",
         fallbackRelativePath: "./.secrets/google-services.debug.json",
@@ -151,7 +151,7 @@ module.exports = ({ config } = {}) => {
     version: appConfigVersion.version,
     orientation: "default",
     icon: "./assets/images/icon.png",
-    scheme: "dgpt-studio",
+    scheme: "dgpt-desktop",
     userInterfaceStyle: "automatic",
     newArchEnabled: true,
     ios: {
