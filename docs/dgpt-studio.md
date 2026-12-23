@@ -91,7 +91,7 @@ Paseo는 Apache License 2.0입니다. 배포할 때 다음을 지킵니다.
 | 승인 단계                              | 없음. `dgpt`가 명령을 묻지 않고 실행                     |
 | API 키가 없을 때                       | 모델 0개, 프롬프트는 "No API key found" 오류             |
 
-아직 확인하지 않은 것: Windows, macOS, 창 닫기로 정상 종료, 턴별 변경 검토.
+아직 확인하지 않은 것: macOS, 창 닫기로 정상 종료, 턴별 변경 검토. (Windows x64 패키징·실기 스모크·동봉 `dgpt.cmd` 실행은 2026-12-23 확인 완료.)
 
 `dgpt` 프로바이더는 기본값으로 등록되어 있어 별도 `config.json` 없이 동작합니다. 기본 터미널 프로필도 `dgpt` 하나만 노출합니다. 다른 내장 프로바이더(`claude`, `codex`, `copilot`, `opencode`, `pi`, `omp`)는 기본 비활성 상태이며 스냅샷에서 숨깁니다. `opencode`가 꺼져 있으면 `OpenCodeBridge`를 시작하지 않고 사용자 OpenCode 설정 폴더에도 쓰지 않습니다.
 
@@ -117,9 +117,9 @@ npm run build:desktop -- --publish never --linux dir --x64
 
 ## 할 일
 
-1. ~~**브랜딩**~~: 끝났습니다(2026-12-22). Windows와 macOS에서는 아직 확인하지 않았습니다.
+1. ~~**브랜딩**~~: 끝났습니다(2026-12-22). macOS에서는 아직 확인하지 않았습니다.
 2. ~~**D:GPT 기본 연결**~~: 끝났습니다(2026-12-23). `dgpt` 기본 프로바이더·터미널 프로필·아이콘 등록, 나머지 내장 프로바이더·비D:GPT 내장 플러그인 숨김, `opencode` 비활성 시 브리지 미기동까지 반영했습니다.
 3. ~~**API 키 입력**~~: 끝났습니다(2026-12-23). 첫 실행 안내와 설정 화면에서 게이트웨이 검증 후 `~/.dgpt/agent/auth.json` 저장·삭제 및 모델 목록 자동 갱신이 동작합니다.
-4. ~~**`dgpt` 동봉**~~: 끝났습니다(2026-12-23). `dgpt-cli` v2.0.0 검증·동봉·터미널 심·macOS 서명 권한·라이선스(`NOTICE`, `LICENSE-dgpt`, `LICENSE-dgpt-pi-MIT`)를 반영했습니다. macOS 실제 공증/서명 실행과 Windows 실기 실행은 아직 확인하지 않았습니다.
-5. **CI**: 저장소의 GitHub Actions는 꺼 두었습니다. Paseo의 워크플로에는 `main` 푸시만으로 웹사이트 배포나 Docker 빌드가 시작되는 것이 있습니다. 필요한 것만 고친 뒤 켭니다. 워크플로와 배포 스크립트(`scripts/nightly-*.mjs`, `scripts/gpui.mjs`)에는 Paseo 이름과 저장소가 그대로 있습니다. `.github/ci-paths.yml`과 `scripts/ci-workflow.test.mjs`의 `skills/paseo-plugin` 경로도 `skills/dgpt-studio-plugin`으로 바꿉니다.
-6. **배포 준비**: 저장소는 공개 상태입니다. 버전 번호를 정하고(지금은 Paseo와 같은 0.22.3, 플러그인이 요구하는 `requirements.paseo`를 이 번호와 비교) Nightly 채널을 CI로 구성합니다.
+4. ~~**`dgpt` 동봉**~~: 끝났습니다(2026-12-23). `dgpt-cli` v2.0.0 검증·동봉·터미널 심·macOS 서명 권한·라이선스(`NOTICE`, `LICENSE-dgpt`, `LICENSE-dgpt-pi-MIT`)를 반영했습니다. Linux x64와 Windows x64 실기 실행 및 GitHub Actions(`ubuntu-22.04`, `windows-latest`) 스모크까지 확인했습니다. macOS 실제 공증/서명 실행은 아직 확인하지 않았습니다.
+5. **CI**: 기존 Paseo 자동 트리거 워크플로를 모두 `workflow_dispatch` 전용으로 전환한 뒤 GitHub Actions를 켰고, D:GPT Studio 전용 Linux·Windows 릴리즈 워크플로(`.github/workflows/dgpt-desktop-release.yml`)로 `v0.22.3`을 배포했습니다(2026-12-23). PR 자동 검증 CI, Nightly 스크립트(`scripts/nightly-*.mjs`, `scripts/gpui.mjs`), `.github/ci-paths.yml`과 `scripts/ci-workflow.test.mjs`의 `skills/paseo-plugin` 경로 정리 작업이 남아 있습니다.
+6. **배포 준비**: `v0.22.3` Linux·Windows 정식 릴리즈를 GitHub Releases에 공개했습니다(내장 플러그인 `requirements.paseo >= 0.17.6` 호환 유지). macOS 인증서·서명 빌드와 Nightly 채널 구성이 남아 있습니다.

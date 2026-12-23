@@ -51,32 +51,43 @@ Diff 탭을 대화 옆으로 끌어 놓고 D:GPT의 답변과 수정된 코드�
 
 ## 시작하기
 
-아직 설치 파일은 배포하지 않습니다. Linux x64에서는 소스에서 직접 빌드할 수 있습니다.
+[GitHub Releases](https://github.com/Leehyunbin0131/dgpt-studio/releases/latest)에서 플랫폼에 맞는 설치 파일을 내려받아 실행할 수 있습니다. [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)(`v2.0.0`)가 함께 동봉되어 있어 별도로 설치하지 않아도 됩니다.
 
-1. Node.js 22.16.0 이상을 설치합니다.
-2. 저장소를 내려받고 데스크톱 앱을 빌드합니다. 패키징 단계에서 [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)(`v2.0.0`)를 자동으로 검증해 함께 동봉합니다.
+- **Windows**: `DGPT-Studio-Setup-*-x64.exe` (일반 PC) 또는 `DGPT-Studio-Setup-*-arm64.exe` (ARM PC), 포터블 `.zip`
+- **Linux (x64)**: `DGPT-Studio-x86_64.AppImage`, `.deb`, `.rpm`, `.tar.gz`
 
-   ```bash
-   git clone https://github.com/Leehyunbin0131/dgpt-studio.git
-   cd dgpt-studio
-   npm ci
-   npm run build:desktop -- --publish never --linux dir --x64
-   ```
+1. 설치 후 `D:GPT Studio`를 실행합니다.
+2. 첫 실행 안내 화면에서 D:GPT API 키(`sk-dgpt-...`)를 입력하면 검증 후 바로 사용할 수 있습니다. 키는 설정의 D:GPT 화면에서 언제든 바꿀 수 있습니다.
 
-3. `packages/desktop/release/linux-unpacked/`에서 `dgpt-studio`를 실행합니다.
-4. 첫 실행 안내 화면에서 D:GPT API 키(`sk-dgpt-...`)를 입력하면 검증 후 바로 사용할 수 있습니다. 키는 설정의 D:GPT 화면에서 언제든 바꿀 수 있습니다.
+> [!NOTE]
+> Windows 설치 파일은 코드 서명이 되어 있지 않아 최초 실행 시 SmartScreen 경고가 표시될 수 있습니다. **추가 정보** → **실행**으로 설치할 수 있습니다.
+
+### 소스에서 직접 빌드하기
+
+Node.js 22.16.0 이상이 설치되어 있으면 직접 빌드할 수 있습니다. 패키징 단계에서 `dgpt-cli` `v2.0.0`을 자동으로 검증해 동봉합니다.
+
+```bash
+git clone https://github.com/Leehyunbin0131/dgpt-studio.git
+cd dgpt-studio
+npm ci
+# Linux x64
+npm run build:desktop -- --publish never --linux dir --x64
+# Windows x64
+npm run build:desktop -- --publish never --win --x64
+```
 
 > [!WARNING]
 > `dgpt`는 별도 승인 없이 셸 명령을 실행합니다. 신뢰하는 프로젝트에서 사용하세요.
 
 ## 개발 현황
 
-D:GPT 기본 연결, 첫 실행 API 키 입력, `dgpt` CLI `v2.0.0` 자동 동봉까지 구현을 마쳤습니다. Windows와 macOS 실기 동작과 설치 파일 배포는 아직 검증하지 않았습니다.
+Linux x64와 Windows(x64·arm64)에서 패키징과 실기 스모크 테스트를 마치고 [v0.22.3](https://github.com/Leehyunbin0131/dgpt-studio/releases/tag/v0.22.3) 정식 릴리즈를 배포했습니다. macOS 빌드와 공증은 아직 검증하지 않았습니다.
 
 - [x] D:GPT Studio 이름과 아이콘 적용
 - [x] D:GPT 기본 연결 및 첫 실행 시 API 키 입력
 - [x] 설치 파일에 D:GPT CLI 포함
-- [ ] CI 구성 및 플랫폼별 설치 파일 배포
+- [x] Linux·Windows 설치 파일 배포 ([v0.22.3](https://github.com/Leehyunbin0131/dgpt-studio/releases/tag/v0.22.3))
+- [ ] macOS 빌드·서명 및 자동 테스트 CI·Nightly 채널 구성
 
 [빌드 환경과 남은 작업](docs/dgpt-studio.md#빌드)을 확인하세요. 다른 언어의 README와 일부 개발 문서는 원본 프로젝트 기준입니다.
 
