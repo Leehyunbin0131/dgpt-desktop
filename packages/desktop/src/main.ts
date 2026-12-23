@@ -12,7 +12,7 @@ import { inheritLoginShellEnv } from "./login-shell-env.js";
 import { createBrowserProfileCatalog } from "./features/browser-profile-catalog.js";
 import path from "node:path";
 import { randomBytes, randomUUID } from "node:crypto";
-import { hostname } from "node:os";
+import { homedir, hostname } from "node:os";
 import { existsSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import {
@@ -159,50 +159,76 @@ const bootstrapComplete = new Promise<void>((resolve) => {
 });
 let bootstrapIsComplete = false;
 
+function resolveAppDataDir(): string {
+  try {
+    return app.getPath("appData");
+  } catch {
+    if (process.platform === "win32") {
+      return process.env.APPDATA?.trim() || path.join(homedir(), "AppData", "Roaming");
+    }
+    if (process.platform === "darwin") {
+      return path.join(homedir(), "Library", "Application Support");
+    }
+    return process.env.XDG_CONFIG_HOME?.trim() || path.join(homedir(), ".config");
+  }
+}
+
+function resolveHomeDir(): string {
+  try {
+    return app.getPath("home");
+  } catch {
+    return homedir();
+  }
+}
+
 app.setName(ELECTRON_APP_NAME);
 // Resolve userData, sessionData, and logs before the first electron-log write so Windows never
 // derives a path containing ":" and isolated test launches write main.log into forcedUserDataDir.
 let devWorktreeName: string | null = null;
 const forcedUserDataDir = process.env.PASEO_ELECTRON_USER_DATA_DIR?.trim();
-let resolvedUserDataDir = path.join(app.getPath("appData"), PRODUCT_SLUG);
+let resolvedUserDataDir: string;
 let userDataLogNote: [string, string] | null = null;
 if (forcedUserDataDir) {
   resolvedUserDataDir = forcedUserDataDir;
   userDataLogNote = ["[dev-user-data] forced userData dir:", forcedUserDataDir];
-} else if (!app.isPackaged) {
-  try {
-    const topLevel = execFileSync("git", ["rev-parse", "--show-toplevel"], {
-      encoding: "utf-8",
-      timeout: 3000,
-      windowsHide: true,
-    }).trim();
-    devWorktreeName = path.basename(topLevel);
-    // Main checkout gets default userData — only worktrees diverge.
-    const commonDir = path.resolve(
-      topLevel,
-      execFileSync("git", ["rev-parse", "--git-common-dir"], {
-        cwd: topLevel,
+} else {
+  const appDataDir = resolveAppDataDir();
+  resolvedUserDataDir = path.join(appDataDir, PRODUCT_SLUG);
+  if (!app.isPackaged) {
+    try {
+      const topLevel = execFileSync("git", ["rev-parse", "--show-toplevel"], {
         encoding: "utf-8",
         timeout: 3000,
         windowsHide: true,
-      }).trim(),
-    );
-    const isWorktree = path.resolve(topLevel, ".git") !== commonDir;
-    if (isWorktree) {
-      resolvedUserDataDir = path.join(app.getPath("appData"), `${PRODUCT_SLUG}-${devWorktreeName}`);
-      userDataLogNote = ["[worktree] isolated userData for worktree:", devWorktreeName];
-    } else {
+      }).trim();
+      devWorktreeName = path.basename(topLevel);
+      // Main checkout gets default userData — only worktrees diverge.
+      const commonDir = path.resolve(
+        topLevel,
+        execFileSync("git", ["rev-parse", "--git-common-dir"], {
+          cwd: topLevel,
+          encoding: "utf-8",
+          timeout: 3000,
+          windowsHide: true,
+        }).trim(),
+      );
+      const isWorktree = path.resolve(topLevel, ".git") !== commonDir;
+      if (isWorktree) {
+        resolvedUserDataDir = path.join(appDataDir, `${PRODUCT_SLUG}-${devWorktreeName}`);
+        userDataLogNote = ["[worktree] isolated userData for worktree:", devWorktreeName];
+      } else {
+        devWorktreeName = null;
+      }
+    } catch {
       devWorktreeName = null;
     }
-  } catch {
-    devWorktreeName = null;
   }
 }
 app.setPath("userData", resolvedUserDataDir);
 app.setPath("sessionData", resolvedUserDataDir);
 app.setAppLogsPath(
   !forcedUserDataDir && process.platform === "darwin"
-    ? path.join(app.getPath("home"), "Library", "Logs", PRODUCT_SLUG)
+    ? path.join(resolveHomeDir(), "Library", "Logs", PRODUCT_SLUG)
     : path.join(resolvedUserDataDir, "logs"),
 );
 log.info("[desktop] app startup", {
