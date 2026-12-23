@@ -128,7 +128,7 @@ import {
   parseInternalLink,
   type PaseoInternalLinkTarget,
 } from "@getpaseo/protocol/internal-link";
-import { PRODUCT_NAME, PRODUCT_SLUG } from "@getpaseo/protocol/brand";
+import { PRODUCT_FILE_NAME, PRODUCT_NAME, PRODUCT_SLUG } from "@getpaseo/protocol/brand";
 import { InternalNavigationInbox, parseInternalLinkFromArgv } from "./agent-navigation.js";
 import { APP_PRIVILEGED_SCHEME, APP_SCHEME, createAppProtocolHandler } from "./app-scheme.js";
 
@@ -136,6 +136,10 @@ const DEV_SERVER_URL = process.env.EXPO_DEV_URL ?? "http://localhost:8081";
 const PASEO_DEBUG = process.env.PASEO_DEBUG === "1";
 const DISABLE_SINGLE_INSTANCE_LOCK = process.env.PASEO_DISABLE_SINGLE_INSTANCE_LOCK === "1";
 const APP_NAME = process.env.PASEO_TEST_APP_NAME?.trim() || PRODUCT_NAME;
+// Windows forbids ":" in Electron's app name (used for internal paths and single-instance locks).
+const ELECTRON_APP_NAME =
+  process.env.PASEO_TEST_APP_NAME?.trim() ||
+  (process.platform === "win32" ? PRODUCT_FILE_NAME : PRODUCT_NAME);
 const DESKTOP_WINDOW_CHROME_MODE = resolveDesktopWindowChromeMode({
   platform: process.platform,
   override: process.env.PASEO_DESKTOP_WINDOW_CONTROLS,
@@ -155,18 +159,61 @@ const bootstrapComplete = new Promise<void>((resolve) => {
 });
 let bootstrapIsComplete = false;
 
-app.setName(APP_NAME);
-// The display name has a ":", so name every folder and window class after the slug.
-app.setPath("userData", path.join(app.getPath("appData"), PRODUCT_SLUG));
-if (process.platform === "darwin") {
-  app.setAppLogsPath(path.join(app.getPath("home"), "Library", "Logs", PRODUCT_SLUG));
+app.setName(ELECTRON_APP_NAME);
+// Resolve userData, sessionData, and logs before the first electron-log write so Windows never
+// derives a path containing ":" and isolated test launches write main.log into forcedUserDataDir.
+let devWorktreeName: string | null = null;
+const forcedUserDataDir = process.env.PASEO_ELECTRON_USER_DATA_DIR?.trim();
+let resolvedUserDataDir = path.join(app.getPath("appData"), PRODUCT_SLUG);
+let userDataLogNote: [string, string] | null = null;
+if (forcedUserDataDir) {
+  resolvedUserDataDir = forcedUserDataDir;
+  userDataLogNote = ["[dev-user-data] forced userData dir:", forcedUserDataDir];
+} else if (!app.isPackaged) {
+  try {
+    const topLevel = execFileSync("git", ["rev-parse", "--show-toplevel"], {
+      encoding: "utf-8",
+      timeout: 3000,
+      windowsHide: true,
+    }).trim();
+    devWorktreeName = path.basename(topLevel);
+    // Main checkout gets default userData — only worktrees diverge.
+    const commonDir = path.resolve(
+      topLevel,
+      execFileSync("git", ["rev-parse", "--git-common-dir"], {
+        cwd: topLevel,
+        encoding: "utf-8",
+        timeout: 3000,
+        windowsHide: true,
+      }).trim(),
+    );
+    const isWorktree = path.resolve(topLevel, ".git") !== commonDir;
+    if (isWorktree) {
+      resolvedUserDataDir = path.join(app.getPath("appData"), `${PRODUCT_SLUG}-${devWorktreeName}`);
+      userDataLogNote = ["[worktree] isolated userData for worktree:", devWorktreeName];
+    } else {
+      devWorktreeName = null;
+    }
+  } catch {
+    devWorktreeName = null;
+  }
 }
+app.setPath("userData", resolvedUserDataDir);
+app.setPath("sessionData", resolvedUserDataDir);
+app.setAppLogsPath(
+  !forcedUserDataDir && process.platform === "darwin"
+    ? path.join(app.getPath("home"), "Library", "Logs", PRODUCT_SLUG)
+    : path.join(resolvedUserDataDir, "logs"),
+);
 log.info("[desktop] app startup", {
   version: app.getVersion(),
   platform: process.platform,
   arch: process.arch,
   isPackaged: app.isPackaged,
 });
+if (userDataLogNote) {
+  log.info(userDataLogNote[0], userDataLogNote[1]);
+}
 
 interface AttachedBrowserInput {
   partition: string;
@@ -338,46 +385,6 @@ function installBrowserWindowOpenHandler(input: {
       mainWindow,
     });
   });
-}
-
-// In dev mode, detect git worktrees and isolate each instance so multiple
-// Electron windows can run side-by-side (separate userData = separate lock).
-let devWorktreeName: string | null = null;
-const forcedUserDataDir = process.env.PASEO_ELECTRON_USER_DATA_DIR?.trim();
-if (forcedUserDataDir) {
-  app.setPath("userData", forcedUserDataDir);
-  log.info("[dev-user-data] forced userData dir:", forcedUserDataDir);
-} else if (!app.isPackaged) {
-  try {
-    const topLevel = execFileSync("git", ["rev-parse", "--show-toplevel"], {
-      encoding: "utf-8",
-      timeout: 3000,
-      windowsHide: true,
-    }).trim();
-    devWorktreeName = path.basename(topLevel);
-    // Main checkout gets default userData — only worktrees diverge.
-    const commonDir = path.resolve(
-      topLevel,
-      execFileSync("git", ["rev-parse", "--git-common-dir"], {
-        cwd: topLevel,
-        encoding: "utf-8",
-        timeout: 3000,
-        windowsHide: true,
-      }).trim(),
-    );
-    const isWorktree = path.resolve(topLevel, ".git") !== commonDir;
-    if (isWorktree) {
-      app.setPath(
-        "userData",
-        path.join(app.getPath("appData"), `${PRODUCT_SLUG}-${devWorktreeName}`),
-      );
-      log.info("[worktree] isolated userData for worktree:", devWorktreeName);
-    } else {
-      devWorktreeName = null;
-    }
-  } catch {
-    devWorktreeName = null;
-  }
 }
 
 // Allow users to pass Chromium flags via PASEO_ELECTRON_FLAGS for debugging

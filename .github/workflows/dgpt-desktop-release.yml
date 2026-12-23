@@ -187,7 +187,6 @@ jobs:
           EP_GH_IGNORE_TIME: true
           PASEO_DESKTOP_SMOKE: "1"
           PASEO_DESKTOP_SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/desktop-smoke
-          NODE_OPTIONS: --max-old-space-size=6144
         run: |
           set -euo pipefail
           build_args=(-- --publish never --linux --x64)
@@ -309,7 +308,6 @@ jobs:
           EP_GH_IGNORE_TIME: true
           PASEO_DESKTOP_SMOKE: "1"
           PASEO_DESKTOP_SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/desktop-smoke
-          NODE_OPTIONS: --max-old-space-size=6144
         run: |
           set -euo pipefail
           build_args=(-- --publish never --win --x64 --arm64)
