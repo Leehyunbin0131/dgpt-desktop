@@ -682,6 +682,7 @@ describe("loadSettingsFromStorage", () => {
         releaseChannel: "nightly",
         updates: { mode: "automatic" },
         notifications: { playSound: true },
+        window: { keepRunningOnClose: true },
         daemon: { manageBuiltInDaemon: false, keepRunningAfterQuit: true },
       },
     });

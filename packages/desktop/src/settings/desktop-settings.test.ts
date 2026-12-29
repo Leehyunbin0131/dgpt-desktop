@@ -83,6 +83,7 @@ describe("desktop-settings", () => {
       releaseChannel: "stable",
       updates: { mode: "automatic" },
       notifications: { playSound: true },
+      window: { keepRunningOnClose: true },
       daemon: {
         manageBuiltInDaemon: true,
         keepRunningAfterQuit: false,
@@ -135,6 +136,7 @@ describe("desktop-settings", () => {
       releaseChannel: "nightly",
       updates: { mode: "notify" },
       notifications: { playSound: true },
+      window: { keepRunningOnClose: true },
       daemon: {
         manageBuiltInDaemon: true,
         keepRunningAfterQuit: false,
@@ -344,6 +346,24 @@ describe("desktop-settings", () => {
     expect(settings.daemon.keepRunningAfterQuit).toBe(true);
   });
 
+  it("keeps running on close for existing users until they turn it off", async () => {
+    const userDataPath = await createTempUserDataDir();
+    directories.add(userDataPath);
+    await writeFile(
+      settingsFilePath(userDataPath),
+      JSON.stringify({ version: 1, settings: { releaseChannel: "stable" } }),
+    );
+
+    const existing = await createDesktopSettingsStore({ userDataPath }).get();
+    await createDesktopSettingsStore({ userDataPath }).patch({
+      window: { keepRunningOnClose: false },
+    });
+    const reloaded = await createDesktopSettingsStore({ userDataPath }).get();
+
+    expect(existing.window.keepRunningOnClose).toBe(true);
+    expect(reloaded.window.keepRunningOnClose).toBe(false);
+  });
+
   it("migrates desktop-owned values from legacy renderer settings once", async () => {
     const userDataPath = await createTempUserDataDir();
     directories.add(userDataPath);
@@ -369,6 +389,7 @@ describe("desktop-settings", () => {
       releaseChannel: "nightly",
       updates: { mode: "automatic" },
       notifications: { playSound: true },
+      window: { keepRunningOnClose: true },
       daemon: {
         manageBuiltInDaemon: false,
         keepRunningAfterQuit: false,
@@ -415,6 +436,7 @@ describe("desktop-settings", () => {
       releaseChannel: "nightly",
       updates: { mode: "automatic" },
       notifications: { playSound: false },
+      window: { keepRunningOnClose: true },
       daemon: { manageBuiltInDaemon: true, keepRunningAfterQuit: false },
     });
   });

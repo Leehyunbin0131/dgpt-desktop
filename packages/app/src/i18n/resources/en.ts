@@ -3178,6 +3178,11 @@ export const en = {
         description: "Run the welcome guide again",
         action: "Show",
       },
+      keepRunningOnClose: {
+        label: "Keep running after closing the window",
+        description:
+          "Closing the last window leaves D:GPT and its agents running in the system tray. Quit from the tray menu. If there is no tray icon, launch D:GPT again, turn this off, and close the window",
+      },
       pluginExecutionBypass: {
         label: "Run plugins without asking",
         description:

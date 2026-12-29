@@ -3141,6 +3141,11 @@ export const fr: TranslationResources = {
         description: "Rouvrir le guide de bienvenue",
         action: "Afficher",
       },
+      keepRunningOnClose: {
+        label: "Continuer après la fermeture de la fenêtre",
+        description:
+          "Après la fermeture de la dernière fenêtre, D:GPT et ses agents continuent de tourner dans la zone de notification. Pour quitter, utilisez le menu de son icône. Si aucune icône n'apparaît, relancez D:GPT, désactivez cette option et fermez la fenêtre",
+      },
       pluginExecutionBypass: {
         label: "Exécuter les plugins sans demander",
         description:

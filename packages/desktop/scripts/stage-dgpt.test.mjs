@@ -18,7 +18,7 @@ import {
 const JSZip = createRequire(createRequire(import.meta.url).resolve("unzip-crx-3"))("jszip");
 
 const PAYLOAD = {
-  "package.json": '{"name":"dgpt-cli","version":"2.0.0"}',
+  "package.json": '{"name":"dgpt-cli","version":"2.0.1"}',
   LICENSE: "Blue Oak",
   "LICENSE-MIT": "MIT",
   "photon_rs_bg.wasm": "wasm",
@@ -139,7 +139,7 @@ describe("release selection", () => {
   test("takes the version and repo from arguments, then env, then defaults", () => {
     const env = { DGPT_CLI_VERSION: "2.1.0", DGPT_CLI_REPO: "someone/fork" };
     expect(resolveDgptRelease({ env: {} })).toEqual({
-      version: "v2.0.0",
+      version: "v2.0.1",
       repo: "Leehyunbin0131/dgpt-cli",
     });
     expect(resolveDgptRelease({ env })).toEqual({ version: "v2.1.0", repo: "someone/fork" });
@@ -192,7 +192,7 @@ describe("stageDgpt from a release", () => {
     expect(fs.readFileSync(path.join(stageDir, "dgpt"), "utf8")).toBe("binary");
     expect(fs.readFileSync(path.join(stageDir, "theme", "dark.json"), "utf8")).toBe("{}");
     expect(marker).toEqual({
-      version: "v2.0.0",
+      version: "v2.0.1",
       target: "linux-x64",
       asset: "dgpt-linux-x64.tar.gz",
       sha256: sha256(archive),
@@ -207,8 +207,8 @@ describe("stageDgpt from a release", () => {
       marker,
     );
     expect(fetchFn.mock.calls.map(([url]) => url)).toEqual([
-      "https://github.com/Leehyunbin0131/dgpt-cli/releases/download/v2.0.0/SHA256SUMS",
-      "https://github.com/Leehyunbin0131/dgpt-cli/releases/download/v2.0.0/dgpt-linux-x64.tar.gz",
+      "https://github.com/Leehyunbin0131/dgpt-cli/releases/download/v2.0.1/SHA256SUMS",
+      "https://github.com/Leehyunbin0131/dgpt-cli/releases/download/v2.0.1/dgpt-linux-x64.tar.gz",
     ]);
     expect(fs.readdirSync(stageRoot)).toEqual(["linux-x64"]);
   });
@@ -263,7 +263,7 @@ describe("stageDgpt from a release", () => {
     const asset = "dgpt-linux-x64.tar.gz";
     const fetchFn = releaseServer(asset, posixArchive(), `${"0".repeat(64)}  ${asset}\n`);
     await expect(stage({ force: true, fetchFn })).rejects.toThrow(`SHA-256 mismatch for ${asset}`);
-    expect(fs.readdirSync(path.join(cacheRoot, "v2.0.0"))).toEqual([]);
+    expect(fs.readdirSync(path.join(cacheRoot, "v2.0.1"))).toEqual([]);
     expect(fs.readFileSync(path.join(stageDir, "dgpt"), "utf8")).toBe("binary");
     expect(fs.readdirSync(stageRoot)).toEqual(["linux-x64"]);
   });
@@ -285,7 +285,7 @@ describe("stageDgpt from a release", () => {
         }),
       );
     await expect(stage({ fetchFn })).rejects.toThrow("connection reset");
-    expect(fs.readdirSync(path.join(cacheRoot, "v2.0.0"))).toEqual([]);
+    expect(fs.readdirSync(path.join(cacheRoot, "v2.0.1"))).toEqual([]);
     expect(fs.readdirSync(stageRoot)).toEqual([]);
   });
 
@@ -383,12 +383,12 @@ describe("stageDgpt --from-dir", () => {
 test("readValidStage verifies integrity and rejects tampering, links, malformed markers, and unverified stages", async () => {
   const { stageDir } = await stageArchive(posixArchive());
   const request = { stageRoot, platform: "linux", arch: "x64", repo: "Leehyunbin0131/dgpt-cli" };
-  expect(readValidStage({ ...request, version: "v2.0.0" })).not.toBeNull();
-  expect(readValidStage({ ...request, version: "v2.0.1" })).toBeNull();
+  expect(readValidStage({ ...request, version: "v2.0.1" })).not.toBeNull();
+  expect(readValidStage({ ...request, version: "v9.9.9" })).toBeNull();
 
   // Modified executable must be rejected and restaged on next stageDgpt call.
   fs.writeFileSync(path.join(stageDir, "dgpt"), "tampered");
-  expect(readValidStage({ ...request, version: "v2.0.0" })).toBeNull();
+  expect(readValidStage({ ...request, version: "v2.0.1" })).toBeNull();
   expect((await stage()).skipped).toBe(false);
   expect(fs.readFileSync(path.join(stageDir, "dgpt"), "utf8")).toBe("binary");
 
@@ -396,9 +396,9 @@ test("readValidStage verifies integrity and rejects tampering, links, malformed 
   for (const extraName of ["extra.bin", "__proto__"]) {
     const extra = path.join(stageDir, extraName);
     fs.writeFileSync(extra, "surprise");
-    expect(readValidStage({ ...request, version: "v2.0.0" })).toBeNull();
+    expect(readValidStage({ ...request, version: "v2.0.1" })).toBeNull();
     fs.rmSync(extra);
-    expect(readValidStage({ ...request, version: "v2.0.0" })).not.toBeNull();
+    expect(readValidStage({ ...request, version: "v2.0.1" })).not.toBeNull();
   }
 
   // Unexpected symlink in payload or symlinked marker must be rejected.
@@ -408,31 +408,31 @@ test("readValidStage verifies integrity and rejects tampering, links, malformed 
   if (process.platform !== "win32") {
     const link = path.join(stageDir, "link");
     fs.symlinkSync("/etc/passwd", link);
-    expect(readValidStage({ ...request, version: "v2.0.0" })).toBeNull();
+    expect(readValidStage({ ...request, version: "v2.0.1" })).toBeNull();
     fs.rmSync(link);
 
     const externalMarker = path.join(root, "external-marker.json");
     fs.writeFileSync(externalMarker, originalMarkerText);
     fs.rmSync(markerPath);
     fs.symlinkSync(externalMarker, markerPath);
-    expect(readValidStage({ ...request, version: "v2.0.0" })).toBeNull();
+    expect(readValidStage({ ...request, version: "v2.0.1" })).toBeNull();
     fs.rmSync(markerPath);
     fs.writeFileSync(markerPath, originalMarkerText);
-    expect(readValidStage({ ...request, version: "v2.0.0" })).not.toBeNull();
+    expect(readValidStage({ ...request, version: "v2.0.1" })).not.toBeNull();
   }
 
   // Malformed archive checksum or missing file manifest must be rejected.
   fs.writeFileSync(markerPath, JSON.stringify({ ...originalMarker, sha256: "not-a-sha256" }));
-  expect(readValidStage({ ...request, version: "v2.0.0" })).toBeNull();
+  expect(readValidStage({ ...request, version: "v2.0.1" })).toBeNull();
 
   // Unverified local stage (`sha256: null`) is rejected unless allowUnverified is set.
   fs.writeFileSync(markerPath, JSON.stringify({ ...originalMarker, sha256: null }));
-  expect(readValidStage({ ...request, version: "v2.0.0" })).toBeNull();
-  expect(readValidStage({ ...request, version: "v2.0.0", allowUnverified: true })).not.toBeNull();
+  expect(readValidStage({ ...request, version: "v2.0.1" })).toBeNull();
+  expect(readValidStage({ ...request, version: "v2.0.1", allowUnverified: true })).not.toBeNull();
 
   // Corrupt JSON marker must be rejected.
   fs.writeFileSync(markerPath, "{");
-  expect(readValidStage({ ...request, version: "v2.0.0" })).toBeNull();
+  expect(readValidStage({ ...request, version: "v2.0.1" })).toBeNull();
 });
 
 test("can be imported by a process whose first argument is not a file", () => {

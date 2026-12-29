@@ -3047,6 +3047,11 @@ export const ja: TranslationResources = {
         description: "ようこそガイドをもう一度開く",
         action: "表示",
       },
+      keepRunningOnClose: {
+        label: "ウィンドウを閉じても実行し続ける",
+        description:
+          "最後のウィンドウを閉じても、D:GPTとエージェントはシステムトレイで実行し続けます。終了するにはトレイメニューを使用してください。トレイアイコンが表示されない場合は、D:GPTをもう一度起動し、この設定をオフにしてからウィンドウを閉じてください",
+      },
       pluginExecutionBypass: {
         label: "確認せずにプラグインを実行",
         description:

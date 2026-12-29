@@ -94,11 +94,25 @@ Paseo는 Apache License 2.0입니다. 배포할 때 다음을 지킵니다.
 | 승인 단계                              | 없음. `dgpt`가 명령을 묻지 않고 실행                     |
 | API 키가 없을 때                       | 모델 0개, 프롬프트는 "No API key found" 오류             |
 
-아직 확인하지 않은 것: macOS, 창 닫기로 정상 종료, 턴별 변경 검토. (Windows x64 패키징·실기 스모크·동봉 `dgpt.cmd` 실행은 2026-12-23 확인 완료.)
+아직 확인하지 않은 것: macOS, Windows 트레이, 턴별 변경 검토. (Windows x64 패키징·실기 스모크·동봉 `dgpt.cmd` 실행은 2026-12-23 확인 완료.)
 
 `dgpt` 프로바이더는 기본값으로 등록되어 있어 별도 `config.json` 없이 동작합니다. 기본 터미널 프로필도 `dgpt` 하나만 노출합니다. 다른 내장 프로바이더(`claude`, `codex`, `copilot`, `opencode`, `pi`, `omp`)는 기본 비활성 상태이며 스냅샷에서 숨깁니다. `opencode`가 꺼져 있으면 `OpenCodeBridge`를 시작하지 않고 사용자 OpenCode 설정 폴더에도 쓰지 않습니다.
 
 API 키(`sk-dgpt-...`)는 첫 실행 안내의 D:GPT 연결 단계나 설정 → D:GPT 화면에서 입력합니다. 데몬이 게이트웨이(`GET /v1/models`)로 키를 검증한 뒤 `~/.dgpt/agent/auth.json`에 `0600` 권한으로 저장하고 모델 목록을 다시 불러옵니다. `dgpt`의 설정 폴더, 세션 폴더, 게이트웨이 주소는 환경 변수 `DGPT_CODING_AGENT_DIR`, `DGPT_CODING_AGENT_SESSION_DIR`, `DGPT_API_BASE_URL`로 바꿉니다. `PI_`로 시작하는 이름은 듣지 않습니다.
+
+## 창 닫기와 종료
+
+Windows와 Linux에서는 마지막 창을 닫으면 창을 숨기고 트레이 아이콘을 띄웁니다. 앱과 데몬이 그대로 살아 있어 에이전트가 하던 작업을 계속합니다. 트레이 아이콘을 누르거나 앱을 다시 실행하면 숨긴 창이 돌아옵니다. 트레이 메뉴의 Quit으로 종료하면 데몬도 멈춥니다. 코드는 `packages/desktop/src/window/background-mode.ts`에 있습니다.
+
+- 창을 없애지 않고 숨기는 이유는 알림입니다. 작업 완료 알림은 화면 쪽 코드가 보내므로 창이 없으면 오지 않습니다.
+- 이미 숨긴 창에 온 닫기 요청은 종료로 처리합니다. Windows 설치 프로그램이 업데이트 전에 보내는 요청이 여기에 듭니다.
+- 확장 없는 GNOME처럼 트레이가 없는 환경에서는 아이콘이 보이지 않습니다. 앱을 다시 실행하면 창이 돌아옵니다. 완전히 끄려면 아래 설정을 끄고 창을 닫습니다.
+- macOS는 원래 창을 닫아도 앱이 Dock에 남으므로 바꾸지 않았습니다.
+
+| 설정                              | 기본값 | 역할                                         |
+| --------------------------------- | ------ | -------------------------------------------- |
+| 일반 → 창을 닫아도 계속 실행      | 켜짐   | 끄면 마지막 창을 닫을 때 앱을 종료함         |
+| 데몬 → 종료 후에도 데몬 계속 실행 | 꺼짐   | 켜면 앱을 완전히 종료해도 데몬은 계속 실행함 |
 
 ## 빌드
 
@@ -109,7 +123,7 @@ npm ci
 npm run build:desktop -- --publish never --linux dir --x64
 ```
 
-데스크톱 패키징(`after-pack.js`)은 대상 플랫폼·아키텍처용 `Leehyunbin0131/dgpt-cli`(`v2.0.0`) 릴리즈 아카이브의 `SHA256SUMS`와 파일 매니페스트를 검증해 `<resources>/dgpt/`에 동봉하고, 내장 터미널용 심(`<resources>/bin/dgpt` 또는 `dgpt.cmd`)과 라이선스(`LICENSE-dgpt`, `LICENSE-dgpt-pi-MIT`)를 함께 넣습니다. 데몬은 동봉된 실행 파일을 우선 찾고, 개발 환경에서는 `DGPT_COMMAND`·`DGPT_BIN` 또는 `PATH`의 `dgpt`를 씁니다.
+데스크톱 패키징(`after-pack.js`)은 대상 플랫폼·아키텍처용 `Leehyunbin0131/dgpt-cli`(`v2.0.1`) 릴리즈 아카이브의 `SHA256SUMS`와 파일 매니페스트를 검증해 `<resources>/dgpt/`에 동봉하고, 내장 터미널용 심(`<resources>/bin/dgpt` 또는 `dgpt.cmd`)과 라이선스(`LICENSE-dgpt`, `LICENSE-dgpt-pi-MIT`)를 함께 넣습니다. 데몬은 동봉된 실행 파일을 우선 찾고, 개발 환경에서는 `DGPT_COMMAND`·`DGPT_BIN` 또는 `PATH`의 `dgpt`를 씁니다.
 
 - 미리 스테이징: `npm run stage:dgpt --workspace=@getpaseo/desktop -- --platform <os> --arch <arch>`
 - 동봉 건너뛰기(개발 전용): `DGPT_SKIP_BUNDLE=1`
@@ -120,10 +134,24 @@ npm run build:desktop -- --publish never --linux dir --x64
 
 ## 배포
 
-`v0.22.4` 같은 태그를 푸시하면 `.github/workflows/dgpt-desktop-release.yml`이 Linux와 Windows 설치 파일을 만들고, 스모크 테스트를 통과하면 GitHub Releases에 공개합니다. 태그를 푸시하기 전에 다음을 커밋합니다.
+`v0.22.5` 같은 태그를 푸시하면 `.github/workflows/dgpt-desktop-release.yml`이 버전과 코드를 검사한 뒤 Linux와 Windows 설치 파일을 만들고, 스모크 테스트를 통과하면 GitHub Releases에 공개합니다. 검사가 하나라도 실패하면 릴리즈 초안도 만들지 않습니다. main에 병합하는 것만으로는 릴리즈하지 않습니다. 태그를 푸시하기 전에 다음을 커밋합니다.
 
 - `docs/releases.md`에 새 버전 항목을 씁니다. 릴리즈 설명과 앱의 릴리스 노트가 이 항목을 읽고, 항목이 없으면 워크플로가 실패합니다.
 - 모든 `package.json`과 `package-lock.json`의 버전을 올립니다. `npm version`과 `scripts/sync-workspace-versions.mjs`는 쓰지 않습니다. Paseo의 `CHANGELOG.md`에서 새 버전을 찾다가 실패하고, `packages/desktop/package.json`의 저장소 주소를 Paseo 것으로 되돌립니다.
+- `node scripts/check-release-version.mjs --source-tag v0.22.5`로 빠뜨린 곳이 없는지 확인합니다. 워크플로도 같은 검사를 합니다. 앱은 자기와 버전이 다른 데몬을 재시작하므로, 일부만 올리면 실행 중인 에이전트가 끊깁니다.
+
+릴리즈 전 검사(`check-*` 작업)에 넣은 것과 뺀 것입니다.
+
+| 검사                                                                        | 넣음   | 이유                                                                      |
+| --------------------------------------------------------------------------- | ------ | ------------------------------------------------------------------------- |
+| 버전, 타입 검사, 린트, 서식                                                 | 예     |                                                                           |
+| 이 워크플로와 빌드가 쓰는 스크립트의 테스트                                 | 예     |                                                                           |
+| `protocol`, `client`, `relay`, `highlight`, `plugin`, `desktop` 단위 테스트 | 예     |                                                                           |
+| `server`의 D:GPT 연결, Git, 세션 테스트                                     | 예     |                                                                           |
+| `app`의 D:GPT 화면, 데스크톱 설정, 번역 테스트                              | 예     |                                                                           |
+| `scripts/ci-workflow.test.mjs`, `scripts/release-triggers.test.mjs`         | 아니오 | Paseo 워크플로의 자동 실행을 기대합니다. 우리가 껐으므로 7개가 실패합니다 |
+| Nightly, npm, F-Droid, macOS 매니페스트 스크립트 테스트                     | 아니오 | 우리 릴리즈가 쓰지 않습니다                                               |
+| `server`, `app`의 나머지 테스트, `cli`, E2E                                 | 아니오 | 다른 에이전트 CLI나 브라우저가 필요하고 오래 걸립니다                     |
 
 ## 할 일
 

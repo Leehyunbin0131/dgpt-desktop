@@ -91,6 +91,10 @@ import { DesktopPermissionsSection } from "@/desktop/components/desktop-permissi
 import { NotificationsSection } from "@/components/settings/notifications-section";
 import { BrowserDataSection } from "@/desktop/browser/settings/browser-data-section";
 import { ExternalAppLinksRow } from "@/desktop/components/external-app-links-row";
+import {
+  hasKeepRunningOnCloseSetting,
+  KeepRunningOnCloseRow,
+} from "@/desktop/components/keep-running-on-close-row";
 import { getExternalProtocolApprovalsHandle } from "@/external-protocol";
 import { IntegrationsSection } from "@/desktop/components/integrations-section";
 import { isElectronRuntime } from "@/desktop/host";
@@ -379,6 +383,7 @@ function GeneralSection({ settings, handleLanguageChange }: GeneralSectionProps)
           </DropdownMenu>
         </SettingsRow>
         {isNative ? null : <ShowSetupAgainRow />}
+        {hasKeepRunningOnCloseSetting() ? <KeepRunningOnCloseRow /> : null}
         <PluginExecutionBypassRow />
         {getExternalProtocolApprovalsHandle() ? <ExternalAppLinksRow /> : null}
       </SettingsCard>

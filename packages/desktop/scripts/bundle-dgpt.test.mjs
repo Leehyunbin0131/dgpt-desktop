@@ -25,7 +25,7 @@ afterEach(() => {
   fs.rmSync(root, { recursive: true, force: true });
 });
 
-function writeStage(platform, { version = "v2.0.0", sha256 = "a".repeat(64) } = {}) {
+function writeStage(platform, { version = "v2.0.1", sha256 = "a".repeat(64) } = {}) {
   const target = TARGETS[platform];
   const stageDir = path.join(stageRoot, target);
   const windows = platform === "win32";
@@ -142,7 +142,7 @@ describe("bundleDgptIntoResources", () => {
     const stageFn = vi.fn(async () => writeStage("win32"));
     await bundle("win32", { env: {}, stageFn });
     expect(stageFn).toHaveBeenCalledWith(
-      expect.objectContaining({ platform: "win32", arch: "arm64", version: "v2.0.0", stageRoot }),
+      expect.objectContaining({ platform: "win32", arch: "arm64", version: "v2.0.1", stageRoot }),
     );
     expect(fs.existsSync(path.join(appOutDir, "resources", "dgpt", "dgpt.exe"))).toBe(true);
   });

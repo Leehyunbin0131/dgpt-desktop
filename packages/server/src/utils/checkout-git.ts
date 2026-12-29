@@ -535,26 +535,58 @@ export type BranchCheckoutResolution =
   | RemoteOnlyBranchCheckoutResolution
   | NotFoundBranchCheckoutResolution;
 
+export async function isValidGitBranchName(cwd: string, branchName: string): Promise<boolean> {
+  // --branch can expand previous-checkout shorthand. Only accept literal names.
+  if (branchName.includes("@{") || branchName.includes("\0")) return false;
+  const result = await runGitCommand(["check-ref-format", "--branch", branchName], {
+    cwd,
+    timeout: 30_000,
+    acceptExitCodes: [0, 1, 128],
+  });
+  return result.exitCode === 0;
+}
+
+export async function assertCheckoutBranchName(
+  cwd: string,
+  name: string,
+  label = "branch",
+): Promise<void> {
+  if (name === "@" || !(await isValidGitBranchName(cwd, name))) {
+    throw new Error(`Invalid ${label}: ${name}`);
+  }
+}
+
 export async function resolveBranchCheckout(
   cwd: string,
   name: string,
 ): Promise<BranchCheckoutResolution> {
+  await assertCheckoutBranchName(cwd, name);
   await requireGitRepo(cwd);
 
-  const normalized = normalizeBranchSuggestionName(name);
+  const hasLocalBranch = async (branch: string) => {
+    const result = await runGitCommand(
+      ["rev-parse", "--verify", "--quiet", `refs/heads/${branch}`],
+      { cwd, envOverlay: READ_ONLY_GIT_ENV, acceptExitCodes: [0, 1] },
+    );
+    return result.exitCode === 0;
+  };
+
+  // A local branch may itself be named `origin/x`, so look for the literal name first.
+  if (await hasLocalBranch(name)) {
+    return { kind: "local", name };
+  }
+
+  // Normalizing also trims Unicode spaces, which Git allows in a name.
+  const normalized = name === name.trim() ? normalizeBranchSuggestionName(name) : name;
   if (!normalized) {
     return { kind: "not-found" };
   }
 
-  const localRef = `refs/heads/${normalized}`;
-  const localResult = await runGitCommand(["rev-parse", "--verify", "--quiet", localRef], {
-    cwd,
-    envOverlay: READ_ONLY_GIT_ENV,
-    acceptExitCodes: [0, 1],
-  });
-  const hasLocal = localResult.exitCode === 0;
-  if (hasLocal) {
-    return { kind: "local", name: normalized };
+  if (normalized !== name) {
+    await assertCheckoutBranchName(cwd, normalized);
+    if (await hasLocalBranch(normalized)) {
+      return { kind: "local", name: normalized };
+    }
   }
 
   const remoteRef = `origin/${normalized}`;
@@ -1438,6 +1470,7 @@ export async function renameCurrentBranch(
   if (!previousBranch || previousBranch === "HEAD") {
     throw new Error("Cannot rename branch in detached HEAD state");
   }
+  await assertCheckoutBranchName(cwd, newName);
 
   await getRunGitCommand(context)(["branch", "-m", newName], {
     cwd,

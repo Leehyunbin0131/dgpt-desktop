@@ -38,6 +38,9 @@ const DEFAULT_DESKTOP: DesktopSettings = {
   notifications: {
     playSound: true,
   },
+  window: {
+    keepRunningOnClose: true,
+  },
   daemon: {
     manageBuiltInDaemon: true,
     keepRunningAfterQuit: false,

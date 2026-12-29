@@ -3063,6 +3063,11 @@ export const ptBR: TranslationResources = {
         description: "Abrir o guia de boas-vindas novamente",
         action: "Mostrar",
       },
+      keepRunningOnClose: {
+        label: "Continuar em execução ao fechar a janela",
+        description:
+          "Ao fechar a última janela, o D:GPT e seus agentes continuam em execução na bandeja do sistema. Para sair, use o menu da bandeja. Se não houver ícone na bandeja, abra o D:GPT novamente, desative esta opção e feche a janela",
+      },
       pluginExecutionBypass: {
         label: "Executar plugins sem perguntar",
         description:
