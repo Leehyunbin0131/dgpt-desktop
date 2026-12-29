@@ -3,7 +3,6 @@ import type { SessionDelivery } from "../owned-subscriptions/index.js";
 import { isAbsolute } from "node:path";
 import { getErrorMessage } from "@getpaseo/protocol/error-utils";
 import { getForgeDefinitionOrNeutral } from "@getpaseo/protocol/forge-manifest";
-import { validateBranchSlug } from "@getpaseo/protocol/branch-slug";
 import type {
   BranchSuggestionsRequest,
   CheckoutCommitsListRequest,
@@ -387,7 +386,6 @@ export class CheckoutSession {
 
     try {
       const resolvedCwd = expandTilde(cwd);
-      assertSafeGitRef(branchName, "branch");
 
       const resolution = await this.workspaceGitService.validateBranchRef(resolvedCwd, branchName);
       switch (resolution.kind) {
@@ -678,21 +676,6 @@ export class CheckoutSession {
 
   async handleCheckoutRenameBranchRequest(msg: CheckoutRenameBranchRequest): Promise<void> {
     const { cwd, branch, requestId } = msg;
-    const validation = validateBranchSlug(branch);
-
-    if (!validation.valid) {
-      this.host.emit({
-        type: "checkout.rename_branch.response",
-        payload: {
-          cwd,
-          success: false,
-          currentBranch: null,
-          error: toCheckoutError(new Error(validation.error ?? "Invalid branch name")),
-          requestId,
-        },
-      });
-      return;
-    }
 
     try {
       await this.ensureCheckoutGitRepository(cwd);

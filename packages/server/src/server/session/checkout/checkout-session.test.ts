@@ -347,15 +347,15 @@ describe("CheckoutSession", () => {
   });
 
   describe("validate branch", () => {
-    it("validates an existing local branch", async () => {
+    it.each(["feature", "fix/#123-login"])("validates local branch %s", async (name) => {
       const { checkout, emitted } = makeCheckoutSession({
-        git: { validateBranchRef: async () => ({ kind: "local", name: "feature" }) },
+        git: { validateBranchRef: async () => ({ kind: "local", name: name }) },
       });
 
       await checkout.handleValidateBranchRequest({
         type: "validate_branch_request",
         cwd: "/repo",
-        branchName: "feature",
+        branchName: name,
         requestId: "r3",
       });
 
@@ -364,7 +364,7 @@ describe("CheckoutSession", () => {
           type: "validate_branch_response",
           payload: {
             exists: true,
-            resolvedRef: "feature",
+            resolvedRef: name,
             isRemote: false,
             error: null,
             requestId: "r3",
@@ -399,13 +399,11 @@ describe("CheckoutSession", () => {
       ]);
     });
 
-    it("rejects an unsafe branch ref before touching git", async () => {
-      let validateCalls = 0;
+    it("reports an invalid branch from the Git service", async () => {
       const { checkout, emitted } = makeCheckoutSession({
         git: {
           validateBranchRef: async () => {
-            validateCalls += 1;
-            return { kind: "not-found" };
+            throw new Error("Invalid branch: bad ref!");
           },
         },
       });
@@ -417,7 +415,6 @@ describe("CheckoutSession", () => {
         requestId: "r5",
       });
 
-      expect(validateCalls).toBe(0);
       expect(emitted).toEqual([
         {
           type: "validate_branch_response",
@@ -895,8 +892,14 @@ describe("CheckoutSession", () => {
   });
 
   describe("rename branch", () => {
-    it("rejects an invalid slug without renaming", async () => {
-      const { checkout, emitted, hostCalls } = makeCheckoutSession();
+    it("reports a name Git does not accept without refreshing git state", async () => {
+      const { checkout, emitted, gitMutationCalls } = makeCheckoutSession({
+        host: {
+          renameCurrentBranch: async (_cwd, branch) => {
+            throw new Error(`Invalid branch: ${branch}`);
+          },
+        },
+      });
 
       await checkout.handleCheckoutRenameBranchRequest({
         type: "checkout.rename_branch.request",
@@ -905,12 +908,19 @@ describe("CheckoutSession", () => {
         requestId: "rn1",
       });
 
-      expect(hostCalls.renameCurrentBranch).toEqual([]);
-      expect(emitted).toHaveLength(1);
-      expect(emitted[0]).toMatchObject({
-        type: "checkout.rename_branch.response",
-        payload: { cwd: "/repo", success: false, currentBranch: null, requestId: "rn1" },
-      });
+      expect(gitMutationCalls.notifyGitMutation).toEqual([]);
+      expect(emitted).toEqual([
+        {
+          type: "checkout.rename_branch.response",
+          payload: {
+            cwd: "/repo",
+            success: false,
+            currentBranch: null,
+            error: { code: "UNKNOWN", message: "Invalid branch: bad branch!" },
+            requestId: "rn1",
+          },
+        },
+      ]);
     });
 
     it("renames, refreshes git state, and confirms the new branch", async () => {

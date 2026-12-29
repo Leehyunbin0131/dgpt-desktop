@@ -4790,39 +4790,6 @@ describe("session checkout switch branch handling", () => {
 });
 
 describe("session checkout rename branch handling", () => {
-  test("rejects invalid branch slugs without renaming", async () => {
-    const messages: unknown[] = [];
-    const workspaceRuntimeStore = { ...createWorkspaceRuntimeStore(), get: vi.fn() };
-    const workspaceGitService = {
-      getSnapshot: vi.fn(),
-    };
-    const session = createSessionForTest({ workspaceRuntimeStore, workspaceGitService, messages });
-
-    await session.handleMessage({
-      type: "checkout.rename_branch.request",
-      cwd: "/tmp/repo",
-      branch: "Feature Name",
-      requestId: "request-rename-invalid",
-    });
-
-    expect(checkoutGitMocks.renameCurrentBranch).not.toHaveBeenCalled();
-    expect(workspaceGitService.getSnapshot).not.toHaveBeenCalled();
-    expect(messages).toContainEqual({
-      type: "checkout.rename_branch.response",
-      payload: {
-        cwd: "/tmp/repo",
-        success: false,
-        currentBranch: null,
-        error: {
-          code: "UNKNOWN",
-          message:
-            "Branch name must contain only lowercase letters, numbers, hyphens, and forward slashes",
-        },
-        requestId: "request-rename-invalid",
-      },
-    });
-  });
-
   test("reports null current branch when branch rename fails", async () => {
     const messages: unknown[] = [];
     const workspaceRuntimeStore = { ...createWorkspaceRuntimeStore(), get: vi.fn() };
