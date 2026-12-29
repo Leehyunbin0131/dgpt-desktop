@@ -1,8 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { findReleaseVersionProblems } from "./check-release-version.mjs";
 import { PUBLISH_WORKSPACES } from "./publish-release-packages.mjs";
 import {
   compareReleaseVersions,
@@ -450,5 +460,97 @@ test("exact pin policy rejects floating ranges and external wildcards while allo
       false,
       badVersion,
     );
+  }
+});
+
+function writeReleaseCheckout(rootDir, { server = "0.22.5", pin = "0.22.5", lock = "0.22.5" }) {
+  const writeJson = (file, value) => {
+    mkdirSync(path.dirname(path.join(rootDir, file)), { recursive: true });
+    writeFileSync(path.join(rootDir, file), JSON.stringify(value));
+  };
+  const cli = {
+    name: "@getpaseo/cli",
+    version: "0.22.5",
+    dependencies: { "@getpaseo/server": pin, zod: "^4.0.0" },
+  };
+  writeJson("package.json", {
+    name: "root",
+    version: "0.22.5",
+    workspaces: ["packages/cli", "packages/server", "packages/workflows"],
+  });
+  writeJson("packages/cli/package.json", cli);
+  writeJson("packages/server/package.json", { name: "@getpaseo/server", version: server });
+  writeJson("packages/workflows/package.json", { name: "@getpaseo/workflows", version: "0.1.0" });
+  writeJson("package-lock.json", {
+    version: "0.22.5",
+    packages: {
+      "": { version: "0.22.5" },
+      "packages/cli": cli,
+      "packages/server": { version: lock },
+      "packages/workflows": { version: "0.1.0" },
+    },
+  });
+  mkdirSync(path.join(rootDir, "docs"), { recursive: true });
+  writeFileSync(path.join(rootDir, "docs/releases.md"), "## 0.22.5 - 2026-12-23\n\n- Note\n");
+}
+
+test("a release tag must match every package version, pin, lock entry and release note", () => {
+  const rootDir = mkdtempSync(path.join(tmpdir(), "release-version-"));
+  const problems = (checkout, version = "0.22.5") => {
+    writeReleaseCheckout(rootDir, checkout);
+    return findReleaseVersionProblems({ rootDir, version });
+  };
+  try {
+    assert.deepEqual(problems({}), []);
+    // The mismatch that restarts the daemon: desktop at the tag, server left behind.
+    assert.deepEqual(problems({ server: "0.22.4" }), ["packages/server/package.json is 0.22.4"]);
+    assert.deepEqual(problems({ pin: "0.22.4" }), [
+      "packages/cli/package.json dependencies.@getpaseo/server is 0.22.4",
+      'package-lock.json packages["packages/cli"] dependencies.@getpaseo/server is 0.22.4',
+    ]);
+    assert.deepEqual(problems({ lock: "0.22.4" }), [
+      'package-lock.json packages["packages/server"] is 0.22.4',
+    ]);
+    const nextVersion = problems({}, "0.22.6");
+    assert.ok(nextVersion.includes("package.json is 0.22.5"));
+    assert.ok(nextVersion.includes("docs/releases.md has no entry for 0.22.6"));
+  } finally {
+    rmSync(rootDir, { recursive: true, force: true });
+  }
+});
+
+test("the D:GPT release workflow builds and publishes nothing before the checks pass", () => {
+  const workflow = readFileSync(
+    path.join(repoRoot, ".github/workflows/dgpt-desktop-release.yml"),
+    "utf8",
+  );
+  const jobs = new Map(
+    workflow
+      .slice(workflow.indexOf("\njobs:\n"))
+      .split(/\n(?= {2}[a-z][a-z-]*:\n)/)
+      .slice(1)
+      .map((block) => [block.slice(2, block.indexOf(":")), block]),
+  );
+  const checks = ["check-version", "check-code", "check-tests"];
+  assert.deepEqual(
+    [...jobs.keys()],
+    [...checks, "create-release", "publish-linux", "publish-windows", "finalize-release"],
+  );
+  assert.match(jobs.get("check-version"), /check-release-version\.mjs --source-tag "\$SOURCE_TAG"/);
+
+  for (const [name, block] of jobs) {
+    if (checks.includes(name)) {
+      assert.doesNotMatch(block, /continue-on-error|contents: write/, name);
+      continue;
+    }
+    const needs = block.match(/\n {4}needs: \[(.*)\]/)[1].split(", ");
+    const condition = block.match(/\n {4}if: (.*)/)[1];
+    for (const check of checks) {
+      assert.ok(needs.includes(check), `${name} needs ${check}`);
+      // always() runs a job after a failed dependency, so those jobs test each result.
+      if (condition.includes("always()")) {
+        assert.ok(condition.includes(`needs.${check}.result == 'success'`), `${name}: ${check}`);
+      }
+    }
   }
 });

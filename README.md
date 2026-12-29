@@ -51,7 +51,7 @@ Diff 탭을 대화 옆으로 끌어 놓고 D:GPT의 답변과 수정된 코드�
 
 ## 시작하기
 
-[GitHub Releases](https://github.com/Leehyunbin0131/dgpt-desktop/releases/latest)에서 플랫폼에 맞는 설치 파일을 내려받아 실행할 수 있습니다. [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)(`v2.0.0`)가 함께 동봉되어 있어 별도로 설치하지 않아도 됩니다.
+[GitHub Releases](https://github.com/Leehyunbin0131/dgpt-desktop/releases/latest)에서 플랫폼에 맞는 설치 파일을 내려받아 실행할 수 있습니다. [D:GPT CLI](https://github.com/Leehyunbin0131/dgpt-cli)(`v2.0.1`)가 함께 동봉되어 있어 별도로 설치하지 않아도 됩니다.
 
 - **Windows**: `DGPT-for-Desktop-Setup-*-x64.exe` (일반 PC) 또는 `DGPT-for-Desktop-Setup-*-arm64.exe` (ARM PC), 포터블 `.zip`
 - **Linux (x64)**: `DGPT-for-Desktop-x86_64.AppImage`, `.deb`, `.rpm`, `.tar.gz`
@@ -64,7 +64,7 @@ Diff 탭을 대화 옆으로 끌어 놓고 D:GPT의 답변과 수정된 코드�
 
 ### 소스에서 직접 빌드하기
 
-Node.js 22.16.0 이상이 설치되어 있으면 직접 빌드할 수 있습니다. 패키징 단계에서 `dgpt-cli` `v2.0.0`을 자동으로 검증해 동봉합니다.
+Node.js 22.16.0 이상이 설치되어 있으면 직접 빌드할 수 있습니다. 패키징 단계에서 `dgpt-cli` `v2.0.1`을 자동으로 검증해 동봉합니다.
 
 ```bash
 git clone https://github.com/Leehyunbin0131/dgpt-desktop.git

@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 export const DEFAULT_DGPT_REPO = "Leehyunbin0131/dgpt-cli";
-export const DEFAULT_DGPT_VERSION = "v2.0.0";
+export const DEFAULT_DGPT_VERSION = "v2.0.1";
 export const STAGE_MARKER = ".dgpt-stage.json";
 
 const CHECKSUMS_FILE = "SHA256SUMS";

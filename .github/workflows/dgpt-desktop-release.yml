@@ -56,7 +56,130 @@ env:
   NPM_CONFIG_FUND: "false"
 
 jobs:
+  # Nothing is built or uploaded until all check-* jobs pass. What they leave out, and why,
+  # is in docs/dgpt-desktop.md.
+  check-version:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.CHECKOUT_REF }}
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+
+      - name: Check that every version matches the tag
+        run: node scripts/check-release-version.mjs --source-tag "$SOURCE_TAG"
+
+  check-code:
+    needs: [check-version]
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.CHECKOUT_REF }}
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install JS dependencies
+        run: node scripts/npm-retry.mjs ci
+
+      - name: Build server stack
+        run: npm run build:server
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Test release scripts
+        run: |
+          node --test \
+            scripts/builtin-plugins-dist.test.mjs \
+            scripts/changelog-utils.test.mjs \
+            scripts/daemon-launch-contract.test.mjs \
+            scripts/is-main-module.test.mjs \
+            scripts/postinstall-patches.test.mjs \
+            scripts/precompress-assets.test.mjs \
+            scripts/release-checksums.test.mjs \
+            scripts/release-version-utils.test.mjs \
+            scripts/trace-daemon.test.mjs \
+            scripts/trace-daemon-dist.test.mjs \
+            scripts/upload-release-assets.test.mjs
+          npx vitest run scripts/stamp-rollout.test.mjs scripts/validate-desktop-manifests.test.mjs
+
+  check-tests:
+    needs: [check-version]
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.CHECKOUT_REF }}
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install JS dependencies
+        run: node scripts/npm-retry.mjs ci
+
+      - name: Build server stack
+        run: npm run build:server
+
+      - name: Test protocol, client, relay, highlight and plugin SDK
+        run: |
+          for package in protocol client relay highlight plugin; do
+            npm run test --workspace="@getpaseo/$package"
+          done
+
+      - name: Test D:GPT connection, Git and session handling
+        working-directory: packages/server
+        run: >-
+          npx vitest run --fileParallelism
+          src/server/agent/providers/dgpt
+          src/server/agent/providers/pi
+          src/server/session/checkout
+          src/server/session/dgpt
+          src/server/session/git-mutation
+          src/server/session.test.ts
+          src/server/pid-lock.test.ts
+          src/utils/checkout-git.test.ts
+          src/utils/worktree.test.ts
+
+      - name: Test desktop app
+        run: npm run test --workspace=@getpaseo/desktop
+
+      - name: Build app dependencies
+        run: npm run build:app-deps
+
+      - name: Test D:GPT screens, desktop settings and translations
+        working-directory: packages/app
+        run: npx vitest run --project unit src/dgpt src/desktop src/hooks/use-settings src/i18n
+
   create-release:
+    needs: [check-version, check-code, check-tests]
     if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.platform == 'all' && github.event.inputs.publish != 'false') }}
     permissions:
       contents: write
@@ -134,8 +257,8 @@ jobs:
             }
 
   publish-linux:
-    needs: [create-release]
-    if: ${{ always() && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && (github.event_name == 'push' || github.event.inputs.platform == 'all' || github.event.inputs.platform == 'linux') }}
+    needs: [check-version, check-code, check-tests, create-release]
+    if: ${{ always() && needs.check-version.result == 'success' && needs.check-code.result == 'success' && needs.check-tests.result == 'success' && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && (github.event_name == 'push' || github.event.inputs.platform == 'all' || github.event.inputs.platform == 'linux') }}
     timeout-minutes: 45
     permissions:
       contents: write
@@ -172,22 +295,6 @@ jobs:
 
       - name: Install JS dependencies
         run: node scripts/npm-retry.mjs ci
-
-      - name: Set desktop package version from tag
-        shell: bash
-        run: |
-          node <<'NODE'
-          const fs = require('node:fs');
-          const path = require('node:path');
-
-          const version = process.env.DESKTOP_VERSION;
-          if (!version) throw new Error('DESKTOP_VERSION env var is missing');
-
-          const packageJsonPath = path.join(process.env.DESKTOP_PACKAGE_PATH, 'package.json');
-          const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
-          packageJson.version = version;
-          fs.writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
-          NODE
 
       - name: Install Linux smoke display
         run: sudo apt-get update && sudo apt-get install -y xvfb xauth rpm
@@ -258,8 +365,8 @@ jobs:
           retention-days: 1
 
   publish-windows:
-    needs: [create-release]
-    if: ${{ always() && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && (github.event_name == 'push' || github.event.inputs.platform == 'all' || github.event.inputs.platform == 'windows') }}
+    needs: [check-version, check-code, check-tests, create-release]
+    if: ${{ always() && needs.check-version.result == 'success' && needs.check-code.result == 'success' && needs.check-tests.result == 'success' && (needs.create-release.result == 'success' || needs.create-release.result == 'skipped') && (github.event_name == 'push' || github.event.inputs.platform == 'all' || github.event.inputs.platform == 'windows') }}
     timeout-minutes: 45
     permissions:
       contents: write
@@ -296,22 +403,6 @@ jobs:
 
       - name: Install JS dependencies
         run: node scripts/npm-retry.mjs ci
-
-      - name: Set desktop package version from tag
-        shell: bash
-        run: |
-          node <<'NODE'
-          const fs = require('node:fs');
-          const path = require('node:path');
-
-          const version = process.env.DESKTOP_VERSION;
-          if (!version) throw new Error('DESKTOP_VERSION env var is missing');
-
-          const packageJsonPath = path.join(process.env.DESKTOP_PACKAGE_PATH, 'package.json');
-          const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
-          packageJson.version = version;
-          fs.writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
-          NODE
 
       - name: Build desktop release
         shell: bash
@@ -377,8 +468,8 @@ jobs:
           retention-days: 1
 
   finalize-release:
-    needs: [publish-linux, publish-windows]
-    if: ${{ always() && (github.event_name != 'workflow_dispatch' || github.event.inputs.publish != 'false') }}
+    needs: [check-version, check-code, check-tests, publish-linux, publish-windows]
+    if: ${{ always() && needs.check-version.result == 'success' && needs.check-code.result == 'success' && needs.check-tests.result == 'success' && (github.event_name != 'workflow_dispatch' || github.event.inputs.publish != 'false') }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
