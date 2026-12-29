@@ -3446,6 +3446,20 @@ const x = 1;
     ).toBe("origin/feature/remote-only");
   });
 
+  it("switches to the exact local branch when a similar name also exists", async () => {
+    for (const name of ["기능명", "origin/기능명", "기능명\u3000"]) {
+      execFileSync("git", ["branch", name], { cwd: repoDir });
+      await expect(resolveBranchCheckout(repoDir, name)).resolves.toEqual({ kind: "local", name });
+    }
+    await expect(resolveBranchCheckout(repoDir, "\u3000기능명")).resolves.toEqual({
+      kind: "not-found",
+    });
+
+    const resolution = await resolveBranchCheckout(repoDir, "origin/기능명");
+    await checkoutResolvedBranch({ cwd: repoDir, resolution });
+    expect(await getCurrentBranch(repoDir)).toBe("origin/기능명");
+  });
+
   it("normalizes explicit origin input when checking out a remote-only branch", async () => {
     const remoteDir = join(tempDir, "remote.git");
     execFileSync("git", ["init", "--bare", "-b", "main", remoteDir]);

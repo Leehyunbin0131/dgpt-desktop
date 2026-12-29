@@ -86,20 +86,30 @@ export function createBackgroundMode(deps: BackgroundModeDeps): BackgroundMode {
     let deciding = false;
     let closeForReal = false;
 
-    const hasOtherWindow = () => [...openWindows].some((other) => other !== win);
-    const isFinalClose = () => quitting || closeForReal || hasOtherWindow();
+    const hasOtherVisibleWindow = () =>
+      [...openWindows].some((other) => other !== win && other !== hidden?.win);
+    const isFinalClose = () => quitting || closeForReal || hasOtherVisibleWindow();
 
     async function hideOrClose(): Promise<void> {
       deciding = true;
       const keepRunning = await readKeepRunning();
       deciding = false;
       if (win.isDestroyed()) return;
-      if (keepRunning && !isFinalClose()) {
+      if (isFinalClose()) {
+        closeForReal = true;
+        win.close();
+        return;
+      }
+      // Opening a project from outside adds a window while another one stays hidden.
+      const background = hidden?.win;
+      if (keepRunning && !background) {
         enterBackground(win);
         return;
       }
       closeForReal = true;
       win.close();
+      // Left alone, the hidden window would keep the app running against the setting.
+      if (!keepRunning) background?.close();
     }
 
     openWindows.add(win);

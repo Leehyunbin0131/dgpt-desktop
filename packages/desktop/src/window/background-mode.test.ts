@@ -187,6 +187,38 @@ describe("background mode", () => {
     expect(h.visibleTrays()).toHaveLength(1);
   });
 
+  it("closes a window opened over the hidden one and stays in the background", async () => {
+    const h = harness();
+    const first = h.openWindow();
+    first.close();
+    await settle();
+    const second = h.openWindow();
+
+    second.close();
+    await settle();
+
+    expect(second.destroyed).toBe(true);
+    expect(first.destroyed).toBe(false);
+    expect(h.visibleTrays()).toHaveLength(1);
+  });
+
+  it("closes the hidden window too when the last visible one closes with the setting off", async () => {
+    let keepRunning = true;
+    const h = harness({ keepRunningOnClose: async () => keepRunning });
+    const first = h.openWindow();
+    first.close();
+    await settle();
+    const second = h.openWindow();
+    keepRunning = false;
+
+    second.close();
+    await settle();
+
+    expect(second.destroyed).toBe(true);
+    expect(first.destroyed).toBe(true);
+    expect(h.visibleTrays()).toHaveLength(0);
+  });
+
   it("does not hold up a quit", async () => {
     const h = harness();
     const win = h.openWindow();

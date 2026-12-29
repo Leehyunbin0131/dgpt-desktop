@@ -563,22 +563,30 @@ export async function resolveBranchCheckout(
   await assertCheckoutBranchName(cwd, name);
   await requireGitRepo(cwd);
 
-  const normalized = normalizeBranchSuggestionName(name);
+  const hasLocalBranch = async (branch: string) => {
+    const result = await runGitCommand(
+      ["rev-parse", "--verify", "--quiet", `refs/heads/${branch}`],
+      { cwd, envOverlay: READ_ONLY_GIT_ENV, acceptExitCodes: [0, 1] },
+    );
+    return result.exitCode === 0;
+  };
+
+  // A local branch may itself be named `origin/x`, so look for the literal name first.
+  if (await hasLocalBranch(name)) {
+    return { kind: "local", name };
+  }
+
+  // Normalizing also trims Unicode spaces, which Git allows in a name.
+  const normalized = name === name.trim() ? normalizeBranchSuggestionName(name) : name;
   if (!normalized) {
     return { kind: "not-found" };
   }
 
-  if (normalized !== name) await assertCheckoutBranchName(cwd, normalized);
-
-  const localRef = `refs/heads/${normalized}`;
-  const localResult = await runGitCommand(["rev-parse", "--verify", "--quiet", localRef], {
-    cwd,
-    envOverlay: READ_ONLY_GIT_ENV,
-    acceptExitCodes: [0, 1],
-  });
-  const hasLocal = localResult.exitCode === 0;
-  if (hasLocal) {
-    return { kind: "local", name: normalized };
+  if (normalized !== name) {
+    await assertCheckoutBranchName(cwd, normalized);
+    if (await hasLocalBranch(normalized)) {
+      return { kind: "local", name: normalized };
+    }
   }
 
   const remoteRef = `origin/${normalized}`;
